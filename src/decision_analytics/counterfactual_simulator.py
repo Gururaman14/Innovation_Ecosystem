@@ -4,11 +4,13 @@ Simulates macro-level R&D policy interventions and evaluates structural portfoli
 comparing broad-brush R&D subsidies against Smart Specialization and Distal Leap strategies.
 """
 
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 import numpy as np
 import pandas as pd
 
-from config import LAYER_A_PANEL, METADATA_DIR, DECISION_DIR
+from config import DECISION_DIR
+from src.storage.interface import DataRepository
+from src.storage.filesystem import FileSystemDataRepository
 
 
 class CounterfactualPolicySimulator:
@@ -17,11 +19,16 @@ class CounterfactualPolicySimulator:
     evaluating new product entries, persistence hazards, and continuous export returns.
     """
 
-    def __init__(self):
+    def __init__(self, repository: Optional[DataRepository] = None):
+        self.repo = (
+            repository
+            if repository is not None
+            else FileSystemDataRepository()
+        )
         self._load_baseline_data()
 
     def _load_baseline_data(self):
-        df_grav = pd.read_csv(LAYER_A_PANEL)
+        df_grav = self.repo.get_gravity_panel()
         # Forward-fill macro features within each country to resolve trailing indicator lags
         df_grav['rd_expenditure_lag2'] = df_grav.groupby('country')['rd_expenditure_lag2'].ffill()
         df_grav['trade_openness_lag2'] = df_grav.groupby('country')['trade_openness_lag2'].ffill()
@@ -29,10 +36,8 @@ class CounterfactualPolicySimulator:
         self.df_2024 = df_grav[df_grav['year'] == 2024].copy()
 
         # Product mappings
-        prod_map_file = METADATA_DIR / "hs4_product_mapping.csv"
-
-        if prod_map_file.exists():
-            df_prod = pd.read_csv(prod_map_file)
+        try:
+            df_prod = self.repo.get_product_mapping()
             desc_col = (
                 'hs4_description'
                 if 'hs4_description' in df_prod.columns
@@ -46,7 +51,7 @@ class CounterfactualPolicySimulator:
                 df_prod['hs4_code'].astype(str),
                 df_prod['sector']
             ))
-        else:
+        except FileNotFoundError:
             self.prod_names = {}
             self.prod_sectors = {}
 
@@ -236,12 +241,13 @@ class CounterfactualPolicySimulator:
 
 def run_multi_strategy_comparison(
     country: str = "MYS",
-    delta_rd: float = 0.50
+    delta_rd: float = 0.50,
+    repository: Optional[DataRepository] = None
 ) -> pd.DataFrame:
 
     """Compares the three strategic paradigms side-by-side for a given country."""
 
-    simulator = CounterfactualPolicySimulator()
+    simulator = CounterfactualPolicySimulator(repository=repository)
     strategies = [
         "smart_specialization",
         "broad_brush",
