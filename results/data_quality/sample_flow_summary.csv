@@ -1,0 +1,8 @@
+step,stage,rows,events,rate_pct,notes
+1,Total Structural Grid,6912,,,18 economies x 24 focal products x 16 years (2009-2024)
+2,Lag Boundary Rows (2009-2010),864,,,No t-2 trade data; lag strictly unobserved
+3,Inactive HS Nomenclature Rows,54,,,HS 8803 deleted in 2022 WCO revision; RCA/capability NaN
+4,Observed 2-Year Transitions,5994,173.0,2.886,Effective estimation window 2011-2024
+5,Baseline Incumbents (M_{t-2} = 1),1747,0.0,0.0,Already specialized at baseline; ineligible for entry
+6,At-Risk Candidate Population (M_{t-2} = 0),4247,173.0,4.073,Primary estimation sample for discrete entry
+7,Complete-Case At-Risk Sample (with R&D),4147,166.0,4.003,"100 missing R&D rows (MYS: 56, IND: 44)"

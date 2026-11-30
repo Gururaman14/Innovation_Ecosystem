@@ -1,0 +1,9 @@
+Configuration,Feature_Space,C,l1_ratio,Fold_ID,Validation_Year,Val_Observations_N,Val_Entry_Events_N,Val_Prevalence,Val_ROC_AUC,Val_PR_AUC,Val_PR_Lift,Val_Brier_Score,Val_Log_Loss,Nonzero_Features_N
+B6_Base_Winning,B6_Base_5Feat,0.5,0.1,Fold_1,2015,286,8,0.027972,0.680306,0.09763,3.4903,0.027113,0.125552,5
+B6_Base_Winning,B6_Base_5Feat,0.5,0.1,Fold_2,2016,303,11,0.036304,0.623599,0.165051,4.5464,0.034595,0.151241,4
+B6_Base_Winning,B6_Base_5Feat,0.5,0.1,Fold_3,2017,304,12,0.039474,0.697774,0.078004,1.9761,0.037673,0.159565,5
+B6_Base_Winning,B6_Base_5Feat,0.5,0.1,Fold_4,2018,302,6,0.019868,0.76295,0.056207,2.8291,0.019496,0.095243,5
+B6_Expanded_Winning,B6_Expanded_11Feat,10.0,0.3,Fold_1,2015,286,8,0.027972,0.74955,0.215548,7.7059,0.026502,0.119582,11
+B6_Expanded_Winning,B6_Expanded_11Feat,10.0,0.3,Fold_2,2016,303,11,0.036304,0.681818,0.203142,5.5957,0.034102,0.149132,10
+B6_Expanded_Winning,B6_Expanded_11Feat,10.0,0.3,Fold_3,2017,304,12,0.039474,0.558505,0.080523,2.0399,0.038453,0.180757,11
+B6_Expanded_Winning,B6_Expanded_11Feat,10.0,0.3,Fold_4,2018,302,6,0.019868,0.800676,0.058524,2.9457,0.020433,0.101566,11

@@ -1,0 +1,5 @@
+Comparison,Metric,Model_B2_Value,Model_B4_Value,Point_Difference_B4_minus_B2,Bootstrap_Mean_Diff,CI_95_Lower,CI_95_Upper,Bootstrap_p_value,Statistically_Distinguishable,Scientific_Interpretation
+Model B4 vs Model B2,ROC-AUC,0.711125,0.712516,0.001391,0.001387,-0.000212,0.003268,0.093,NO (p > 0.05),Differences are statistically negligible; B2 and B4 share identical ranking properties.
+Model B4 vs Model B2,PR-AUC (Average Precision),0.092916,0.093094,0.000178,4.8e-05,-0.002094,0.000959,0.637,NO (p > 0.05),PR-AUC difference (+0.0002) is zero within sampling noise.
+Model B4 vs Model B2,Brier Score,0.041538,0.041531,-7e-06,-7e-06,-5.2e-05,3.6e-05,0.766,NO (p > 0.05),Probability error difference (-0.000007) is negligible.
+Model B4 vs Model B2,Log Loss,0.170477,0.170308,-0.000169,-0.00017,-0.000529,0.000176,0.345,NO (p > 0.05),Cross-entropy loss difference (-0.000169) is within bootstrap noise.

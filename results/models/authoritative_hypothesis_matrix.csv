@@ -1,0 +1,6 @@
+Test_ID,Target_Hypothesis,Specification,Metric,Point_Estimate,SE,p_Value,Verdict
+H1-A,Adjacent Reinforcement,Model B2 (Macro Baseline Logit),Interaction Parameter (beta_3),0.7703559123678922,1.5991055658862354,0.6299894142794475,Not Supported (p > 0.05)
+H1-B,Wild Bootstrap Check,Model B2 (Macro Baseline Logit),Webb 6-Point Wild Bootstrap,0.7703559123678922,,0.6547,Not Supported (p > 0.05)
+H1-C,Marginal Slope Contrast,Model B2 (Macro Baseline Logit),Delta = AME(0.50) - AME(0.10),0.0423482017495911,0.03969178927071695,0.2860052554614909,Not Supported (p > 0.05)
+REL,Baseline Relatedness,Model B2 (Macro Baseline Logit),Centered Density (beta_1^c at mean RD),3.3562,1.2613,0.0078,Strongly Supported (p < 0.01)
+H2-A,Distance Bridging,Model B2 (Macro Baseline Logit),AME(rd | Omega = 0.10),0.008084614637365654,0.005374752638570196,0.1325341057759546,Not Supported at 5%

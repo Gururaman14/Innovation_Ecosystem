@@ -1,0 +1,5 @@
+Outer_Fold,Validation_Year,B6_Selected_C,B6_Selected_L1_Ratio,B6_Inner_Val_PR_AUC,B7_Selected_Max_Depth,B7_Selected_LR,B7_Selected_N_Est,B7_Inner_Val_PR_AUC
+Fold_1,2015,1.0,0.3,0.1536,2,0.03,50,0.0962
+Fold_2,2016,5.0,0.7,0.184,3,0.05,100,0.129
+Fold_3,2017,10.0,0.7,0.1798,3,0.05,100,0.1498
+Fold_4,2018,10.0,0.7,0.1531,3,0.05,100,0.1418

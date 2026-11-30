@@ -1,0 +1,59 @@
+dataset,column,total_rows,missing_count,missing_pct,missing_category,explanation
+Layer A,country,93312,0,0.0,COMPLETE,"Complete coverage across 93,312 cells"
+Layer A,year,93312,0,0.0,COMPLETE,"Complete coverage across 93,312 cells"
+Layer A,product_code,93312,0,0.0,COMPLETE,"Complete coverage across 93,312 cells"
+Layer A,export_value_usd,93312,0,0.0,COMPLETE,"Complete coverage across 93,312 cells"
+Layer A,Trade_Status,93312,0,0.0,COMPLETE,"Complete coverage across 93,312 cells"
+Layer A,total_merchandise_exports_usd,93312,0,0.0,COMPLETE,"Complete coverage across 93,312 cells"
+Layer A,product_name,93312,0,0.0,COMPLETE,"Complete coverage across 93,312 cells"
+Layer A,category,93312,0,0.0,COMPLETE,"Complete coverage across 93,312 cells"
+Layer A,is_target,93312,0,0.0,COMPLETE,"Complete coverage across 93,312 cells"
+Layer A,rca,93312,2610,2.8,ZERO_DENOMINATOR_INACTIVE_HS,Inactive HS codes where sample product export is zero make RCA NaN
+Layer A,capability,93312,2610,2.8,ZERO_DENOMINATOR_INACTIVE_HS,Inactive HS codes where sample product export is zero make RCA NaN
+Layer B,country,6912,0,0.0,COMPLETE,"Complete coverage across 6,912 cells"
+Layer B,year,6912,0,0.0,COMPLETE,"Complete coverage across 6,912 cells"
+Layer B,product_code,6912,0,0.0,COMPLETE,"Complete coverage across 6,912 cells"
+Layer B,export_value_usd,6912,0,0.0,COMPLETE,"Complete coverage across 6,912 cells"
+Layer B,Trade_Status,6912,0,0.0,COMPLETE,"Complete coverage across 6,912 cells"
+Layer B,total_merchandise_exports_usd,6912,0,0.0,COMPLETE,"Complete coverage across 6,912 cells"
+Layer B,product_name,6912,0,0.0,COMPLETE,"Complete coverage across 6,912 cells"
+Layer B,sector,6912,0,0.0,COMPLETE,"Complete coverage across 6,912 cells"
+Layer B,is_target,6912,0,0.0,COMPLETE,"Complete coverage across 6,912 cells"
+Layer B,rca,6912,54,0.78,ZERO_DENOMINATOR_INACTIVE_HS,54 rows for HS 8803 in years 2022-2024 post-HS revision
+Layer B,capability,6912,54,0.78,ZERO_DENOMINATOR_INACTIVE_HS,54 rows for HS 8803 in years 2022-2024 post-HS revision
+Layer B,density_lag2,6912,864,12.5,EXPECTED_LAG_BOUNDARY,Boundary outcome years 2009-2010 lack 2007-2008 trade data; strictly NaN
+Layer B,lagged_density,6912,864,12.5,EXPECTED_LAG_BOUNDARY,Boundary outcome years 2009-2010 lack 2007-2008 trade data; strictly NaN
+Layer B,capability_lag2,6912,882,12.76,EXPECTED_LAG_BOUNDARY_AND_INACTIVE_HS,864 boundary rows (2009-2010) plus 18 rows in 2024 for HS 8803
+Layer B,product_entry,6912,918,13.28,UNOBSERVED_PRIOR_OR_CURRENT_STATE,864 boundary rows plus 54 rows for HS 8803 where capability is NaN
+Layer B,fdi_lag2,6912,0,0.0,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (0 rows)
+Layer B,fixed_broadband_lag2,6912,0,0.0,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (0 rows)
+Layer B,gdp_current_usd_lag2,6912,0,0.0,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (0 rows)
+Layer B,government_education_lag2,6912,1368,19.79,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (1368 rows)
+Layer B,hightech_exports_lag2,6912,120,1.74,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (120 rows)
+Layer B,internet_users_lag2,6912,0,0.0,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (0 rows)
+Layer B,manufacturing_value_added_lag2,6912,24,0.35,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (24 rows)
+Layer B,merchandise_exports_total_lag2,6912,0,0.0,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (0 rows)
+Layer B,patent_nonresident_lag2,6912,648,9.38,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (648 rows)
+Layer B,patent_resident_lag2,6912,648,9.38,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (648 rows)
+Layer B,population_total_lag2,6912,0,0.0,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (0 rows)
+Layer B,rd_expenditure_lag2,6912,168,2.43,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (168 rows)
+Layer B,researchers_rd_lag2,6912,1104,15.97,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (1104 rows)
+Layer B,scientific_publications_lag2,6912,0,0.0,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (0 rows)
+Layer B,tertiary_enrolment_lag2,6912,792,11.46,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (792 rows)
+Layer B,trade_openness_lag2,6912,0,0.0,MISSING_NATIONAL_INDICATOR,Lagged country-level reporting gaps from WDI (0 rows)
+WDI Raw Wide,fdi,450,0,0.0,COMPLETE,Complete across all 18 countries
+WDI Raw Wide,fixed_broadband,450,8,1.78,MISSING_NATIONAL_INDICATOR,WDI reporting gap in 8 pairs
+WDI Raw Wide,gdp_current_usd,450,0,0.0,COMPLETE,Complete across all 18 countries
+WDI Raw Wide,government_education,450,135,30.0,MISSING_NATIONAL_INDICATOR,WDI reporting gap in 135 pairs
+WDI Raw Wide,hightech_exports,450,131,29.11,MISSING_NATIONAL_INDICATOR,WDI reporting gap in 131 pairs
+WDI Raw Wide,internet_users,450,0,0.0,COMPLETE,Complete across all 18 countries
+WDI Raw Wide,manufacturing_value_added,450,7,1.56,MISSING_NATIONAL_INDICATOR,WDI reporting gap in 7 pairs
+WDI Raw Wide,merchandise_exports_total,450,0,0.0,COMPLETE,Complete across all 18 countries
+WDI Raw Wide,patent_nonresident,450,70,15.56,MISSING_NATIONAL_INDICATOR,WDI reporting gap in 70 pairs
+WDI Raw Wide,patent_resident,450,70,15.56,MISSING_NATIONAL_INDICATOR,WDI reporting gap in 70 pairs
+WDI Raw Wide,population_total,450,0,0.0,COMPLETE,Complete across all 18 countries
+WDI Raw Wide,rd_expenditure,450,30,6.67,MISSING_NATIONAL_INDICATOR,WDI reporting gap in 30 pairs
+WDI Raw Wide,researchers_rd,450,85,18.89,MISSING_NATIONAL_INDICATOR,WDI reporting gap in 85 pairs
+WDI Raw Wide,scientific_publications,450,18,4.0,MISSING_NATIONAL_INDICATOR,WDI reporting gap in 18 pairs
+WDI Raw Wide,tertiary_enrolment,450,85,18.89,MISSING_NATIONAL_INDICATOR,WDI reporting gap in 85 pairs
+WDI Raw Wide,trade_openness,450,0,0.0,COMPLETE,Complete across all 18 countries

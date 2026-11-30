@@ -1,0 +1,18 @@
+Model,Threshold_Strategy,Decision_Threshold,Total_N,True_Positives_TP,False_Positives_FP,False_Negatives_FN,True_Negatives_TN,True_Positive_Rate_Recall,False_Positive_Rate,Positive_Predictive_Value_Prec,Negative_Predictive_Value
+Baseline_Always_Negative,Constant_Rule,tau = 1.0 (Always 0),4147,0,0,166,3981,0.0,0.0,0.0,0.96
+Baseline_Random_Prevalence,Stochastic_Rule,p ~ Bernoulli(0.040),4147,4,172,162,3809,0.0241,0.0432,0.0227,0.9592
+Logistic_Regression_Standard,Standard_Fixed_Threshold,tau = 0.50,4147,0,0,166,3981,0.0,0.0,0.0,0.96
+Logistic_Regression_Balanced,Standard_Fixed_Threshold,tau = 0.50,4147,103,1277,63,2704,0.6205,0.3208,0.0746,0.9772
+Random_Forest,Standard_Fixed_Threshold,tau = 0.50,4147,0,3,166,3978,0.0,0.0008,0.0,0.9599
+XGBoost_Baseline,Standard_Fixed_Threshold,tau = 0.50,4147,0,0,166,3981,0.0,0.0,0.0,0.96
+XGBoost_Regularized,Standard_Fixed_Threshold,tau = 0.50,4147,0,0,166,3981,0.0,0.0,0.0,0.96
+Logistic_Regression_Standard,Training_Fold_Tuned_F1,Mean tau = 0.086 (Fold-Trained),4147,43,491,123,3490,0.259,0.1233,0.0805,0.966
+Logistic_Regression_Standard,Training_Fold_Tuned_Youden_J,Mean tau = 0.031 (Fold-Trained),4147,127,1927,39,2054,0.7651,0.484,0.0618,0.9814
+Logistic_Regression_Balanced,Training_Fold_Tuned_F1,Mean tau = 0.701 (Fold-Trained),4147,60,742,106,3239,0.3614,0.1864,0.0748,0.9683
+Logistic_Regression_Balanced,Training_Fold_Tuned_Youden_J,Mean tau = 0.426 (Fold-Trained),4147,127,1848,39,2133,0.7651,0.4642,0.0643,0.982
+Random_Forest,Training_Fold_Tuned_F1,Mean tau = 0.109 (Fold-Trained),4147,14,270,152,3711,0.0843,0.0678,0.0493,0.9607
+Random_Forest,Training_Fold_Tuned_Youden_J,Mean tau = 0.055 (Fold-Trained),4147,98,1687,68,2294,0.5904,0.4238,0.0549,0.9712
+XGBoost_Baseline,Training_Fold_Tuned_F1,Mean tau = 0.108 (Fold-Trained),4147,8,147,158,3834,0.0482,0.0369,0.0516,0.9604
+XGBoost_Baseline,Training_Fold_Tuned_Youden_J,Mean tau = 0.048 (Fold-Trained),4147,60,1116,106,2865,0.3614,0.2803,0.051,0.9643
+XGBoost_Regularized,Training_Fold_Tuned_F1,Mean tau = 0.073 (Fold-Trained),4147,6,121,160,3860,0.0361,0.0304,0.0472,0.9602
+XGBoost_Regularized,Training_Fold_Tuned_Youden_J,Mean tau = 0.048 (Fold-Trained),4147,104,1556,62,2425,0.6265,0.3909,0.0627,0.9751

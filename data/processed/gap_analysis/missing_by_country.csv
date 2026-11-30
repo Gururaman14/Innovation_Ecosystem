@@ -1,7 +1,19 @@
 country_code,country,missing_cells
-BRA,Brazil,49
-CHN,China,51
-IND,India,52
-ISR,Israel,53
-KOR,South Korea,41
-TWN,Taiwan,286
+BRA,Brazil,24
+CHN,China,24
+CZE,Czechia,12
+DEU,Germany,16
+FRA,France,19
+GBR,United Kingdom,20
+IND,India,25
+IRL,Ireland,28
+ISR,Israel,26
+JPN,Japan,19
+KOR,South Korea,256
+MEX,Mexico,10
+MYS,Malaysia,20
+NLD,Netherlands,16
+POL,Poland,11
+SGP,Singapore,16
+TUR,Turkey,256
+USA,United States,28

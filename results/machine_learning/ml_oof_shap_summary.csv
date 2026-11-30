@@ -1,0 +1,6 @@
+Feature,Out_Of_Fold_Mean_Abs_SHAP,Full_Sample_InSample_SHAP,Overfit_Discrepancy,Cross_Country_SHAP_Std
+openness,0.3336,0.3771,0.0435,0.1746
+density,0.2762,0.27,-0.0063,0.2294
+rd,0.2621,0.2917,0.0296,0.1952
+inter,0.253,0.1761,-0.0769,0.1844
+log_gdp,0.1781,0.14,-0.038,0.1469

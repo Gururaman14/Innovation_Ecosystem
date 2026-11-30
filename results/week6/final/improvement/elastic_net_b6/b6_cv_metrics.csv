@@ -1,0 +1,6 @@
+Model_ID,Description,Test_ROC_AUC,Test_PR_AUC,PR_AUC_Lift,Brier_Score,Log_Loss,Mean_Predicted_Prob,Test_Prevalence,Calibration_Intercept,Calibration_Slope,Expected_Calibration_Error_ECE,Calibration_Quality
+B2_Macro_Logit_Benchmark,Frozen Benchmark B2,0.711125,0.092916,2.0943,0.041538,0.170477,0.04208,0.044367,0.0568,0.9995,0.006357,Good
+B4_Firth_Logit_Benchmark,Frozen Benchmark B4,0.712516,0.093094,2.0983,0.041531,0.170308,0.043382,0.044367,0.0241,1.005,0.005217,Good
+B6_Base_ElasticNet,"B6 Base (C=0.5, l1=0.1)",0.710952,0.092575,2.0866,0.041539,0.170513,0.042073,0.044367,0.0569,1.0155,0.006535,Good
+B6_Expanded_ElasticNet,"B6 Expanded (C=10.0, l1=0.3)",0.721305,0.083699,1.8865,0.041895,0.171022,0.047177,0.044367,-0.0664,0.94,0.010712,Good
+B6_Balanced_Sensitivity,B6 Balanced Class Weight Sensitivity,0.684371,0.086012,1.9387,0.217674,0.639983,0.435168,0.044367,-3.1836,0.6351,0.390801,Distorted

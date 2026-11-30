@@ -1,0 +1,28 @@
+Model_Variant,Feature_Name,Optimal_C,Optimal_l1_ratio,Standardized_Coefficient,Is_Retained,Intercept
+B6_Base (5 Features),density,0.5,0.1,0.038571,True,-3.481439
+B6_Base (5 Features),rd,0.5,0.1,0.365899,True,-3.481439
+B6_Base (5 Features),inter,0.5,0.1,0.14981,True,-3.481439
+B6_Base (5 Features),log_gdp,0.5,0.1,-0.224981,True,-3.481439
+B6_Base (5 Features),openness,0.5,0.1,0.345501,True,-3.481439
+B6_Expanded (11 Features),density,10.0,0.3,-0.489688,True,-3.538522
+B6_Expanded (11 Features),rd,10.0,0.3,-0.117566,True,-3.538522
+B6_Expanded (11 Features),inter,10.0,0.3,0.889255,True,-3.538522
+B6_Expanded (11 Features),log_gdp,10.0,0.3,-1.100484,True,-3.538522
+B6_Expanded (11 Features),openness,10.0,0.3,0.244153,True,-3.538522
+B6_Expanded (11 Features),fdi,10.0,0.3,-0.101835,True,-3.538522
+B6_Expanded (11 Features),broadband,10.0,0.3,0.112038,True,-3.538522
+B6_Expanded (11 Features),hightech_share,10.0,0.3,0.255639,True,-3.538522
+B6_Expanded (11 Features),internet_users,10.0,0.3,0.116388,True,-3.538522
+B6_Expanded (11 Features),log_pop,10.0,0.3,0.308745,True,-3.538522
+B6_Expanded (11 Features),log_scipub,10.0,0.3,0.61046,True,-3.538522
+B6_Expanded_Balanced_Sensitivity,density,10.0,0.3,-0.618851,True,-0.351064
+B6_Expanded_Balanced_Sensitivity,rd,10.0,0.3,-0.244892,True,-0.351064
+B6_Expanded_Balanced_Sensitivity,inter,10.0,0.3,0.966723,True,-0.351064
+B6_Expanded_Balanced_Sensitivity,log_gdp,10.0,0.3,-1.423199,True,-0.351064
+B6_Expanded_Balanced_Sensitivity,openness,10.0,0.3,-0.15575,True,-0.351064
+B6_Expanded_Balanced_Sensitivity,fdi,10.0,0.3,-0.231016,True,-0.351064
+B6_Expanded_Balanced_Sensitivity,broadband,10.0,0.3,-0.149416,True,-0.351064
+B6_Expanded_Balanced_Sensitivity,hightech_share,10.0,0.3,0.548559,True,-0.351064
+B6_Expanded_Balanced_Sensitivity,internet_users,10.0,0.3,0.062187,True,-0.351064
+B6_Expanded_Balanced_Sensitivity,log_pop,10.0,0.3,-0.065094,True,-0.351064
+B6_Expanded_Balanced_Sensitivity,log_scipub,10.0,0.3,0.898192,True,-0.351064

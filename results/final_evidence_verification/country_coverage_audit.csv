@@ -1,0 +1,29 @@
+Country,Status,OECD_MSTI_Years,WDI_Macro_Years,Comtrade_Cache_Years,HS4_Catalog_Coverage,Merged_Grid_Rows,PostFilter_AtRisk_Rows,Coverage_Classification
+USA,Original 18,16/16 (2009-2024),16/16,16/16 (288 batch),324/324,5184,217,Complete Analytical Coverage
+DEU,Original 18,16/16 (2009-2024),16/16,16/16 (288 batch),324/324,5184,142,Complete Analytical Coverage
+JPN,Original 18,16/16 (2009-2024),16/16,16/16 (288 batch),324/324,5184,135,Complete Analytical Coverage
+FRA,Original 18,16/16 (2009-2024),16/16,16/16 (288 batch),324/324,5184,240,Complete Analytical Coverage
+GBR,Original 18,15/16 (2024 via WDI),16/16,16/16 (288 batch),324/324,5184,242,Complete Analytical Coverage
+KOR,Original 18,16/16 (2009-2024),16/16,16/16 (288 batch),324/324,5184,222,Complete Analytical Coverage
+SGP,Original 18,15/16 (2024 via WDI),16/16,16/16 (288 batch),324/324,5184,191,Complete Analytical Coverage
+ISR,Original 18,16/16 (2009-2024),16/16,16/16 (288 batch),324/324,5184,204,Complete Analytical Coverage
+NLD,Original 18,16/16 (2009-2024),16/16,16/16 (288 batch),324/324,5184,255,Complete Analytical Coverage
+IRL,Original 18,16/16 (2009-2024),16/16,16/16 (288 batch),324/324,5184,254,Complete Analytical Coverage
+CHN,Original 18,16/16 (2009-2024),16/16,16/16 (288 batch),324/324,5184,212,Complete Analytical Coverage
+IND,Original 18,0/16 (WDI source),12/16 (missing 2019-2024 R&D),16/16 (288 batch),324/324,5184,268,Partial Coverage (44 R&D Rows Missing)
+BRA,Original 18,0/16 (WDI source),16/16,16/16 (288 batch),324/324,5184,319,Complete Analytical Coverage
+MEX,Original 18,9/16 (WDI merge),16/16,16/16 (288 batch),324/324,5184,211,Complete Analytical Coverage
+POL,Original 18,16/16 (2009-2024),16/16,16/16 (288 batch),324/324,5184,322,Complete Analytical Coverage
+CZE,Original 18,16/16 (2009-2024),16/16,16/16 (288 batch),324/324,5184,263,Complete Analytical Coverage
+TUR,Original 18,16/16 (2009-2024),16/16,16/16 (288 batch),324/324,5184,319,Complete Analytical Coverage
+MYS,Original 18,0/16 (WDI source),"10/16 (missing 2011-2015, 2017 R&D)",16/16 (288 batch),324/324,5184,131,Partial Coverage (56 R&D Rows Missing)
+AUT,Candidate 10,16/16 (2009-2024),0/16 (Not on disk),0/16 (Not in cache),Unextracted,0,0,Insufficient Coverage (Missing from Cache)
+BEL,Candidate 10,16/16 (2009-2024),0/16 (Not on disk),0/16 (Not in cache),Unextracted,0,0,Insufficient Coverage (Missing from Cache)
+CAN,Candidate 10,16/16 (2009-2024),0/16 (Not on disk),0/16 (Not in cache),Unextracted,0,0,Insufficient Coverage (Missing from Cache)
+DNK,Candidate 10,16/16 (2009-2024),0/16 (Not on disk),0/16 (Not in cache),Unextracted,0,0,Insufficient Coverage (Missing from Cache)
+ESP,Candidate 10,16/16 (2009-2024),0/16 (Not on disk),0/16 (Not in cache),Unextracted,0,0,Insufficient Coverage (Missing from Cache)
+FIN,Candidate 10,16/16 (2009-2024),0/16 (Not on disk),0/16 (Not in cache),Unextracted,0,0,Insufficient Coverage (Missing from Cache)
+ITA,Candidate 10,16/16 (2009-2024),0/16 (Not on disk),0/16 (Not in cache),Unextracted,0,0,Insufficient Coverage (Missing from Cache)
+NOR,Candidate 10,16/16 (2009-2024),0/16 (Not on disk),0/16 (Not in cache),Unextracted,0,0,Insufficient Coverage (Missing from Cache)
+PRT,Candidate 10,16/16 (2009-2024),0/16 (Not on disk),0/16 (Not in cache),Unextracted,0,0,Insufficient Coverage (Missing from Cache)
+SWE,Candidate 10,16/16 (2009-2024),0/16 (Not on disk),0/16 (Not in cache),Unextracted,0,0,Insufficient Coverage (Missing from Cache)

@@ -1,0 +1,8 @@
+Specification,Type,Outcome_RCA_Threshold,Density_RCA_Threshold,Total_Structural_Grid,Boundary_Rows_Lag2,Inactive_HS_Rows,Observed_Transitions,Incumbents_Excluded,At_Risk_Population,At_Risk_Events,Complete_Case_N,Complete_Case_Events,Entry_Rate_Pct
+Dual_RCA_0.8,Dual,0.8,0.8,6912,864,139,5994,2226,3768,203,3680,194,5.272
+Baseline_RCA_1.0,Baseline / Dual,1.0,1.0,6912,864,125,5994,1747,4247,173,4147,166,4.003
+Dual_RCA_1.2,Dual,1.2,1.2,6912,864,108,5994,1456,4538,135,4426,128,2.892
+Outcome_Only_RCA_0.8,Outcome_Only,0.8,1.0,6912,864,139,5994,2226,3768,203,3680,194,5.272
+Outcome_Only_RCA_1.2,Outcome_Only,1.2,1.0,6912,864,108,5994,1456,4538,135,4426,128,2.892
+Density_Only_RCA_0.8,Density_Only,1.0,0.8,6912,864,125,5994,1747,4247,173,4147,166,4.003
+Density_Only_RCA_1.2,Density_Only,1.0,1.2,6912,864,125,5994,1747,4247,173,4147,166,4.003

@@ -1,0 +1,101 @@
+================================================================================
+DEPENDENCE-AWARE BOOTSTRAP AUDIT FOR LAYER B MODEL COMPARISONS
+================================================================================
+Execution Timestamp: 2026-10-31 01:03:26 UTC
+Platform: Windows-11-10.0.26300-SP0 | Python 3.14.2
+NumPy: 2.4.2 | Pandas: 3.0.1
+Loading prediction file: C:\Users\tngur\Desktop\modules\sem2\rp\Innovation_Ecosystem\results\week6\final\improvement\xgboost_b7\b7_predictions.csv
+Evaluation sample dimensions: (1713, 11)
+Columns present: ['country', 'year', 'product_code', 'product_name', 'actual_entry', 'pred_prob_b2_macro', 'pred_prob_b4_firth', 'pred_prob_b6_elasticnet', 'pred_prob_b7_base', 'pred_prob_b7_expanded', 'pred_prob_b7_weighted_sensitivity']
+
+Sample Verification:
+  Total test observations: 1713
+  Total actual entry events: 76 (prevalence = 4.437%)
+  Chronological test window: 2019 to 2024 (6 years)
+
+Point Evaluation Metrics (Test Set 2019-2024, N=1,713, Events=76):
+  B2 Macro:         ROC-AUC = 0.711125 | PR-AUC = 0.092916
+  B4 Firth:         ROC-AUC = 0.712516 | PR-AUC = 0.093094
+  B6 ElasticNet:    ROC-AUC = 0.721289 | PR-AUC = 0.083693
+  B7 Base Tree:     ROC-AUC = 0.623867 | PR-AUC = 0.069054
+  B7 Expanded Tree: ROC-AUC = 0.662814 | PR-AUC = 0.075049
+
+Panel Grouping Cardinalities:
+  Unique Countries (C):                18
+  Unique Products (P):                 24
+  Unique Country-Product Dyads (CP):   327 (out of 432 theoretical grid cells)
+  Unique Test Years (Y):               6 ([2019, 2020, 2021, 2022, 2023, 2024])
+
+Country Cluster Breakdown (18 clusters):
+  Obs per country: min=43, max=138, mean=95.17, median=93.5
+  Events per country: min=0, max=14, mean=4.22, median=4.0
+  Zero-event countries: ['BRA', 'FRA', 'IND'] (3 of 18)
+  Top event country: ISR (14 events, 18.4% of total events)
+
+Product Cluster Breakdown (24 clusters):
+  Obs per product: min=34, max=84, mean=71.38, median=71.5
+  Events per product: min=0, max=8, mean=3.17
+  Zero-event products: [8541] (1 of 24)
+
+Country-Product Trajectory Breakdown (327 clusters):
+  Obs per trajectory (years): min=1, max=6, mean=5.24, median=6.0
+  Trajectories with all 6 years (2019-2024): 238 (72.8%)
+  Trajectories with 0 events: 275 (84.1%)
+  Trajectories with 1 event:  30 (9.2%)
+  Trajectories with >1 event: 22 (6.7%)
+
+================================================================================
+RUNNING REPLICATION MATRIX (B=2,000 per method per comparison, Seed=42)
+================================================================================
+
+--- Comparison: B6 Expanded vs B4 Firth ---
+  Observed Point Differences: Delta ROC = +0.008773 | Delta PR = -0.009401
+  Row-Level IID (Baseline)                      | Mean=+0.0092 SE=0.0171 CI=[-0.0224, +0.0438] (W=0.0662) p=0.5990 | Valid=2000/2000
+  Country-Product Trajectory Cluster (G=327)    | Mean=+0.0085 SE=0.0182 CI=[-0.0250, +0.0451] (W=0.0701) p=0.6610 | Valid=2000/2000
+  Country-Level Cluster (G=18)                  | Mean=+0.0054 SE=0.0216 CI=[-0.0329, +0.0522] (W=0.0850) p=0.8640 | Valid=2000/2000
+  Product-Level Cluster (G=24)                  | Mean=+0.0098 SE=0.0171 CI=[-0.0221, +0.0448] (W=0.0669) p=0.5740 | Valid=2000/2000
+  Two-Way Country x Product Grid Cluster        | Mean=+0.0070 SE=0.0345 CI=[-0.0491, +0.0873] (W=0.1364) p=0.9390 | Valid=2000/2000
+
+--- Comparison: B7 Expanded vs B4 Firth ---
+  Observed Point Differences: Delta ROC = -0.049702 | Delta PR = -0.018045
+  Row-Level IID (Baseline)                      | Mean=-0.0499 SE=0.0272 CI=[-0.1033, +0.0022] (W=0.1056) p=0.0600 | Valid=2000/2000
+  Country-Product Trajectory Cluster (G=327)    | Mean=-0.0496 SE=0.0326 CI=[-0.1157, +0.0113] (W=0.1270) p=0.1200 | Valid=2000/2000
+  Country-Level Cluster (G=18)                  | Mean=-0.0510 SE=0.0441 CI=[-0.1381, +0.0348] (W=0.1729) p=0.2370 | Valid=2000/2000
+  Product-Level Cluster (G=24)                  | Mean=-0.0484 SE=0.0354 CI=[-0.1230, +0.0178] (W=0.1408) p=0.1620 | Valid=2000/2000
+  Two-Way Country x Product Grid Cluster        | Mean=-0.0493 SE=0.0627 CI=[-0.1806, +0.0698] (W=0.2504) p=0.4040 | Valid=2000/2000
+
+--- Comparison: B7 Base vs B4 Firth ---
+  Observed Point Differences: Delta ROC = -0.088649 | Delta PR = -0.024040
+  Row-Level IID (Baseline)                      | Mean=-0.0890 SE=0.0277 CI=[-0.1434, -0.0336] (W=0.1098) p=0.0010 | Valid=2000/2000
+  Country-Product Trajectory Cluster (G=327)    | Mean=-0.0884 SE=0.0319 CI=[-0.1509, -0.0279] (W=0.1230) p=0.0050 | Valid=2000/2000
+  Country-Level Cluster (G=18)                  | Mean=-0.0873 SE=0.0405 CI=[-0.1723, -0.0122] (W=0.1602) p=0.0320 | Valid=2000/2000
+  Product-Level Cluster (G=24)                  | Mean=-0.0875 SE=0.0281 CI=[-0.1437, -0.0320] (W=0.1118) p=0.0000 | Valid=2000/2000
+  Two-Way Country x Product Grid Cluster        | Mean=-0.0863 SE=0.0593 CI=[-0.2076, +0.0319] (W=0.2395) p=0.1210 | Valid=2000/2000
+
+--- Comparison: B7 Expanded vs B6 Expanded ---
+  Observed Point Differences: Delta ROC = -0.058475 | Delta PR = -0.008644
+  Row-Level IID (Baseline)                      | Mean=-0.0591 SE=0.0245 CI=[-0.1093, -0.0126] (W=0.0967) p=0.0160 | Valid=2000/2000
+  Country-Product Trajectory Cluster (G=327)    | Mean=-0.0580 SE=0.0309 CI=[-0.1215, +0.0005] (W=0.1220) p=0.0510 | Valid=2000/2000
+  Country-Level Cluster (G=18)                  | Mean=-0.0565 SE=0.0416 CI=[-0.1407, +0.0213] (W=0.1620) p=0.1760 | Valid=2000/2000
+  Product-Level Cluster (G=24)                  | Mean=-0.0583 SE=0.0311 CI=[-0.1221, -0.0009] (W=0.1212) p=0.0440 | Valid=2000/2000
+  Two-Way Country x Product Grid Cluster        | Mean=-0.0562 SE=0.0594 CI=[-0.1817, +0.0542] (W=0.2359) p=0.3120 | Valid=2000/2000
+
+--- Comparison: B4 Firth vs B2 Macro ---
+  Observed Point Differences: Delta ROC = +0.001391 | Delta PR = +0.000178
+  Row-Level IID (Baseline)                      | Mean=+0.0014 SE=0.0009 CI=[-0.0002, +0.0033] (W=0.0035) p=0.0930 | Valid=2000/2000
+  Country-Product Trajectory Cluster (G=327)    | Mean=+0.0014 SE=0.0011 CI=[-0.0006, +0.0038] (W=0.0044) p=0.2030 | Valid=2000/2000
+  Country-Level Cluster (G=18)                  | Mean=+0.0013 SE=0.0015 CI=[-0.0013, +0.0048] (W=0.0061) p=0.3760 | Valid=2000/2000
+  Product-Level Cluster (G=24)                  | Mean=+0.0013 SE=0.0012 CI=[-0.0007, +0.0038] (W=0.0045) p=0.2650 | Valid=2000/2000
+  Two-Way Country x Product Grid Cluster        | Mean=+0.0013 SE=0.0022 CI=[-0.0020, +0.0066] (W=0.0087) p=0.5510 | Valid=2000/2000
+
+================================================================================
+TWO-WAY CAMERON-GELBACH-MILLER (CGM) VARIANCE SYNTHESIS
+================================================================================
+  B6 Expanded vs B4 Firth      | SE_C=0.0216, SE_P=0.0171, SE_CP=0.0182 -> SE_CGM=0.0206 | 95% CI=[-0.0317, +0.0492] (W=0.0809) p=0.6709
+  B7 Expanded vs B4 Firth      | SE_C=0.0441, SE_P=0.0354, SE_CP=0.0326 -> SE_CGM=0.0462 | 95% CI=[-0.1402, +0.0408] (W=0.1810) p=0.2818
+  B7 Base vs B4 Firth          | SE_C=0.0405, SE_P=0.0281, SE_CP=0.0319 -> SE_CGM=0.0375 | 95% CI=[-0.1622, -0.0151] (W=0.1471) p=0.0182
+  B7 Expanded vs B6 Expanded   | SE_C=0.0416, SE_P=0.0311, SE_CP=0.0309 -> SE_CGM=0.0417 | 95% CI=[-0.1402, +0.0233] (W=0.1635) p=0.1610
+  B4 Firth vs B2 Macro         | SE_C=0.0015, SE_P=0.0012, SE_CP=0.0011 -> SE_CGM=0.0016 | 95% CI=[-0.0017, +0.0045] (W=0.0062) p=0.3780
+Saved audit CSVs to: C:\Users\tngur\Desktop\modules\sem2\rp\Innovation_Ecosystem\results\final_evidence_verification\bootstrap_dependence_audit
+Saved audit CSVs to: C:\Users\tngur\Desktop\modules\sem2\rp\Innovation_Ecosystem_Cleaned\results\final_evidence_verification\bootstrap_dependence_audit
+Wrote markdown reports and execution log to: C:\Users\tngur\Desktop\modules\sem2\rp\Innovation_Ecosystem\results\final_evidence_verification\bootstrap_dependence_audit

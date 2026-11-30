@@ -1,0 +1,6 @@
+Model,Validation_Design,Prevalence_Base_Rate,ROC_AUC,PR_AUC,PR_AUC_Lift_vs_Baseline,Brier_Score,Calibration_Assessment,Discrimination_Assessment
+Logistic_Regression_Standard,18-Fold Grouped Leave-One-Country-Out (LOCO),0.04,0.6925,0.0805,2.01,0.0381,Well calibrated (Brier < 0.05),Moderate discrimination
+Logistic_Regression_Balanced,18-Fold Grouped Leave-One-Country-Out (LOCO),0.04,0.6953,0.0769,1.92,0.2285,Imbalanced probability spread,Moderate discrimination
+Random_Forest,18-Fold Grouped Leave-One-Country-Out (LOCO),0.04,0.608,0.0571,1.43,0.0396,Well calibrated (Brier < 0.05),Moderate discrimination
+XGBoost_Baseline,18-Fold Grouped Leave-One-Country-Out (LOCO),0.04,0.5558,0.0518,1.29,0.0395,Well calibrated (Brier < 0.05),Weak/Overfit
+XGBoost_Regularized,18-Fold Grouped Leave-One-Country-Out (LOCO),0.04,0.6048,0.0582,1.45,0.0382,Well calibrated (Brier < 0.05),Moderate discrimination

@@ -1,0 +1,4 @@
+Model,CV_Scheme,ROC_AUC,PR_AUC,Brier_Score,Baseline_Entry_Rate
+Logit_GLM,Grouped Leave-One-Country-Out (18 Folds),0.6947,0.0821,0.038,0.04
+Random_Forest,Grouped Leave-One-Country-Out (18 Folds),0.608,0.0571,0.0396,0.04
+XGBoost,Grouped Leave-One-Country-Out (18 Folds),0.5558,0.0518,0.0395,0.04

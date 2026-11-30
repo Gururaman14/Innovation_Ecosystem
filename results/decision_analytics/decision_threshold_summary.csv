@@ -1,0 +1,5 @@
+Model,Opt_F1_Threshold,Opt_F1_Score,Opt_F1_Precision,Opt_F1_Recall,Opt_Cost_Threshold,Opt_Cost_Recall
+Model_B2_Macro,0.0788,0.162,0.1106,0.3026,0.0788,0.3026
+Model_B4_Firth,0.0788,0.1559,0.105,0.3026,0.0788,0.3026
+Model_B6_ElasticNet,0.0493,0.1532,0.0864,0.6711,0.1329,0.1053
+Model_B7_XGBoost,0.0297,0.1308,0.072,0.7105,0.1575,0.0526

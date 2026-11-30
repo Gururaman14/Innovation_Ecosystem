@@ -1,0 +1,3 @@
+panel,total_rows,positive_trade_rows,positive_trade_pct,confirmed_zero_rows,confirmed_zero_pct,unobserved_trade_rows,unobserved_trade_pct,min_export_usd,p25_export_usd,median_export_usd,mean_export_usd,p75_export_usd,max_export_usd,total_export_volume_usd
+Layer A (Universe),93312,88916,95.29,4396,4.71,0,0.0,0.744,6591718.992000001,60001738.0,1029368526.1276182,398822434.0,256902000000.0,91527331869163.3
+Layer B (Targets),6912,6845,99.03,67,0.97,0,0.0,4426.505,218032351.0,1034024886.0,5201704938.39325,3908657655.0,256902000000.0,35605670303301.8

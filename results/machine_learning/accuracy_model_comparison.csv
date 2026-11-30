@@ -1,0 +1,18 @@
+Model,Threshold_Strategy,Decision_Threshold,Evaluation_Sample_N,Positive_Events,Prevalence_Base_Rate,Accuracy,Accuracy_Pct,Balanced_Accuracy,Precision,Recall_Sensitivity,Specificity,F1_Score,ROC_AUC,PR_AUC,PR_AUC_Lift,Brier_Score,Reaches_90pct_Accuracy,Is_Accuracy_Meaningful
+Baseline_Always_Negative,Constant_Rule,tau = 1.0 (Always 0),4147,166,0.04,0.96,96.00%,0.5,0.0,0.0,1.0,0.0,0.5,0.04,1.0,0.04,YES,NO (Trivial Null Prediction)
+Baseline_Random_Prevalence,Stochastic_Rule,p ~ Bernoulli(0.040),4147,166,0.04,0.9195,91.95%,0.4904,0.0227,0.0241,0.9568,0.0234,0.5,0.04,1.0,0.0384,YES,NO
+Logistic_Regression_Standard,Standard_Fixed_Threshold,tau = 0.50,4147,166,0.04,0.96,96.00%,0.5,0.0,0.0,1.0,0.0,0.6925,0.0805,2.01,0.0381,YES,NO (Trivial Null Prediction)
+Logistic_Regression_Balanced,Standard_Fixed_Threshold,tau = 0.50,4147,166,0.04,0.6769,67.69%,0.6499,0.0746,0.6205,0.6792,0.1332,0.6953,0.0769,1.92,0.2285,NO,YES (Balanced Detection)
+Random_Forest,Standard_Fixed_Threshold,tau = 0.50,4147,166,0.04,0.9592,95.92%,0.4996,0.0,0.0,0.9992,0.0,0.608,0.0571,1.43,0.0396,YES,NO (Trivial Null Prediction)
+XGBoost_Baseline,Standard_Fixed_Threshold,tau = 0.50,4147,166,0.04,0.96,96.00%,0.5,0.0,0.0,1.0,0.0,0.5558,0.0518,1.29,0.0395,YES,NO (Trivial Null Prediction)
+XGBoost_Regularized,Standard_Fixed_Threshold,tau = 0.50,4147,166,0.04,0.96,96.00%,0.5,0.0,0.0,1.0,0.0,0.6046,0.0581,1.45,0.0382,YES,NO (Trivial Null Prediction)
+Logistic_Regression_Standard,Training_Fold_Tuned_F1,Mean tau = 0.086 (Fold-Trained),4147,166,0.04,0.8519,85.19%,0.5679,0.0805,0.259,0.8767,0.1229,0.6925,0.0805,2.01,0.0381,NO,NO
+Logistic_Regression_Standard,Training_Fold_Tuned_Youden_J,Mean tau = 0.031 (Fold-Trained),4147,166,0.04,0.5259,52.59%,0.6405,0.0618,0.7651,0.516,0.1144,0.6925,0.0805,2.01,0.0381,NO,YES (Balanced Detection)
+Logistic_Regression_Balanced,Training_Fold_Tuned_F1,Mean tau = 0.701 (Fold-Trained),4147,166,0.04,0.7955,79.55%,0.5875,0.0748,0.3614,0.8136,0.124,0.6953,0.0769,1.92,0.2285,NO,NO
+Logistic_Regression_Balanced,Training_Fold_Tuned_Youden_J,Mean tau = 0.426 (Fold-Trained),4147,166,0.04,0.545,54.50%,0.6504,0.0643,0.7651,0.5358,0.1186,0.6953,0.0769,1.92,0.2285,NO,YES (Balanced Detection)
+Random_Forest,Training_Fold_Tuned_F1,Mean tau = 0.109 (Fold-Trained),4147,166,0.04,0.8982,89.82%,0.5083,0.0493,0.0843,0.9322,0.0622,0.608,0.0571,1.43,0.0396,NO,NO
+Random_Forest,Training_Fold_Tuned_Youden_J,Mean tau = 0.055 (Fold-Trained),4147,166,0.04,0.5768,57.68%,0.5833,0.0549,0.5904,0.5762,0.1005,0.608,0.0571,1.43,0.0396,NO,NO
+XGBoost_Baseline,Training_Fold_Tuned_F1,Mean tau = 0.108 (Fold-Trained),4147,166,0.04,0.9265,92.65%,0.5056,0.0516,0.0482,0.9631,0.0498,0.5558,0.0518,1.29,0.0395,YES,NO
+XGBoost_Baseline,Training_Fold_Tuned_Youden_J,Mean tau = 0.048 (Fold-Trained),4147,166,0.04,0.7053,70.53%,0.5406,0.051,0.3614,0.7197,0.0894,0.5558,0.0518,1.29,0.0395,NO,NO
+XGBoost_Regularized,Training_Fold_Tuned_F1,Mean tau = 0.073 (Fold-Trained),4147,166,0.04,0.9322,93.22%,0.5029,0.0472,0.0361,0.9696,0.041,0.6046,0.0581,1.45,0.0382,YES,NO
+XGBoost_Regularized,Training_Fold_Tuned_Youden_J,Mean tau = 0.048 (Fold-Trained),4147,166,0.04,0.6098,60.98%,0.6178,0.0627,0.6265,0.6091,0.1139,0.6046,0.0581,1.45,0.0382,NO,YES (Balanced Detection)

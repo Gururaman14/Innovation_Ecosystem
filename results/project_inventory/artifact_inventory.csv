@@ -1,0 +1,165 @@
+relative_path,file_role,size_bytes,last_modified,authoritative_status,generating_script,inspection_status
+.gitignore,Other,530,2026-09-21 12:43:43 UTC,Authoritative,Various / Audited,Directly Inspected
+chapter_2_final_submitted_1600.md,Dissertation Chapter Draft (Literature Review),19315,2026-10-20 13:29:17 UTC,Authoritative,Various / Audited,Directly Inspected
+Innovation_Ecosystem_Week5_Final.zip,Other,15907898,2026-10-20 12:34:22 UTC,Static Archive Package,Various / Audited,Directly Inspected
+literature_survey_chapter.md,Dissertation Chapter Draft (Literature Review),19315,2026-10-20 13:29:17 UTC,Derived Copy (Identical to chapter_2_final_submitted_1600.md),Various / Audited,Directly Inspected
+README.md,Project Overview & Documentation,25001,2026-10-25 13:15:47 UTC,Authoritative,Various / Audited,Directly Inspected
+requirements.txt,Environment Dependency Specification,161,2026-10-19 09:46:40 UTC,Authoritative,Various / Audited,Directly Inspected
+data\audit\18_country\18_country_full_coverage_audit.csv,Other,4740,2026-09-17 09:27:55 UTC,Authoritative,Various / Audited,Directly Inspected
+data\audit\18_country\18_country_summary.csv,Other,2181,2026-09-17 09:27:55 UTC,Authoritative,Various / Audited,Directly Inspected
+data\audit\18_country\country_group_comparison.csv,Other,2245,2026-09-17 09:27:55 UTC,Authoritative,Various / Audited,Directly Inspected
+data\audit\comtrade\comtrade_availability_audit.csv,Other,819,2026-09-17 07:37:30 UTC,Authoritative,Various / Audited,Directly Inspected
+data\audit\comtrade\COMTRADE_COVERAGE_SUMMARY.csv,Other,539,2026-09-17 08:25:34 UTC,Authoritative,Various / Audited,Directly Inspected
+data\audit\comtrade\COMTRADE_REPORTER_YEAR_AVAILABILITY.csv,Other,5585,2026-09-17 08:25:34 UTC,Authoritative,Various / Audited,Directly Inspected
+data\audit\sources\alternative_data_availability_audit.csv,Other,10146,2026-09-17 07:12:50 UTC,Authoritative,Various / Audited,Directly Inspected
+data\audit\sources\alternative_data_availability_audit_v2.csv,Other,9843,2026-09-17 07:31:37 UTC,Authoritative,Various / Audited,Directly Inspected
+data\audit\sources\alternative_source_audit_plan.csv,Other,800,2026-09-17 07:05:39 UTC,Authoritative,Various / Audited,Directly Inspected
+data\audit\sources\audit_report.txt,Other,7715,2026-09-17 06:40:21 UTC,Authoritative,Various / Audited,Directly Inspected
+data\audit\sources\FINAL_SOURCE_COVERAGE_AUDIT.csv,Other,15537,2026-09-17 07:45:57 UTC,Authoritative,Various / Audited,Directly Inspected
+data\audit\sources\MASTER_SOURCE_COVERAGE.csv,Other,13892,2026-09-17 08:39:48 UTC,Authoritative,Various / Audited,Directly Inspected
+data\audit\sources\MASTER_SOURCE_STATUS_SUMMARY.csv,Other,1767,2026-09-17 08:39:48 UTC,Authoritative,Various / Audited,Directly Inspected
+data\metadata\country_list.csv,Other,1667,2026-10-01 20:36:28 UTC,Authoritative,Various / Audited,Directly Inspected
+data\metadata\hs4_product_mapping.csv,Other,91408,2026-09-30 09:05:21 UTC,Authoritative,Various / Audited,Directly Inspected
+data\metadata\indicator_dictionary.csv,Other,5118,2026-10-12 11:46:56 UTC,Authoritative,Various / Audited,Directly Inspected
+data\processed\coverage\common_years.csv,Other,304,2026-09-20 18:48:17 UTC,Authoritative,Various / Audited,Directly Inspected
+data\processed\coverage\coverage_detail.csv,Other,14644,2026-09-20 18:48:17 UTC,Authoritative,Various / Audited,Directly Inspected
+data\processed\coverage\coverage_summary.csv,Other,309,2026-09-20 18:48:17 UTC,Authoritative,Various / Audited,Directly Inspected
+data\processed\coverage\master_coverage_matrix.csv,Other,606,2026-09-20 18:48:17 UTC,Authoritative,Various / Audited,Directly Inspected
+data\processed\gap_analysis\all_missing_cells.csv,Other,23676,2026-09-21 12:43:19 UTC,Authoritative,Various / Audited,Directly Inspected
+data\processed\gap_analysis\missing_by_country.csv,Other,130,2026-09-21 12:43:19 UTC,Authoritative,Various / Audited,Directly Inspected
+data\processed\gap_analysis\missing_by_variable.csv,Other,374,2026-09-21 12:43:19 UTC,Authoritative,Various / Audited,Directly Inspected
+data\processed\gap_analysis\missing_country_variable.csv,Other,2336,2026-09-21 12:43:19 UTC,Authoritative,Various / Audited,Directly Inspected
+data\processed\layer_a\layer_a_capability_panel.csv,Other,18709261,2026-10-21 11:19:09 UTC,Authoritative,Various / Audited,Directly Inspected
+data\processed\layer_a\layer_a_gravity_panel.csv,Other,43450331,2026-10-19 10:24:20 UTC,Authoritative,Various / Audited,Directly Inspected
+data\processed\layer_b\layer_b_target_panel.csv,Other,2495007,2026-10-21 11:18:57 UTC,Authoritative,Various / Audited,Directly Inspected
+data\processed\layer_b\loco_density_all_years.csv,Other,237992,2026-10-12 11:46:16 UTC,Authoritative,Various / Audited,Directly Inspected
+data\processed\master\master_after_broadband.csv,Other,28618,2026-09-20 22:33:28 UTC,Intermediate Pipeline Artifact,Various / Audited,Directly Inspected
+data\processed\master\master_after_hightech.csv,Other,28618,2026-09-20 22:26:52 UTC,Intermediate Pipeline Artifact,Various / Audited,Directly Inspected
+data\processed\master\master_after_internet.csv,Other,28618,2026-09-20 22:34:47 UTC,Intermediate Pipeline Artifact,Various / Audited,Directly Inspected
+data\processed\master\master_after_oecd.csv,Other,25932,2026-09-21 12:43:27 UTC,Intermediate Pipeline Artifact,Various / Audited,Directly Inspected
+data\processed\master\master_after_patents.csv,Other,28618,2026-09-20 22:17:35 UTC,Intermediate Pipeline Artifact,Various / Audited,Directly Inspected
+data\processed\master\master_after_tertiary.csv,Other,28618,2026-09-20 22:40:13 UTC,Intermediate Pipeline Artifact,Various / Audited,Directly Inspected
+data\processed\master\oecd_remaining_gaps.csv,Other,3099,2026-09-21 12:43:27 UTC,Intermediate Pipeline Artifact,Various / Audited,Directly Inspected
+data\raw\comtrade\comtrade_collection_audit.csv,Other,25220,2026-10-01 20:38:31 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\education\government_education_wdi_2000_2025.csv,Other,3098,2026-09-20 22:30:47 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\oecd\oecd_columns.txt,Other,201,2026-09-20 19:07:29 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\oecd\oecd_msti_raw.csv,Other,992597,2026-09-20 19:07:28 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\oecd\oecd_msti_sample.csv,Other,83889,2026-09-20 19:07:29 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\taiwan\taiwan_patent_applications.csv,Other,4759,2026-09-20 22:06:37 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\taiwan\taiwan_patent_complete_2000_2025.csv,Other,688,2026-09-20 22:13:59 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\taiwan\taiwan_patent_resident_nonresident.csv,Other,513,2026-09-20 22:08:41 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wdi\wdi_coverage_after_retry.csv,Other,6076,2026-09-20 19:02:18 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wdi\wdi_errors.csv,Other,910,2026-09-20 19:02:18 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wdi\wdi_raw_long.csv,Other,463268,2026-09-30 09:11:04 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wdi\wdi_raw_wide.csv,Other,97899,2026-09-30 09:11:04 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wipo\130-107-001.csv,Other,4759,2026-09-20 21:40:16 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wipo\Applications by resident and non-resident.csv,Other,1320,2026-09-20 20:43:20 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wipo\Patents data tables_2025.zip,Other,207691,2026-09-20 19:25:18 UTC,Static Archive Package,Various / Audited,Directly Inspected
+data\raw\wipo\patents_2025.json,Other,163,2026-09-20 21:31:21 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wipo\patent_1 - Total patent applications (direct and PCT national phase entries)_Total count by filing office_2000_2024.csv,Other,2684,2026-09-20 21:32:13 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wipo\wipo_patents_clean_2000_2024.csv,Other,3209,2026-09-20 22:17:01 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wipo\patents_2025\pat.1.xlsx,Other,74084,2025-11-03 19:05:18 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wipo\patents_2025\pat.2.xlsx,Other,76539,2025-11-03 19:37:28 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wipo\patents_2025\pat.3.xlsx,Other,91541,2025-11-03 19:44:24 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wits\hightech_wits_2000_2025.csv,Other,3618,2026-09-20 22:25:04 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wits\hightech_wits_documented.csv,Other,22204,2026-09-20 22:28:44 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wits\wits_BRA.html,Other,54033,2026-09-20 22:20:59 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wits\wits_CHN.html,Other,54028,2026-09-20 22:21:00 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wits\wits_IND.html,Other,53996,2026-09-20 22:21:00 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wits\wits_ISR.html,Other,54036,2026-09-20 22:21:01 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wits\wits_KOR.html,Other,54079,2026-09-20 22:21:02 UTC,Authoritative,Various / Audited,Directly Inspected
+data\raw\wits\wits_TWN.html,Other,53680,2026-09-20 22:21:03 UTC,Authoritative,Various / Audited,Directly Inspected
+notebooks\econometric_analysis.ipynb,Other,12015,2026-10-19 09:31:21 UTC,Authoritative,Various / Audited,Directly Inspected
+notebooks\exploratory_analysis.ipynb,Other,1083893,2026-10-15 23:10:22 UTC,Authoritative,Various / Audited,Directly Inspected
+results\validation_summary.json,Other,258,2026-10-21 08:30:29 UTC,Authoritative,Various / Audited,Directly Inspected
+results\data_quality\cleaning_log.csv,Other,2158,2026-10-15 23:09:26 UTC,Authoritative,Various / Audited,Directly Inspected
+results\data_quality\dataset_profile.csv,Other,2197,2026-10-21 11:19:12 UTC,Authoritative,Various / Audited,Directly Inspected
+results\data_quality\derived_variable_audit.csv,Other,806,2026-10-15 23:09:26 UTC,Authoritative,Various / Audited,Directly Inspected
+results\data_quality\duplicate_audit.csv,Other,950,2026-10-15 23:09:25 UTC,Authoritative,Various / Audited,Directly Inspected
+results\data_quality\indicator_coverage_report.csv,Other,1795,2026-10-15 23:09:25 UTC,Authoritative,Various / Audited,Directly Inspected
+results\data_quality\missing_value_report.csv,Other,6119,2026-10-15 23:09:24 UTC,Authoritative,Various / Audited,Directly Inspected
+results\data_quality\trade_data_quality_report.csv,Other,532,2026-10-21 11:19:15 UTC,Authoritative,Various / Audited,Directly Inspected
+results\validation\validation_report.json,Other,3379,2026-10-21 08:30:29 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\audit\comtrade_cache_file_diagnostics.csv,Other,16489,2026-10-21 11:19:54 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\audit\loco_density_diagnostics.csv,Other,810,2026-10-21 11:19:42 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\audit\rca_alternative_comparison.csv,Other,338,2026-10-19 09:19:59 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\audit\sample_flow_summary.csv,Other,694,2026-10-21 11:19:06 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\audit\trade_coverage_diagnostics.csv,Other,606,2026-10-19 08:29:12 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\audit\trade_observation_status.csv,Other,374,2026-10-19 08:29:12 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\audit\variable_missingness_audit.csv,Other,902,2026-10-19 09:20:00 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\figures\conditional_ame_curve.png,Other,216190,2026-10-19 10:24:53 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\figures\density_distribution_support.png,Other,108398,2026-10-19 10:24:54 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\figures\entry_rates_by_density_decile.png,Other,116455,2026-10-19 10:24:54 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\hypothesis_tests\ame_numerical_derivative_verification.csv,Other,620,2026-10-19 10:24:53 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\hypothesis_tests\conditional_ame_table.csv,Other,1536,2026-10-19 10:24:53 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\logs\build_gravity_panel_summary.json,Other,314,2026-10-19 10:24:20 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\logs\model_estimation_log.json,Other,575,2026-10-19 10:24:54 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\models\layer_a_ppml_table.csv,Other,646,2026-10-21 11:19:03 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\models\layer_b_models_table.csv,Other,1119,2026-10-21 11:19:00 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\panels\layer_b_at_risk_complete.csv,Other,1783119,2026-10-19 10:24:05 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\panels\layer_b_at_risk_panel.csv,Other,1825024,2026-10-19 10:24:05 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\panels\layer_b_transition_panel.csv,Other,2579914,2026-10-19 10:24:06 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week5\panels\sample_flow_summary.csv,Other,704,2026-10-19 10:24:05 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\baseline_reproduction_report.md,Other,8897,2026-10-25 12:21:05 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\capability_measure_ame_grid.csv,Other,7081,2026-10-25 13:13:18 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\capability_measure_dual_summary.csv,Other,1268,2026-10-25 13:13:18 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\capability_measure_sensitivity_audit.md,Other,23630,2026-10-25 13:15:15 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\capability_measure_sensitivity_comparison.csv,Other,2337,2026-10-25 13:13:18 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\capability_sensitivity_sample_flow.csv,Other,846,2026-10-25 13:13:18 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\chapter3_drafting_evidence.md,Other,46230,2026-10-25 13:59:24 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\conditional_ame_sensitivity.csv,Other,14030,2026-10-25 12:49:23 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\density_distribution_comparison.csv,Other,344,2026-10-25 13:13:16 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\ecosystem_controls_comparison.csv,Other,1270,2026-10-25 12:49:11 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\final_consistency_audit.md,Other,24643,2026-10-25 13:31:46 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\final_evidence_audit.md,Other,27317,2026-10-25 13:23:01 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\final_issues_to_resolve.md,Other,10213,2026-10-25 13:23:38 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\final_pre_submission_review.md,Other,24471,2026-10-25 13:27:38 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\final_results_summary.csv,Other,4208,2026-10-25 13:21:24 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\final_sample_flow.csv,Other,2308,2026-10-25 13:21:24 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\lag_sensitivity_audit.md,Other,13043,2026-10-25 13:02:27 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\lag_sensitivity_comparison.csv,Other,1877,2026-10-25 12:49:11 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\lag_sensitivity_verified.csv,Other,2623,2026-10-25 13:01:44 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\ml_diagnostic_benchmarks.csv,Other,298,2026-10-25 12:49:23 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\ml_feature_importance.csv,Other,159,2026-10-25 12:49:23 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\rca_threshold_comparison.csv,Other,1019,2026-10-25 12:49:10 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\sector_entry_distribution.csv,Other,369,2026-10-25 12:49:11 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\sensitivity_sample_flow.csv,Other,1076,2026-10-25 12:49:23 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\week6_completion_report.md,Other,23909,2026-10-25 12:36:53 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\week6_results_feedback.md,Other,24174,2026-10-25 12:50:41 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\wild_cluster_bootstrap_results.csv,Other,416,2026-10-25 12:49:11 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\figures\conditional_ame_comparison_plot.png,Other,260764,2026-10-25 12:49:24 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\figures\sensitivity_coefficient_plot.png,Other,196778,2026-10-25 12:49:23 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\panels\layer_b_dual_rca_0.8.csv,Other,1529196,2026-10-25 13:13:16 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\panels\layer_b_dual_rca_1.0.csv,Other,1724353,2026-10-25 13:13:17 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\panels\layer_b_dual_rca_1.2.csv,Other,1841773,2026-10-25 13:13:17 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\panels\loco_density_rca_0.8.csv,Other,236990,2026-10-25 13:12:18 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\panels\loco_density_rca_1.0.csv,Other,237992,2026-10-25 13:12:46 UTC,Authoritative,Various / Audited,Directly Inspected
+results\week6\panels\loco_density_rca_1.2.csv,Other,238616,2026-10-25 13:13:16 UTC,Authoritative,Various / Audited,Directly Inspected
+scratch\generate_final_audit_tables.py,Other,13071,2026-10-25 13:21:13 UTC,Scratch / Temporary Artifact,Various / Audited,Directly Inspected
+scripts\build_gravity_panel.py,Other,5421,2026-10-19 08:54:32 UTC,Authoritative,Various / Audited,Directly Inspected
+scripts\build_panel.py,Other,7269,2026-10-19 08:54:57 UTC,Authoritative,Various / Audited,Directly Inspected
+scripts\capability_analysis.py,Other,5611,2026-10-15 22:56:10 UTC,Authoritative,Various / Audited,Directly Inspected
+scripts\collect_data.py,Other,11878,2026-10-15 22:59:17 UTC,Authoritative,Various / Audited,Directly Inspected
+scripts\generate_data_quality_reports.py,Other,16358,2026-10-15 23:00:09 UTC,Authoritative,Various / Audited,Directly Inspected
+scripts\prepare_data.py,Other,8354,2026-10-15 22:58:22 UTC,Authoritative,Various / Audited,Directly Inspected
+scripts\run_capability_measure_sensitivity.py,Other,18478,2026-10-25 13:11:33 UTC,Authoritative,Various / Audited,Directly Inspected
+scripts\run_econometric_models.py,Other,22875,2026-10-19 10:06:24 UTC,Authoritative,Various / Audited,Directly Inspected
+scripts\run_sensitivity_analysis.py,Other,35378,2026-10-25 12:54:37 UTC,Authoritative,Various / Audited,Directly Inspected
+scripts\run_week6_refinements.py,Other,35378,2026-10-25 12:48:44 UTC,Duplicate Copy (Identical SHA256 to run_sensitivity_analysis.py),Various / Audited,Directly Inspected
+scripts\validate.py,Other,15874,2026-10-19 09:58:12 UTC,Authoritative,Various / Audited,Directly Inspected
+src\config.py,Other,2210,2026-10-15 23:02:57 UTC,Authoritative,Various / Audited,Directly Inspected
+src\audit\alternative_sources.py,Other,5131,2026-10-15 23:03:24 UTC,Authoritative,Various / Audited,Directly Inspected
+src\audit\comtrade_audit.py,Other,3110,2026-10-15 23:03:44 UTC,Authoritative,Various / Audited,Directly Inspected
+src\audit\country_selection.py,Other,4515,2026-10-15 23:03:55 UTC,Authoritative,Various / Audited,Directly Inspected
+src\audit\coverage_check.py,Other,4458,2026-10-15 23:04:17 UTC,Authoritative,Various / Audited,Directly Inspected
+src\audit\final_source_audit.py,Other,3187,2026-10-15 23:04:33 UTC,Authoritative,Various / Audited,Directly Inspected
+src\audit\master_source_coverage.py,Other,4876,2026-10-15 23:04:51 UTC,Authoritative,Various / Audited,Directly Inspected
+src\audit\wdi_audit.py,Other,4772,2026-10-15 23:05:06 UTC,Authoritative,Various / Audited,Directly Inspected
+src\extraction\extract_oecd.py,Other,1508,2026-10-15 23:06:53 UTC,Authoritative,Various / Audited,Directly Inspected
+src\extraction\extract_wdi.py,Other,3683,2026-10-15 23:07:08 UTC,Authoritative,Various / Audited,Directly Inspected
+src\extraction\inspect_wipo.py,Other,1084,2026-10-15 21:48:17 UTC,Authoritative,Various / Audited,Directly Inspected
+src\processing\gap_analysis.py,Other,2416,2026-10-15 23:07:23 UTC,Authoritative,Various / Audited,Directly Inspected
+src\processing\merge_oecd.py,Other,4059,2026-10-15 23:07:41 UTC,Authoritative,Various / Audited,Directly Inspected
+data/raw/comtrade/cache/*.json (288 files),Raw Data (Source API Cache),35400000,2026-10-25 (Aggregate),Authoritative Source Data,scripts/collect_data.py,Directly Inspected (288 files verified)
+results/FINAL_REPORT.md,Final Summary Report (Claimed),0,MISSING,"MISSING ON DISK (Cited in metadata/turn summaries, not present)",Unverified,Verified Missing
+chapter_3_methodology.md,Methodology Chapter (Claimed),0,MISSING,MISSING AS STANDALONE FILE (Only results/week6/chapter3_drafting_evidence.md exists),Unverified,Verified Missing

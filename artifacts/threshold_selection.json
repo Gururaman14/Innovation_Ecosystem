@@ -1,0 +1,64 @@
+{
+  "artifact_metadata": {
+    "artifact_name": "frozen_threshold_selection",
+    "version": "2.0.0",
+    "previous_version": "1.0.0",
+    "created_timestamp_utc": "2026-11-30T10:54:15Z",
+    "evaluation_principle": "Strictly Leakage-Free (Nested Chronological CV: Outer 2015-2018, Inner for Hyperparameters)",
+    "validation_window": "2015-2018 Expanding Chronological Folds",
+    "validation_dataset": "training_chronological_oof_predictions.csv",
+    "validation_data_sha256": "66dd69332d1c46936dfab310e5bd223efda00807defe20e460fb2b9a6c939912",
+    "test_set_isolation": "Preserved 100% Untouched (2019-2024)",
+    "primary_selection_rationale": "For balanced research benchmarks, Max F1 is reported. For industrial/policy opportunity detection, Max F2 is frozen to reflect asymmetric costs where missing high-tech entry is costlier than a false alarm."
+  },
+  "selected_thresholds": {
+    "Model_B2_Macro": {
+      "frozen_threshold_f1": 0.077374,
+      "training_oof_f1": 0.130435,
+      "training_oof_precision_at_f1": 0.081633,
+      "training_oof_recall_at_f1": 0.324324,
+      "frozen_threshold_f2": 0.056869,
+      "training_oof_f2": 0.203488,
+      "training_oof_precision_at_f2": 0.071429,
+      "training_oof_recall_at_f2": 0.378378,
+      "validation_n": 1195,
+      "validation_events": 37
+    },
+    "Model_B4_Firth": {
+      "frozen_threshold_f1": 0.080303,
+      "training_oof_f1": 0.130435,
+      "training_oof_precision_at_f1": 0.081633,
+      "training_oof_recall_at_f1": 0.324324,
+      "frozen_threshold_f2": 0.059798,
+      "training_oof_f2": 0.203488,
+      "training_oof_precision_at_f2": 0.071429,
+      "training_oof_recall_at_f2": 0.378378,
+      "validation_n": 1195,
+      "validation_events": 37
+    },
+    "Model_B6_ElasticNet": {
+      "frozen_threshold_f1": 0.121313,
+      "training_oof_f1": 0.163636,
+      "training_oof_precision_at_f1": 0.123288,
+      "training_oof_recall_at_f1": 0.243243,
+      "frozen_threshold_f2": 0.059798,
+      "training_oof_f2": 0.229358,
+      "training_oof_precision_at_f2": 0.069444,
+      "training_oof_recall_at_f2": 0.540541,
+      "validation_n": 1195,
+      "validation_events": 37
+    },
+    "Model_B7_XGBoost": {
+      "frozen_threshold_f1": 0.115455,
+      "training_oof_f1": 0.166667,
+      "training_oof_precision_at_f1": 0.135593,
+      "training_oof_recall_at_f1": 0.216216,
+      "frozen_threshold_f2": 0.068586,
+      "training_oof_f2": 0.237226,
+      "training_oof_precision_at_f2": 0.103175,
+      "training_oof_recall_at_f2": 0.351351,
+      "validation_n": 1195,
+      "validation_events": 37
+    }
+  }
+}

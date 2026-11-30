@@ -1,0 +1,4 @@
+Model_ID,Model_Name,Mean_Predicted_Prob,Test_Event_Prevalence,Prevalence_Ratio,Calibration_In_The_Large_Intercept,Intercept_SE,Intercept_p_value_H0_zero,Calibration_Slope,Slope_SE,Slope_p_value_H0_one,Expected_Calibration_Error_ECE,Brier_Score,Log_Loss
+LOGIT_B1_CORE,Model B1 (Core Logit),0.042191,0.044367,0.951,0.0536,0.1185,0.6511,0.9215,0.1885,0.6769,0.014239,0.041694,0.175524
+LOGIT_B2_MACRO_BASELINE,Model B2 (Macro Baseline Logit),0.04208,0.044367,0.9485,0.0568,0.119,0.633,0.9995,0.1631,0.9977,0.006357,0.041538,0.170477
+LOGIT_B4_FIRTH_PENALIZED,Model B4 (Firth Penalized Logit),0.043382,0.044367,0.9778,0.0241,0.119,0.8393,1.005,0.1632,0.9754,0.005217,0.041531,0.170308

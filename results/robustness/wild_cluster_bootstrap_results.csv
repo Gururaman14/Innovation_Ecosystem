@@ -1,0 +1,2 @@
+Model,Parameter,Point_Estimate,Cluster_Robust_SE,Conventional_z,Conventional_p_value,Null_Score_Stat,Bootstrap_Replications_B,Bootstrap_Distribution,Country_Clusters_G,Wild_Cluster_Bootstrap_p_value,Inference_Conclusion
+Model B2 (Macro Controls),Density x R&D Interaction,0.7704,1.5991,0.4817,0.63,0.4841,999,Webb 6-Point,18,0.6547,Insignificant under both conventional and bootstrap inference (fail to reject H0)

@@ -1,0 +1,7 @@
+Model_ID,Model_Description,Test_ROC_AUC,Test_PR_AUC,PR_AUC_Lift,Brier_Score,Log_Loss,Mean_Predicted_Prob,Test_Event_Prevalence,Calibration_Intercept,Calibration_Slope,Expected_Calibration_Error_ECE,Calibration_Assessment
+B2_Macro_Logit,Frozen Benchmark B2 (Macro Baseline Logit),0.711125,0.092916,2.0943,0.041538,0.170477,0.04208,0.044367,0.0568,0.9995,0.006357,Well-Calibrated
+B4_Firth_Logit,Frozen Benchmark B4 (Firth Penalised Logit),0.712516,0.093094,2.0983,0.041531,0.170308,0.043382,0.044367,0.0241,1.005,0.005217,Well-Calibrated
+B6_ElasticNet,Phase 1 Model B6 (Expanded Elastic Net),0.721289,0.083693,1.8864,0.041895,0.171022,0.047177,0.044367,-0.0664,0.94,0.010712,Well-Calibrated
+B7_Base_XGBoost,"B7 Base XGBoost (depth=3, lr=0.05, n_est=100)",0.623867,0.069054,1.5565,0.042238,0.178649,0.036639,0.044367,0.2045,0.6322,0.014087,Moderate
+B7_Expanded_XGBoost,"B7 Expanded XGBoost (depth=3, lr=0.05, n_est=100)",0.662814,0.075049,1.6916,0.04228,0.17967,0.032685,0.044367,0.331,0.572,0.017501,Moderate
+B7_Weighted_Sensitivity,B7 Weighted Sensitivity (scale_pos_weight=26.04),0.671205,0.076835,1.7318,0.135569,0.416415,0.287892,0.044367,-2.4794,0.5093,0.243525,Distorted

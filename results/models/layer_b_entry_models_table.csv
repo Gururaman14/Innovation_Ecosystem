@@ -1,0 +1,21 @@
+Variable,Model B1 (Core),Model B2 (Macro),Model B3 (Two-Way FE),Model B4 (Firth),Model B5 (Cond. Logit)
+Intercept,-4.6554***,2.9062,2.4018,2.8917,-
+,-1.0181,-3.7769,-4.2665,-2.8247,
+Capability Density (Omega_{t-2}),2.5606,1.8779,2.2952,1.8107,9.0206*
+,-4.0544,-3.5209,-3.2566,-2.5627,-5.072
+R&D Expenditure (% GDP_{t-2}),0.5633,0.2821,0.31,0.2768,-0.1177
+,-0.3683,-0.3728,-0.4043,-0.2437,-0.5643
+Density x R&D Interaction,-0.6842,0.7704,0.7363,0.7937,0.4463
+,-1.5648,-1.5991,-1.6806,-1.0384,-1.9185
+log(GDP_{t-2}),-,-0.2906**,-0.3291***,-0.2890***,-
+,,-0.115,-0.1243,-0.0956,
+Trade Openness (% GDP_{t-2}),-,0.0039***,0.0041***,0.0039***,0.0138**
+,,-0.0009,-0.001,-0.0011,-0.0064
+Product Fixed Effects,No,No,Yes (23),No,No
+Year Fixed Effects,No,No,Yes (13),No,No
+Country Fixed Effects,No,No,No,No,Conditioned (17)
+Covariance Estimator,Cluster (Country),Cluster (Country),Cluster (Country),Jeffreys Prior,Conditional MLE
+Observations (N),"4,147","4,147","4,147","4,147","3,828"
+Positive Entry Events,166,166,166,166,166
+Log-Likelihood,-672.5,-651.3,-619.5,Penalized,-591.8
+AIC,1353.1,1314.5,1323,-,-

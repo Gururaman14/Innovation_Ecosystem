@@ -1,0 +1,17 @@
+
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: innovation_ecosystem_dashboard
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: innovation_ecosystem_pipeline
+    entrypoint: ["python", "run_pipeline.py", "--all"]

@@ -1,56 +1,137 @@
 country_code,country,variable,recommended_source,missing_years
-BRA,Brazil,fixed_broadband,ITU,1
-BRA,Brazil,government_education,UNESCO UIS,4
-BRA,Brazil,hightech_exports,UN Comtrade / WITS,8
-BRA,Brazil,internet_users,ITU,1
-BRA,Brazil,patent_nonresident,WIPO,4
-BRA,Brazil,patent_resident,WIPO,4
-BRA,Brazil,rd_expenditure,OECD MSTI,2
-BRA,Brazil,researchers_rd,OECD MSTI,11
-BRA,Brazil,tertiary_enrolment,UNESCO UIS,14
-CHN,China,fixed_broadband,ITU,1
-CHN,China,government_education,UNESCO UIS,25
-CHN,China,hightech_exports,UN Comtrade / WITS,8
-CHN,China,manufacturing_value_added,WDI / UNIDO,4
-CHN,China,patent_nonresident,WIPO,4
-CHN,China,patent_resident,WIPO,4
-CHN,China,rd_expenditure,OECD MSTI,2
-CHN,China,researchers_rd,OECD MSTI,2
-CHN,China,tertiary_enrolment,UNESCO UIS,1
-IND,India,fixed_broadband,ITU,2
-IND,India,government_education,UNESCO UIS,7
-IND,India,hightech_exports,UN Comtrade / WITS,10
-IND,India,patent_nonresident,WIPO,4
-IND,India,patent_resident,WIPO,4
-IND,India,rd_expenditure,OECD MSTI,5
-IND,India,researchers_rd,OECD MSTI,20
-ISR,Israel,fixed_broadband,ITU,2
-ISR,Israel,government_education,UNESCO UIS,3
-ISR,Israel,hightech_exports,UN Comtrade / WITS,8
-ISR,Israel,internet_users,ITU,1
-ISR,Israel,manufacturing_value_added,WDI / UNIDO,1
-ISR,Israel,patent_nonresident,WIPO,4
-ISR,Israel,patent_resident,WIPO,4
-ISR,Israel,rd_expenditure,OECD MSTI,2
-ISR,Israel,researchers_rd,OECD MSTI,26
-ISR,Israel,tertiary_enrolment,UNESCO UIS,2
-KOR,South Korea,fixed_broadband,ITU,1
-KOR,South Korea,government_education,UNESCO UIS,18
-KOR,South Korea,hightech_exports,UN Comtrade / WITS,8
-KOR,South Korea,internet_users,ITU,1
-KOR,South Korea,patent_nonresident,WIPO,4
-KOR,South Korea,patent_resident,WIPO,4
-KOR,South Korea,rd_expenditure,OECD MSTI,2
-KOR,South Korea,researchers_rd,OECD MSTI,2
-KOR,South Korea,tertiary_enrolment,UNESCO UIS,1
-TWN,Taiwan,fdi,WDI / UNCTAD,26
-TWN,Taiwan,fixed_broadband,ITU,26
-TWN,Taiwan,government_education,UNESCO UIS,26
-TWN,Taiwan,hightech_exports,UN Comtrade / WITS,26
-TWN,Taiwan,internet_users,ITU,26
-TWN,Taiwan,manufacturing_value_added,WDI / UNIDO,26
-TWN,Taiwan,patent_nonresident,WIPO,26
-TWN,Taiwan,patent_resident,WIPO,26
-TWN,Taiwan,rd_expenditure,OECD MSTI,26
-TWN,Taiwan,researchers_rd,OECD MSTI,26
-TWN,Taiwan,tertiary_enrolment,UNESCO UIS,26
+BRA,Brazil,government_education,UNESCO UIS,2
+BRA,Brazil,patent_nonresident,WIPO,3
+BRA,Brazil,patent_resident,WIPO,3
+BRA,Brazil,rd_expenditure,OECD MSTI,1
+BRA,Brazil,researchers_rd,OECD MSTI,10
+BRA,Brazil,scientific_publications,Alternative Source,1
+BRA,Brazil,tertiary_enrolment,UNESCO UIS,4
+CHN,China,government_education,UNESCO UIS,15
+CHN,China,patent_nonresident,WIPO,3
+CHN,China,patent_resident,WIPO,3
+CHN,China,rd_expenditure,OECD MSTI,1
+CHN,China,researchers_rd,OECD MSTI,1
+CHN,China,scientific_publications,Alternative Source,1
+CZE,Czechia,government_education,UNESCO UIS,2
+CZE,Czechia,patent_nonresident,WIPO,3
+CZE,Czechia,patent_resident,WIPO,3
+CZE,Czechia,rd_expenditure,OECD MSTI,1
+CZE,Czechia,researchers_rd,OECD MSTI,1
+CZE,Czechia,scientific_publications,Alternative Source,1
+CZE,Czechia,tertiary_enrolment,UNESCO UIS,1
+DEU,Germany,government_education,UNESCO UIS,3
+DEU,Germany,patent_nonresident,WIPO,3
+DEU,Germany,patent_resident,WIPO,3
+DEU,Germany,rd_expenditure,OECD MSTI,1
+DEU,Germany,researchers_rd,OECD MSTI,1
+DEU,Germany,scientific_publications,Alternative Source,1
+DEU,Germany,tertiary_enrolment,UNESCO UIS,4
+FRA,France,government_education,UNESCO UIS,10
+FRA,France,patent_nonresident,WIPO,3
+FRA,France,patent_resident,WIPO,3
+FRA,France,rd_expenditure,OECD MSTI,1
+FRA,France,researchers_rd,OECD MSTI,1
+FRA,France,scientific_publications,Alternative Source,1
+GBR,United Kingdom,government_education,UNESCO UIS,4
+GBR,United Kingdom,patent_nonresident,WIPO,3
+GBR,United Kingdom,patent_resident,WIPO,3
+GBR,United Kingdom,rd_expenditure,OECD MSTI,1
+GBR,United Kingdom,researchers_rd,OECD MSTI,7
+GBR,United Kingdom,scientific_publications,Alternative Source,1
+GBR,United Kingdom,tertiary_enrolment,UNESCO UIS,1
+IND,India,government_education,UNESCO UIS,2
+IND,India,patent_nonresident,WIPO,3
+IND,India,patent_resident,WIPO,3
+IND,India,rd_expenditure,OECD MSTI,4
+IND,India,researchers_rd,OECD MSTI,12
+IND,India,scientific_publications,Alternative Source,1
+IRL,Ireland,government_education,UNESCO UIS,3
+IRL,Ireland,patent_nonresident,WIPO,10
+IRL,Ireland,patent_resident,WIPO,10
+IRL,Ireland,rd_expenditure,OECD MSTI,1
+IRL,Ireland,researchers_rd,OECD MSTI,1
+IRL,Ireland,scientific_publications,Alternative Source,1
+IRL,Ireland,tertiary_enrolment,UNESCO UIS,2
+ISR,Israel,government_education,UNESCO UIS,2
+ISR,Israel,patent_nonresident,WIPO,3
+ISR,Israel,patent_resident,WIPO,3
+ISR,Israel,rd_expenditure,OECD MSTI,1
+ISR,Israel,researchers_rd,OECD MSTI,16
+ISR,Israel,scientific_publications,Alternative Source,1
+JPN,Japan,fixed_broadband,ITU,1
+JPN,Japan,government_education,UNESCO UIS,4
+JPN,Japan,patent_nonresident,WIPO,3
+JPN,Japan,patent_resident,WIPO,3
+JPN,Japan,rd_expenditure,OECD MSTI,1
+JPN,Japan,researchers_rd,OECD MSTI,1
+JPN,Japan,scientific_publications,Alternative Source,1
+JPN,Japan,tertiary_enrolment,UNESCO UIS,5
+KOR,South Korea,fdi,WDI / UNCTAD,16
+KOR,South Korea,fixed_broadband,ITU,16
+KOR,South Korea,gdp_current_usd,Alternative Source,16
+KOR,South Korea,government_education,UNESCO UIS,16
+KOR,South Korea,hightech_exports,UN Comtrade / WITS,16
+KOR,South Korea,internet_users,ITU,16
+KOR,South Korea,manufacturing_value_added,WDI / UNIDO,16
+KOR,South Korea,merchandise_exports_total,Alternative Source,16
+KOR,South Korea,patent_nonresident,WIPO,16
+KOR,South Korea,patent_resident,WIPO,16
+KOR,South Korea,population_total,Alternative Source,16
+KOR,South Korea,rd_expenditure,OECD MSTI,16
+KOR,South Korea,researchers_rd,OECD MSTI,16
+KOR,South Korea,scientific_publications,Alternative Source,16
+KOR,South Korea,tertiary_enrolment,UNESCO UIS,16
+KOR,South Korea,trade_openness,Alternative Source,16
+MEX,Mexico,government_education,UNESCO UIS,3
+MEX,Mexico,patent_nonresident,WIPO,3
+MEX,Mexico,patent_resident,WIPO,3
+MEX,Mexico,scientific_publications,Alternative Source,1
+MYS,Malaysia,government_education,UNESCO UIS,1
+MYS,Malaysia,patent_nonresident,WIPO,3
+MYS,Malaysia,patent_resident,WIPO,3
+MYS,Malaysia,rd_expenditure,OECD MSTI,6
+MYS,Malaysia,researchers_rd,OECD MSTI,6
+MYS,Malaysia,scientific_publications,Alternative Source,1
+NLD,Netherlands,government_education,UNESCO UIS,2
+NLD,Netherlands,patent_nonresident,WIPO,3
+NLD,Netherlands,patent_resident,WIPO,3
+NLD,Netherlands,rd_expenditure,OECD MSTI,1
+NLD,Netherlands,researchers_rd,OECD MSTI,1
+NLD,Netherlands,scientific_publications,Alternative Source,1
+NLD,Netherlands,tertiary_enrolment,UNESCO UIS,5
+POL,Poland,government_education,UNESCO UIS,2
+POL,Poland,patent_nonresident,WIPO,3
+POL,Poland,patent_resident,WIPO,3
+POL,Poland,rd_expenditure,OECD MSTI,1
+POL,Poland,researchers_rd,OECD MSTI,1
+POL,Poland,scientific_publications,Alternative Source,1
+SGP,Singapore,patent_nonresident,WIPO,3
+SGP,Singapore,patent_resident,WIPO,3
+SGP,Singapore,rd_expenditure,OECD MSTI,2
+SGP,Singapore,researchers_rd,OECD MSTI,2
+SGP,Singapore,scientific_publications,Alternative Source,1
+SGP,Singapore,tertiary_enrolment,UNESCO UIS,5
+TUR,Turkey,fdi,WDI / UNCTAD,16
+TUR,Turkey,fixed_broadband,ITU,16
+TUR,Turkey,gdp_current_usd,Alternative Source,16
+TUR,Turkey,government_education,UNESCO UIS,16
+TUR,Turkey,hightech_exports,UN Comtrade / WITS,16
+TUR,Turkey,internet_users,ITU,16
+TUR,Turkey,manufacturing_value_added,WDI / UNIDO,16
+TUR,Turkey,merchandise_exports_total,Alternative Source,16
+TUR,Turkey,patent_nonresident,WIPO,16
+TUR,Turkey,patent_resident,WIPO,16
+TUR,Turkey,population_total,Alternative Source,16
+TUR,Turkey,rd_expenditure,OECD MSTI,16
+TUR,Turkey,researchers_rd,OECD MSTI,16
+TUR,Turkey,scientific_publications,Alternative Source,16
+TUR,Turkey,tertiary_enrolment,UNESCO UIS,16
+TUR,Turkey,trade_openness,Alternative Source,16
+USA,United States,government_education,UNESCO UIS,9
+USA,United States,manufacturing_value_added,WDI / UNIDO,3
+USA,United States,patent_nonresident,WIPO,3
+USA,United States,patent_resident,WIPO,3
+USA,United States,rd_expenditure,OECD MSTI,1
+USA,United States,researchers_rd,OECD MSTI,2
+USA,United States,scientific_publications,Alternative Source,1
+USA,United States,tertiary_enrolment,UNESCO UIS,6

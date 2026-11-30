@@ -1,0 +1,135 @@
+{
+  "metadata_checks": {
+    "country_metadata": {
+      "status": "PASSED",
+      "countries_count": 18,
+      "expected_count": 18,
+      "missing_countries": [],
+      "ireland_present": true
+    },
+    "product_catalog": {
+      "status": "PASSED",
+      "total_products": 324,
+      "target_products": 24,
+      "sectors_count": 7,
+      "sectors_match": true,
+      "duplicate_codes": 0,
+      "all_4digit_numeric": true
+    }
+  },
+  "raw_dataset_audits": {
+    "wdi_raw_data": {
+      "status": "PASSED",
+      "rows": 450,
+      "countries_count": 18,
+      "missing_countries": [],
+      "year_range": "2000-2024",
+      "merchandise_exports_total_present": true
+    },
+    "comtrade_cache": {
+      "status": "PASSED",
+      "cached_batches": 288,
+      "expected_batches": 288,
+      "audit_records": 288
+    }
+  },
+  "algorithmic_unit_tests": {
+    "rca_calculation_and_safety": {
+      "status": "PASSED",
+      "infinite_values_absent": true,
+      "zero_denominator_assigned_nan": true,
+      "formula_accurate": true
+    },
+    "capability_classification": {
+      "status": "PASSED",
+      "strictly_binary": true,
+      "missing_rca_preserves_nan": true
+    },
+    "loco_proximity_properties": {
+      "status": "PASSED",
+      "focal_country_strictly_excluded": true,
+      "matrix_symmetric": true
+    },
+    "density_properties": {
+      "status": "PASSED",
+      "densities_in_range_0_1": true,
+      "target_count": 6
+    },
+    "lag_boundary_visibility": {
+      "status": "PASSED",
+      "boundary_strictly_nan": true,
+      "post_boundary_aligned": true
+    },
+    "product_entry_rules": {
+      "status": "PASSED",
+      "missing_lag_gives_nan": true,
+      "entry_event_detected": true,
+      "non_entry_is_zero": true
+    }
+  },
+  "all_algorithmic_tests_passed": true,
+  "empirical_panel_audits": {
+    "layer_a_empirical_panel": {
+      "status": "PASSED",
+      "rows": 93312,
+      "expected_rows": 93312,
+      "duplicates": 0,
+      "countries": 18,
+      "years": 16,
+      "products": 324,
+      "trade_status_counts": {
+        "POSITIVE": 88916,
+        "CONFIRMED_ZERO": 4396
+      }
+    },
+    "layer_b_empirical_panel": {
+      "status": "PASSED",
+      "rows": 6912,
+      "expected_rows": 6912,
+      "duplicates": 0,
+      "countries": 18,
+      "years": 16,
+      "products": 24,
+      "trade_status_counts": {
+        "POSITIVE": 6845,
+        "CONFIRMED_ZERO": 67
+      },
+      "entry_status_counts": {
+        "0.0": 5821,
+        "MISSING_LAG": 918,
+        "1.0": 173
+      },
+      "cross_tabulation": {
+        "0.0": {
+          "CONFIRMED_ZERO": 9,
+          "POSITIVE": 5812,
+          "All": 5821
+        },
+        "1.0": {
+          "CONFIRMED_ZERO": 0,
+          "POSITIVE": 173,
+          "All": 173
+        },
+        "MISSING_LAG": {
+          "CONFIRMED_ZERO": 58,
+          "POSITIVE": 860,
+          "All": 918
+        },
+        "All": {
+          "CONFIRMED_ZERO": 67,
+          "POSITIVE": 6845,
+          "All": 6912
+        }
+      },
+      "entries_observed": 173
+    },
+    "layer_a_gravity_panel": {
+      "status": "PASSED",
+      "rows": 93312,
+      "expected_rows": 93312,
+      "duplicates": 0,
+      "has_lagged_density": true,
+      "has_rd_lag2": true
+    }
+  }
+}

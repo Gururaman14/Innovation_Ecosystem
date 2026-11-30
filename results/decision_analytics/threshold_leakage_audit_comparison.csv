@@ -1,0 +1,13 @@
+Model,Evaluation_Type,Threshold_Source,Applied_Threshold,Test_Precision,Test_Recall,Test_F1_Score,Test_F2_Score,True_Positives,False_Positives,Methodological_Validity
+Model_B2_Macro,Flawed_Leaked_Test_Tuned,2019-2024 Test Set (Snooping),0.0788,0.110577,0.302632,0.161972,0.224609,23,185,INVALID (Data Leakage / Over-Optimistic)
+Model_B2_Macro,Corrected_Frozen_Training_F1,2015-2018 Training OOF (Max F1),0.077374,0.106977,0.302632,0.158076,0.22158,23,192,VALID (Leakage-Free)
+Model_B2_Macro,Corrected_Frozen_Training_F2,2015-2018 Training OOF (Max F2),0.056869,0.097473,0.355263,0.152975,0.232358,27,250,VALID (Leakage-Free)
+Model_B4_Firth,Flawed_Leaked_Test_Tuned,2019-2024 Test Set (Snooping),0.0788,0.105023,0.302632,0.155932,0.219885,23,196,INVALID (Data Leakage / Over-Optimistic)
+Model_B4_Firth,Corrected_Frozen_Training_F1,2015-2018 Training OOF (Max F1),0.080303,0.107477,0.302632,0.158621,0.222008,23,191,VALID (Leakage-Free)
+Model_B4_Firth,Corrected_Frozen_Training_F2,2015-2018 Training OOF (Max F2),0.059798,0.095238,0.342105,0.148997,0.225303,26,247,VALID (Leakage-Free)
+Model_B6_ElasticNet,Flawed_Leaked_Test_Tuned,2019-2024 Test Set (Snooping),0.0493,0.085324,0.657895,0.151057,0.280899,50,536,INVALID (Data Leakage / Over-Optimistic)
+Model_B6_ElasticNet,Corrected_Frozen_Training_F1,2015-2018 Training OOF (Max F1),0.121313,0.088235,0.118421,0.101124,0.110837,9,93,VALID (Leakage-Free)
+Model_B6_ElasticNet,Corrected_Frozen_Training_F2,2015-2018 Training OOF (Max F2),0.059798,0.084668,0.486842,0.14425,0.249663,37,400,VALID (Leakage-Free)
+Model_B7_XGBoost,Flawed_Leaked_Test_Tuned,2019-2024 Test Set (Snooping),0.0297,0.083707,0.736842,0.150336,0.28777,56,613,INVALID (Data Leakage / Over-Optimistic)
+Model_B7_XGBoost,Corrected_Frozen_Training_F1,2015-2018 Training OOF (Max F1),0.115455,0.105263,0.026316,0.042105,0.03096,2,17,VALID (Leakage-Free)
+Model_B7_XGBoost,Corrected_Frozen_Training_F2,2015-2018 Training OOF (Max F2),0.068586,0.086614,0.144737,0.108374,0.12761,11,116,VALID (Leakage-Free)

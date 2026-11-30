@@ -1,0 +1,15 @@
+.git
+.gitignore
+.gemini
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+archive/
+scratch/
+notebooks/
+*.txt
+!requirements.txt
+*.bak*
+*.backup*

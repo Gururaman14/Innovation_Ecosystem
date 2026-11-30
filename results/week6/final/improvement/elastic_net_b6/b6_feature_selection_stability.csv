@@ -1,0 +1,12 @@
+Feature_Name,Retained_Folds_Count,Total_Folds,Selection_Frequency_Pct,Mean_Standardized_Coef,Std_Standardized_Coef,Signs_Across_Folds,Stability_Assessment
+density,4,4,100.0,-0.444187,0.047643,-,Highly Stable
+rd,4,4,100.0,0.047182,0.060562,+/-,Highly Stable
+inter,4,4,100.0,0.556544,0.154461,+,Highly Stable
+log_gdp,4,4,100.0,-0.901274,0.269488,-,Highly Stable
+openness,4,4,100.0,0.409094,0.122135,+,Highly Stable
+fdi,4,4,100.0,-0.34757,0.212939,-,Highly Stable
+broadband,3,4,75.0,0.004879,0.027796,+/Zero/-,Moderately Stable
+hightech_share,4,4,100.0,0.203328,0.084248,+,Highly Stable
+internet_users,4,4,100.0,0.419693,0.054562,+,Highly Stable
+log_pop,4,4,100.0,0.392954,0.257633,+,Highly Stable
+log_scipub,4,4,100.0,0.504183,0.290606,+,Highly Stable

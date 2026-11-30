@@ -1,0 +1,19 @@
+Country,Cluster_ID,Cluster_Archetype,Mean_Density_2024,RD_Expenditure_2024,Active_HighTech_Products_2024,Total_Exports_Billion_USD_2024
+BRA,1,Catching-Up / Medium-Tech Emerging Economies,0.0693,1.19,240,44.05
+IRL,1,Catching-Up / Medium-Tech Emerging Economies,0.0889,1.53,215,193.76
+MEX,1,Catching-Up / Medium-Tech Emerging Economies,0.1654,0.26,225,407.08
+MYS,1,Catching-Up / Medium-Tech Emerging Economies,0.1517,1.01,258,180.17
+TUR,1,Catching-Up / Medium-Tech Emerging Economies,0.1939,1.32,275,84.53
+CHN,2,Frontier Diversified Innovators,0.495,2.49,312,1987.32
+CZE,2,Frontier Diversified Innovators,0.2844,1.89,269,167.46
+DEU,2,Frontier Diversified Innovators,0.492,3.07,311,993.47
+FRA,2,Frontier Diversified Innovators,0.3169,2.22,303,305.75
+GBR,2,Frontier Diversified Innovators,0.2258,2.75,301,245.19
+IND,2,Frontier Diversified Innovators,0.2685,0.65,300,157.56
+JPN,2,Frontier Diversified Innovators,0.4222,3.4,293,456.15
+KOR,2,Frontier Diversified Innovators,0.2463,4.85,296,468.55
+NLD,2,Frontier Diversified Innovators,0.2571,2.18,304,293.08
+POL,2,Frontier Diversified Innovators,0.2474,1.44,282,161.58
+SGP,2,Frontier Diversified Innovators,0.158,1.81,277,324.46
+USA,2,Frontier Diversified Innovators,0.2679,3.49,313,896.02
+ISR,3,Outlier High-R&D Frontier Specialist,0.2304,6.18,208,31.81

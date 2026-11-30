@@ -1,0 +1,6 @@
+Feature,Mean_Abs_SHAP,XGB_Weight
+openness,0.3771,0.26808462
+rd,0.2917,0.25609455
+density,0.27,0.15572594
+inter,0.1761,0.15589513
+log_gdp,0.14,0.16419981

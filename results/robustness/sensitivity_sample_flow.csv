@@ -1,0 +1,13 @@
+dimension,specification,threshold,total_structural_grid,observed_transitions,incumbents_excluded,at_risk_candidate_population,at_risk_events,complete_case_sample,complete_case_events,entry_rate_pct
+RCA_Threshold,RCA_0.8,0.8,6912,5994,2226,3768,203,3680,194,5.272
+RCA_Threshold,RCA_1.0,1.0,6912,5994,1747,4247,173,4147,166,4.003
+RCA_Threshold,RCA_1.2,1.2,6912,5994,1456,4538,135,4426,128,2.892
+Predictor_Lag,Lag_1,1.0,6912,4540,1891,4553,135,4393,126,2.868
+Predictor_Lag,Lag_2,1.0,6912,4247,1758,4272,173,4147,166,4.003
+Predictor_Lag,Lag_3,1.0,6912,3946,1634,3982,185,3868,177,4.576
+Ecosystem_Controls,B2_Baseline,1.0,6912,5994,1747,4247,173,4147,166,4.003
+Ecosystem_Controls,B2_Plus_Manufacturing,1.0,6912,5994,1747,4247,173,4132,166,4.017
+Ecosystem_Controls,B2_Plus_Tertiary,1.0,6912,5994,1747,4247,173,3811,151,3.962
+Ecosystem_Controls,B2_Plus_Patents,1.0,6912,5994,1747,4247,173,3751,144,3.839
+Ecosystem_Controls,B2_Plus_Researchers,1.0,6912,5994,1747,4247,173,3499,137,3.915
+Ecosystem_Controls,B2_Combined_Ecosystem,1.0,6912,5994,1747,4247,173,3434,131,3.815

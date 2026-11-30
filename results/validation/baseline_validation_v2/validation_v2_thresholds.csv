@@ -1,0 +1,13 @@
+Model_ID,Model_Name,Threshold_Name,Threshold_Value,Selection_Criterion,Train_Prevalence,Train_Metric_Value,Notes
+LOGIT_B1_CORE,Model B1 (Core Logit),tau_50,0.5,Canonical 0.50 cutoff,0.036976,N/A,Computed strictly on 2011-2018 training data with zero test leakage
+LOGIT_B1_CORE,Model B1 (Core Logit),tau_prev,0.036976,Training event prevalence,0.036976,0.036976,Computed strictly on 2011-2018 training data with zero test leakage
+LOGIT_B1_CORE,Model B1 (Core Logit),tau_youden,0.026757,Max Youden J on training set,0.036976,0.216904,Computed strictly on 2011-2018 training data with zero test leakage
+LOGIT_B1_CORE,Model B1 (Core Logit),tau_f1,0.049459,Max F1-score on training set,0.036976,0.132948,Computed strictly on 2011-2018 training data with zero test leakage
+LOGIT_B2_MACRO_BASELINE,Model B2 (Macro Baseline Logit),tau_50,0.5,Canonical 0.50 cutoff,0.036976,N/A,Computed strictly on 2011-2018 training data with zero test leakage
+LOGIT_B2_MACRO_BASELINE,Model B2 (Macro Baseline Logit),tau_prev,0.036976,Training event prevalence,0.036976,0.036976,Computed strictly on 2011-2018 training data with zero test leakage
+LOGIT_B2_MACRO_BASELINE,Model B2 (Macro Baseline Logit),tau_youden,0.029595,Max Youden J on training set,0.036976,0.331513,Computed strictly on 2011-2018 training data with zero test leakage
+LOGIT_B2_MACRO_BASELINE,Model B2 (Macro Baseline Logit),tau_f1,0.062703,Max F1-score on training set,0.036976,0.166234,Computed strictly on 2011-2018 training data with zero test leakage
+LOGIT_B4_FIRTH_PENALIZED,Model B4 (Firth Penalized Logit),tau_50,0.5,Canonical 0.50 cutoff,0.036976,N/A,Computed strictly on 2011-2018 training data with zero test leakage
+LOGIT_B4_FIRTH_PENALIZED,Model B4 (Firth Penalized Logit),tau_prev,0.036976,Training event prevalence,0.036976,0.036976,Computed strictly on 2011-2018 training data with zero test leakage
+LOGIT_B4_FIRTH_PENALIZED,Model B4 (Firth Penalized Logit),tau_youden,0.030541,Max Youden J on training set,0.036976,0.329807,Computed strictly on 2011-2018 training data with zero test leakage
+LOGIT_B4_FIRTH_PENALIZED,Model B4 (Firth Penalized Logit),tau_f1,0.063649,Max F1-score on training set,0.036976,0.166247,Computed strictly on 2011-2018 training data with zero test leakage

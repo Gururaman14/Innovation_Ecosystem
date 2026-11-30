@@ -1,0 +1,26 @@
+Model,Decision_Rule_Key,Threshold_Strategy,Decision_Threshold_Description,Total_N,True_Positives_TP,False_Positives_FP,False_Negatives_FN,True_Negatives_TN,Genuine_Entries_Detected,Recall_Sensitivity,False_Positive_Rate,Precision_PPV,Specificity_TNR,Negative_Predictive_Value
+Baseline_Always_Negative,Baseline_Always_Negative,Baseline Null Rule,tau = 1.0 (Always Negative Baseline),4147,0,0,166,3981,0/166 (0.0%),0.0,0.0,0.0,1.0,0.96
+Logistic_Standard,Logistic_Standard_Fixed050,Standard Fixed Threshold,tau = 0.50 (Conventional Cutoff),4147,0,0,166,3981,0/166 (0.0%),0.0,0.0,0.0,1.0,0.96
+Logistic_Tuned_C,Logistic_Tuned_C_Fixed050,Standard Fixed Threshold,tau = 0.50 (C Tuned via Inner LOCO),4147,0,0,166,3981,0/166 (0.0%),0.0,0.0,0.0,1.0,0.96
+Logistic_Balanced,Logistic_Balanced_Fixed050,Standard Fixed Threshold,tau = 0.50 (Class Weighted Balanced),4147,103,1277,63,2704,103/166 (62.0%),0.6205,0.3208,0.0746,0.6792,0.9772
+Random_Forest,Random_Forest_Fixed050,Standard Fixed Threshold,"tau = 0.50 (Benchmark 100 Trees, Depth 5)",4147,0,3,166,3978,0/166 (0.0%),0.0,0.0008,0.0,0.9992,0.9599
+XGBoost_Regularized,XGBoost_Regularized_Fixed050,Standard Fixed Threshold,"tau = 0.50 (Benchmark 50 Trees, Depth 2)",4147,0,0,166,3981,0/166 (0.0%),0.0,0.0,0.0,1.0,0.96
+Logistic_Standard,Logistic_Standard_Inner_F1,Inner OOF Max F1,Mean tau = 0.069 (Fold-Tuned on 17 Countries),4147,86,1053,80,2928,86/166 (51.8%),0.5181,0.2645,0.0755,0.7355,0.9734
+Logistic_Standard,Logistic_Standard_Inner_Rec50,Inner OOF Target Recall >= 50%,Mean tau = 0.050 (Fold-Tuned on 17 Countries),4147,89,1075,77,2906,89/166 (53.6%),0.5361,0.27,0.0765,0.73,0.9742
+Logistic_Standard,Logistic_Standard_Inner_Rec35,Inner OOF Target Recall >= 35%,Mean tau = 0.068 (Fold-Tuned on 17 Countries),4147,74,855,92,3126,74/166 (44.6%),0.4458,0.2148,0.0797,0.7852,0.9714
+Logistic_Standard,Logistic_Standard_Inner_F2,Inner OOF Max F2 (Recall Prioritized),Mean tau = 0.042 (Fold-Tuned on 17 Countries),4147,99,1241,67,2740,99/166 (59.6%),0.5964,0.3117,0.0739,0.6883,0.9761
+Logistic_Standard,Logistic_Standard_Inner_Youden,Inner OOF Youden J / Bal. Acc.,Mean tau = 0.039 (Fold-Tuned on 17 Countries),4147,104,1391,62,2590,104/166 (62.7%),0.6265,0.3494,0.0696,0.6506,0.9766
+Logistic_Tuned_C,Logistic_Tuned_C_Inner_F1,Inner OOF Max F1,Mean tau = 0.068 (C & tau Tuned on 17 Countries),4147,85,1040,81,2941,85/166 (51.2%),0.512,0.2612,0.0756,0.7388,0.9732
+Logistic_Tuned_C,Logistic_Tuned_C_Inner_Rec50,Inner OOF Target Recall >= 50%,Mean tau = 0.050 (C & tau Tuned on 17 Countries),4147,97,1105,69,2876,97/166 (58.4%),0.5843,0.2776,0.0807,0.7224,0.9766
+Logistic_Tuned_C,Logistic_Tuned_C_Inner_Rec35,Inner OOF Target Recall >= 35%,Mean tau = 0.061 (C & tau Tuned on 17 Countries),4147,75,840,91,3141,75/166 (45.2%),0.4518,0.211,0.082,0.789,0.9718
+Logistic_Tuned_C,Logistic_Tuned_C_Inner_F2,Inner OOF Max F2 (Recall Prioritized),Mean tau = 0.047 (C & tau Tuned on 17 Countries),4147,99,1227,67,2754,99/166 (59.6%),0.5964,0.3082,0.0747,0.6918,0.9762
+Logistic_Tuned_C,Logistic_Tuned_C_Inner_Youden,Inner OOF Youden J / Bal. Acc.,Mean tau = 0.040 (C & tau Tuned on 17 Countries),4147,109,1428,57,2553,109/166 (65.7%),0.6566,0.3587,0.0709,0.6413,0.9782
+Logistic_Balanced,Logistic_Balanced_Inner_F1,Inner OOF Max F1,Mean tau = 0.570 (Class Weighted Balanced),4147,95,1119,71,2862,95/166 (57.2%),0.5723,0.2811,0.0783,0.7189,0.9758
+Logistic_Balanced,Logistic_Balanced_Inner_Rec50,Inner OOF Target Recall >= 50%,Mean tau = 0.579 (Class Weighted Balanced),4147,90,1057,76,2924,90/166 (54.2%),0.5422,0.2655,0.0785,0.7345,0.9747
+Logistic_Balanced,Logistic_Balanced_Inner_Youden,Inner OOF Youden J / Bal. Acc.,Mean tau = 0.445 (Class Weighted Balanced),4147,119,1646,47,2335,119/166 (71.7%),0.7169,0.4135,0.0674,0.5865,0.9803
+Random_Forest,Random_Forest_Inner_F1,Inner OOF Max F1,Mean tau = 0.107 (Benchmark RF),4147,42,492,124,3489,42/166 (25.3%),0.253,0.1236,0.0787,0.8764,0.9657
+Random_Forest,Random_Forest_Inner_Rec50,Inner OOF Target Recall >= 50%,Mean tau = 0.057 (Benchmark RF),4147,88,1439,78,2542,88/166 (53.0%),0.5301,0.3615,0.0576,0.6385,0.9702
+Random_Forest,Random_Forest_Inner_Youden,Inner OOF Youden J / Bal. Acc.,Inner OOF Youden J (Benchmark RF),4147,117,2250,49,1731,117/166 (70.5%),0.7048,0.5652,0.0494,0.4348,0.9725
+XGBoost_Regularized,XGBoost_Regularized_Inner_F1,Inner OOF Max F1,Inner OOF Max F1 (Benchmark XGBoost),4147,85,1311,81,2670,85/166 (51.2%),0.512,0.3293,0.0609,0.6707,0.9706
+XGBoost_Regularized,XGBoost_Regularized_Inner_Rec50,Inner OOF Target Recall >= 50%,Mean tau = 0.044 (Benchmark XGBoost),4147,112,1807,54,2174,112/166 (67.5%),0.6747,0.4539,0.0584,0.5461,0.9758
+XGBoost_Regularized,XGBoost_Regularized_Inner_Youden,Inner OOF Youden J / Bal. Acc.,Inner OOF Youden J (Benchmark XGBoost),4147,111,1786,55,2195,111/166 (66.9%),0.6687,0.4486,0.0585,0.5514,0.9756

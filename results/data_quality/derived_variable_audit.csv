@@ -1,0 +1,6 @@
+derived_variable,dataset,sample_size,valid_count,missing_count,infinite_count,min_value,max_value,rule_validation,audit_summary
+Balassa RCA,Layer A,93312,90702,2610,0,0.0,93.70234262774702,PASSED,Zero denominator in inactive HS products evaluates to NaN
+Binary Capability M,Layer A,93312,90702,2610,0,0.0,1.0,PASSED,"Evaluates to 1.0 for RCA >= 1.0, 0.0 for RCA < 1.0; preserves NaN"
+Contemporary LOCO Density,LOCO Output,6912,6912,0,0,0.0,0.6769981876687504,PASSED,"Values strictly in [0.0, 1.0]; focal country excluded"
+Lagged LOCO Density (t-2),Layer B,6912,6048,864,0,0.0,0.6769981876687504,PASSED,Outcome year t aligned with year t-2; 864 boundary rows strictly NaN
+Product Entry Indicator,Layer B,6912,5994,918,0,0.0,1.0,PASSED,"1.0 if entry (173); 0.0 if non-entry (5,821); NaN if unobserved"

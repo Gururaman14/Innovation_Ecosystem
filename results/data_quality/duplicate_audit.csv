@@ -1,0 +1,8 @@
+dataset,evaluated_key,total_rows,unique_keys,duplicate_count,status,notes
+Layer A Capability Panel,country + year + product_code,93312,93312,0,PASSED,"Exact 18 countries x 16 years x 324 products = 93,312 balanced unique keys"
+Layer B Target Panel,country + year + product_code,6912,6912,0,PASSED,"Exact 18 countries x 16 years x 24 target products = 6,912 balanced unique keys"
+LOCO Contemporary Density,country + year + product_code,6912,6912,0,PASSED,"Exact 18 countries x 16 years x 24 target products = 6,912 balanced unique keys"
+WDI Raw Wide Panel,country_code + year,450,450,0,PASSED,Exact 18 countries x 25 years (2000-2024) = 450 balanced unique keys
+Country Metadata,iso3,18,18,0,PASSED,18 canonical research sample economies
+Product Mapping Catalog,product_code,324,324,0,PASSED,324 verified unique HS-4 commodity codes
+Comtrade Cache Audit,reporter_code + year,288,288,0,PASSED,288 batches across 18 countries x 16 outcome years

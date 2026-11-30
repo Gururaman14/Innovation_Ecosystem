@@ -1,0 +1,4 @@
+RCA_Threshold,Total_Rows,Mean_Density,Std_Density,Median_Density,Min_Density,P10_Density,P25_Density,P75_Density,P90_Density,Max_Density
+0.8,6912,0.3352,0.151,0.3131,0.0,0.1394,0.229,0.4234,0.5631,0.7237
+1.0,6912,0.2605,0.122,0.2416,0.0,0.1104,0.1798,0.3239,0.4455,0.677
+1.2,6912,0.2029,0.1007,0.1882,0.0,0.0853,0.1374,0.2466,0.3478,0.6421

@@ -1,0 +1,11 @@
+Model_Variant,Validation_Type,Fold_ID,Validation_Year,Val_Observations_N,Val_Entry_Events_N,Val_Prevalence,Val_ROC_AUC,Val_PR_AUC,Val_PR_Lift,Val_Brier_Score,Val_Log_Loss
+B7_Base,Annual_Expanding,Fold_1,2015,286,8,0.027972,0.719874,0.160957,5.7542,0.026282,0.119526
+B7_Base,Annual_Expanding,Fold_2,2016,303,11,0.036304,0.733655,0.203375,5.6021,0.033655,0.143004
+B7_Base,Annual_Expanding,Fold_3,2017,304,12,0.039474,0.625856,0.165935,4.2037,0.036472,0.156894
+B7_Base,Annual_Expanding,Fold_4,2018,302,6,0.019868,0.783784,0.050507,2.5422,0.019973,0.095585
+B7_Expanded,Annual_Expanding,Fold_1,2015,286,8,0.027972,0.781475,0.168103,6.0097,0.025804,0.114484
+B7_Expanded,Annual_Expanding,Fold_2,2016,303,11,0.036304,0.757628,0.193604,5.3329,0.032651,0.137308
+B7_Expanded,Annual_Expanding,Fold_3,2017,304,12,0.039474,0.750713,0.100149,2.5371,0.037626,0.156505
+B7_Expanded,Annual_Expanding,Fold_4,2018,302,6,0.019868,0.756757,0.043656,2.1974,0.021218,0.097199
+B7_Expanded_MultiYear_Sensitivity,Multi_Year_Window,MultiYear_Fold_1,2015-2016,589,19,0.032258,0.765559,0.171386,5.313,0.029441,0.127539
+B7_Expanded_MultiYear_Sensitivity,Multi_Year_Window,MultiYear_Fold_2,2017-2018,606,18,0.029703,0.726474,0.060198,2.0267,0.029085,0.127247

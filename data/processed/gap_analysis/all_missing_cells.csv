@@ -1,452 +1,378 @@
 country_code,country,year,variable,recommended_source
-IND,India,2000,hightech_exports,UN Comtrade / WITS
-IND,India,2000,fixed_broadband,ITU
-IND,India,2001,hightech_exports,UN Comtrade / WITS
-IND,India,2001,researchers_rd,OECD MSTI
-IND,India,2001,government_education,UNESCO UIS
-IND,India,2002,hightech_exports,UN Comtrade / WITS
-IND,India,2002,researchers_rd,OECD MSTI
-IND,India,2002,government_education,UNESCO UIS
-IND,India,2003,hightech_exports,UN Comtrade / WITS
-IND,India,2003,researchers_rd,OECD MSTI
-IND,India,2004,hightech_exports,UN Comtrade / WITS
-IND,India,2004,researchers_rd,OECD MSTI
-IND,India,2005,hightech_exports,UN Comtrade / WITS
-IND,India,2006,hightech_exports,UN Comtrade / WITS
-IND,India,2006,researchers_rd,OECD MSTI
-IND,India,2007,hightech_exports,UN Comtrade / WITS
-IND,India,2007,researchers_rd,OECD MSTI
-IND,India,2007,government_education,UNESCO UIS
-IND,India,2008,hightech_exports,UN Comtrade / WITS
-IND,India,2008,researchers_rd,OECD MSTI
-IND,India,2008,government_education,UNESCO UIS
-IND,India,2009,researchers_rd,OECD MSTI
-IND,India,2011,researchers_rd,OECD MSTI
-IND,India,2012,researchers_rd,OECD MSTI
-IND,India,2013,researchers_rd,OECD MSTI
-IND,India,2014,researchers_rd,OECD MSTI
-IND,India,2016,researchers_rd,OECD MSTI
-IND,India,2017,researchers_rd,OECD MSTI
-IND,India,2019,researchers_rd,OECD MSTI
-IND,India,2021,rd_expenditure,OECD MSTI
-IND,India,2021,researchers_rd,OECD MSTI
-IND,India,2022,rd_expenditure,OECD MSTI
-IND,India,2022,researchers_rd,OECD MSTI
-IND,India,2022,patent_resident,WIPO
-IND,India,2022,patent_nonresident,WIPO
-IND,India,2023,rd_expenditure,OECD MSTI
-IND,India,2023,researchers_rd,OECD MSTI
-IND,India,2023,patent_resident,WIPO
-IND,India,2023,patent_nonresident,WIPO
-IND,India,2023,government_education,UNESCO UIS
-IND,India,2024,rd_expenditure,OECD MSTI
-IND,India,2024,researchers_rd,OECD MSTI
-IND,India,2024,patent_resident,WIPO
-IND,India,2024,patent_nonresident,WIPO
-IND,India,2024,government_education,UNESCO UIS
-IND,India,2025,hightech_exports,UN Comtrade / WITS
-IND,India,2025,rd_expenditure,OECD MSTI
-IND,India,2025,researchers_rd,OECD MSTI
-IND,India,2025,patent_resident,WIPO
-IND,India,2025,patent_nonresident,WIPO
-IND,India,2025,fixed_broadband,ITU
-IND,India,2025,government_education,UNESCO UIS
-CHN,China,2000,hightech_exports,UN Comtrade / WITS
-CHN,China,2000,government_education,UNESCO UIS
-CHN,China,2000,manufacturing_value_added,WDI / UNIDO
-CHN,China,2001,hightech_exports,UN Comtrade / WITS
-CHN,China,2001,government_education,UNESCO UIS
-CHN,China,2001,manufacturing_value_added,WDI / UNIDO
-CHN,China,2002,hightech_exports,UN Comtrade / WITS
-CHN,China,2002,government_education,UNESCO UIS
-CHN,China,2002,manufacturing_value_added,WDI / UNIDO
-CHN,China,2003,hightech_exports,UN Comtrade / WITS
-CHN,China,2003,government_education,UNESCO UIS
-CHN,China,2003,manufacturing_value_added,WDI / UNIDO
-CHN,China,2004,hightech_exports,UN Comtrade / WITS
-CHN,China,2004,government_education,UNESCO UIS
-CHN,China,2005,hightech_exports,UN Comtrade / WITS
-CHN,China,2005,government_education,UNESCO UIS
-CHN,China,2006,hightech_exports,UN Comtrade / WITS
-CHN,China,2006,government_education,UNESCO UIS
-CHN,China,2007,government_education,UNESCO UIS
-CHN,China,2008,government_education,UNESCO UIS
-CHN,China,2009,government_education,UNESCO UIS
-CHN,China,2010,government_education,UNESCO UIS
-CHN,China,2011,government_education,UNESCO UIS
-CHN,China,2012,government_education,UNESCO UIS
-CHN,China,2013,government_education,UNESCO UIS
-CHN,China,2014,government_education,UNESCO UIS
-CHN,China,2015,government_education,UNESCO UIS
-CHN,China,2016,government_education,UNESCO UIS
-CHN,China,2017,government_education,UNESCO UIS
-CHN,China,2018,government_education,UNESCO UIS
-CHN,China,2019,government_education,UNESCO UIS
-CHN,China,2020,government_education,UNESCO UIS
-CHN,China,2021,government_education,UNESCO UIS
-CHN,China,2022,patent_resident,WIPO
-CHN,China,2022,patent_nonresident,WIPO
-CHN,China,2022,government_education,UNESCO UIS
-CHN,China,2023,patent_resident,WIPO
-CHN,China,2023,patent_nonresident,WIPO
-CHN,China,2024,rd_expenditure,OECD MSTI
-CHN,China,2024,researchers_rd,OECD MSTI
-CHN,China,2024,patent_resident,WIPO
-CHN,China,2024,patent_nonresident,WIPO
-CHN,China,2024,government_education,UNESCO UIS
-CHN,China,2025,hightech_exports,UN Comtrade / WITS
-CHN,China,2025,rd_expenditure,OECD MSTI
-CHN,China,2025,researchers_rd,OECD MSTI
-CHN,China,2025,patent_resident,WIPO
-CHN,China,2025,patent_nonresident,WIPO
-CHN,China,2025,fixed_broadband,ITU
-CHN,China,2025,tertiary_enrolment,UNESCO UIS
-CHN,China,2025,government_education,UNESCO UIS
-KOR,South Korea,2000,hightech_exports,UN Comtrade / WITS
-KOR,South Korea,2000,government_education,UNESCO UIS
-KOR,South Korea,2001,hightech_exports,UN Comtrade / WITS
-KOR,South Korea,2001,government_education,UNESCO UIS
-KOR,South Korea,2002,hightech_exports,UN Comtrade / WITS
-KOR,South Korea,2002,government_education,UNESCO UIS
-KOR,South Korea,2003,hightech_exports,UN Comtrade / WITS
-KOR,South Korea,2003,government_education,UNESCO UIS
-KOR,South Korea,2004,hightech_exports,UN Comtrade / WITS
-KOR,South Korea,2004,government_education,UNESCO UIS
-KOR,South Korea,2005,hightech_exports,UN Comtrade / WITS
-KOR,South Korea,2005,government_education,UNESCO UIS
-KOR,South Korea,2006,hightech_exports,UN Comtrade / WITS
-KOR,South Korea,2006,government_education,UNESCO UIS
-KOR,South Korea,2007,government_education,UNESCO UIS
-KOR,South Korea,2008,government_education,UNESCO UIS
+USA,United States,2009,tertiary_enrolment,UNESCO UIS
+USA,United States,2009,government_education,UNESCO UIS
+USA,United States,2010,tertiary_enrolment,UNESCO UIS
+USA,United States,2010,government_education,UNESCO UIS
+USA,United States,2011,tertiary_enrolment,UNESCO UIS
+USA,United States,2011,government_education,UNESCO UIS
+USA,United States,2012,tertiary_enrolment,UNESCO UIS
+USA,United States,2012,government_education,UNESCO UIS
+USA,United States,2013,government_education,UNESCO UIS
+USA,United States,2014,government_education,UNESCO UIS
+USA,United States,2022,patent_resident,WIPO
+USA,United States,2022,patent_nonresident,WIPO
+USA,United States,2022,government_education,UNESCO UIS
+USA,United States,2022,manufacturing_value_added,WDI / UNIDO
+USA,United States,2023,researchers_rd,OECD MSTI
+USA,United States,2023,patent_resident,WIPO
+USA,United States,2023,patent_nonresident,WIPO
+USA,United States,2023,tertiary_enrolment,UNESCO UIS
+USA,United States,2023,government_education,UNESCO UIS
+USA,United States,2023,manufacturing_value_added,WDI / UNIDO
+USA,United States,2024,rd_expenditure,OECD MSTI
+USA,United States,2024,researchers_rd,OECD MSTI
+USA,United States,2024,patent_resident,WIPO
+USA,United States,2024,patent_nonresident,WIPO
+USA,United States,2024,scientific_publications,Alternative Source
+USA,United States,2024,tertiary_enrolment,UNESCO UIS
+USA,United States,2024,government_education,UNESCO UIS
+USA,United States,2024,manufacturing_value_added,WDI / UNIDO
+DEU,Germany,2009,tertiary_enrolment,UNESCO UIS
+DEU,Germany,2009,government_education,UNESCO UIS
+DEU,Germany,2010,tertiary_enrolment,UNESCO UIS
+DEU,Germany,2011,tertiary_enrolment,UNESCO UIS
+DEU,Germany,2012,tertiary_enrolment,UNESCO UIS
+DEU,Germany,2022,patent_resident,WIPO
+DEU,Germany,2022,patent_nonresident,WIPO
+DEU,Germany,2023,patent_resident,WIPO
+DEU,Germany,2023,patent_nonresident,WIPO
+DEU,Germany,2023,government_education,UNESCO UIS
+DEU,Germany,2024,rd_expenditure,OECD MSTI
+DEU,Germany,2024,researchers_rd,OECD MSTI
+DEU,Germany,2024,patent_resident,WIPO
+DEU,Germany,2024,patent_nonresident,WIPO
+DEU,Germany,2024,scientific_publications,Alternative Source
+DEU,Germany,2024,government_education,UNESCO UIS
+JPN,Japan,2009,tertiary_enrolment,UNESCO UIS
+JPN,Japan,2009,government_education,UNESCO UIS
+JPN,Japan,2010,tertiary_enrolment,UNESCO UIS
+JPN,Japan,2011,tertiary_enrolment,UNESCO UIS
+JPN,Japan,2012,tertiary_enrolment,UNESCO UIS
+JPN,Japan,2022,patent_resident,WIPO
+JPN,Japan,2022,patent_nonresident,WIPO
+JPN,Japan,2022,government_education,UNESCO UIS
+JPN,Japan,2023,patent_resident,WIPO
+JPN,Japan,2023,patent_nonresident,WIPO
+JPN,Japan,2023,government_education,UNESCO UIS
+JPN,Japan,2024,rd_expenditure,OECD MSTI
+JPN,Japan,2024,researchers_rd,OECD MSTI
+JPN,Japan,2024,patent_resident,WIPO
+JPN,Japan,2024,patent_nonresident,WIPO
+JPN,Japan,2024,scientific_publications,Alternative Source
+JPN,Japan,2024,fixed_broadband,ITU
+JPN,Japan,2024,tertiary_enrolment,UNESCO UIS
+JPN,Japan,2024,government_education,UNESCO UIS
+FRA,France,2009,government_education,UNESCO UIS
+FRA,France,2010,government_education,UNESCO UIS
+FRA,France,2011,government_education,UNESCO UIS
+FRA,France,2012,government_education,UNESCO UIS
+FRA,France,2013,government_education,UNESCO UIS
+FRA,France,2014,government_education,UNESCO UIS
+FRA,France,2015,government_education,UNESCO UIS
+FRA,France,2016,government_education,UNESCO UIS
+FRA,France,2022,patent_resident,WIPO
+FRA,France,2022,patent_nonresident,WIPO
+FRA,France,2023,patent_resident,WIPO
+FRA,France,2023,patent_nonresident,WIPO
+FRA,France,2023,government_education,UNESCO UIS
+FRA,France,2024,rd_expenditure,OECD MSTI
+FRA,France,2024,researchers_rd,OECD MSTI
+FRA,France,2024,patent_resident,WIPO
+FRA,France,2024,patent_nonresident,WIPO
+FRA,France,2024,scientific_publications,Alternative Source
+FRA,France,2024,government_education,UNESCO UIS
+GBR,United Kingdom,2012,government_education,UNESCO UIS
+GBR,United Kingdom,2018,researchers_rd,OECD MSTI
+GBR,United Kingdom,2019,researchers_rd,OECD MSTI
+GBR,United Kingdom,2020,researchers_rd,OECD MSTI
+GBR,United Kingdom,2021,researchers_rd,OECD MSTI
+GBR,United Kingdom,2022,researchers_rd,OECD MSTI
+GBR,United Kingdom,2022,patent_resident,WIPO
+GBR,United Kingdom,2022,patent_nonresident,WIPO
+GBR,United Kingdom,2022,government_education,UNESCO UIS
+GBR,United Kingdom,2023,researchers_rd,OECD MSTI
+GBR,United Kingdom,2023,patent_resident,WIPO
+GBR,United Kingdom,2023,patent_nonresident,WIPO
+GBR,United Kingdom,2023,government_education,UNESCO UIS
+GBR,United Kingdom,2024,rd_expenditure,OECD MSTI
+GBR,United Kingdom,2024,researchers_rd,OECD MSTI
+GBR,United Kingdom,2024,patent_resident,WIPO
+GBR,United Kingdom,2024,patent_nonresident,WIPO
+GBR,United Kingdom,2024,scientific_publications,Alternative Source
+GBR,United Kingdom,2024,tertiary_enrolment,UNESCO UIS
+GBR,United Kingdom,2024,government_education,UNESCO UIS
+KOR,South Korea,2009,rd_expenditure,OECD MSTI
+KOR,South Korea,2009,researchers_rd,OECD MSTI
+KOR,South Korea,2009,patent_resident,WIPO
+KOR,South Korea,2009,patent_nonresident,WIPO
+KOR,South Korea,2009,scientific_publications,Alternative Source
+KOR,South Korea,2009,fixed_broadband,ITU
+KOR,South Korea,2009,internet_users,ITU
+KOR,South Korea,2009,tertiary_enrolment,UNESCO UIS
 KOR,South Korea,2009,government_education,UNESCO UIS
+KOR,South Korea,2009,fdi,WDI / UNCTAD
+KOR,South Korea,2009,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2009,trade_openness,Alternative Source
+KOR,South Korea,2009,gdp_current_usd,Alternative Source
+KOR,South Korea,2009,population_total,Alternative Source
+KOR,South Korea,2009,merchandise_exports_total,Alternative Source
+KOR,South Korea,2009,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2010,rd_expenditure,OECD MSTI
+KOR,South Korea,2010,researchers_rd,OECD MSTI
+KOR,South Korea,2010,patent_resident,WIPO
+KOR,South Korea,2010,patent_nonresident,WIPO
+KOR,South Korea,2010,scientific_publications,Alternative Source
+KOR,South Korea,2010,fixed_broadband,ITU
+KOR,South Korea,2010,internet_users,ITU
+KOR,South Korea,2010,tertiary_enrolment,UNESCO UIS
 KOR,South Korea,2010,government_education,UNESCO UIS
+KOR,South Korea,2010,fdi,WDI / UNCTAD
+KOR,South Korea,2010,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2010,trade_openness,Alternative Source
+KOR,South Korea,2010,gdp_current_usd,Alternative Source
+KOR,South Korea,2010,population_total,Alternative Source
+KOR,South Korea,2010,merchandise_exports_total,Alternative Source
+KOR,South Korea,2010,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2011,rd_expenditure,OECD MSTI
+KOR,South Korea,2011,researchers_rd,OECD MSTI
+KOR,South Korea,2011,patent_resident,WIPO
+KOR,South Korea,2011,patent_nonresident,WIPO
+KOR,South Korea,2011,scientific_publications,Alternative Source
+KOR,South Korea,2011,fixed_broadband,ITU
+KOR,South Korea,2011,internet_users,ITU
+KOR,South Korea,2011,tertiary_enrolment,UNESCO UIS
 KOR,South Korea,2011,government_education,UNESCO UIS
+KOR,South Korea,2011,fdi,WDI / UNCTAD
+KOR,South Korea,2011,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2011,trade_openness,Alternative Source
+KOR,South Korea,2011,gdp_current_usd,Alternative Source
+KOR,South Korea,2011,population_total,Alternative Source
+KOR,South Korea,2011,merchandise_exports_total,Alternative Source
+KOR,South Korea,2011,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2012,rd_expenditure,OECD MSTI
+KOR,South Korea,2012,researchers_rd,OECD MSTI
+KOR,South Korea,2012,patent_resident,WIPO
+KOR,South Korea,2012,patent_nonresident,WIPO
+KOR,South Korea,2012,scientific_publications,Alternative Source
+KOR,South Korea,2012,fixed_broadband,ITU
+KOR,South Korea,2012,internet_users,ITU
+KOR,South Korea,2012,tertiary_enrolment,UNESCO UIS
 KOR,South Korea,2012,government_education,UNESCO UIS
+KOR,South Korea,2012,fdi,WDI / UNCTAD
+KOR,South Korea,2012,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2012,trade_openness,Alternative Source
+KOR,South Korea,2012,gdp_current_usd,Alternative Source
+KOR,South Korea,2012,population_total,Alternative Source
+KOR,South Korea,2012,merchandise_exports_total,Alternative Source
+KOR,South Korea,2012,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2013,rd_expenditure,OECD MSTI
+KOR,South Korea,2013,researchers_rd,OECD MSTI
+KOR,South Korea,2013,patent_resident,WIPO
+KOR,South Korea,2013,patent_nonresident,WIPO
+KOR,South Korea,2013,scientific_publications,Alternative Source
+KOR,South Korea,2013,fixed_broadband,ITU
+KOR,South Korea,2013,internet_users,ITU
+KOR,South Korea,2013,tertiary_enrolment,UNESCO UIS
 KOR,South Korea,2013,government_education,UNESCO UIS
+KOR,South Korea,2013,fdi,WDI / UNCTAD
+KOR,South Korea,2013,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2013,trade_openness,Alternative Source
+KOR,South Korea,2013,gdp_current_usd,Alternative Source
+KOR,South Korea,2013,population_total,Alternative Source
+KOR,South Korea,2013,merchandise_exports_total,Alternative Source
+KOR,South Korea,2013,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2014,rd_expenditure,OECD MSTI
+KOR,South Korea,2014,researchers_rd,OECD MSTI
+KOR,South Korea,2014,patent_resident,WIPO
+KOR,South Korea,2014,patent_nonresident,WIPO
+KOR,South Korea,2014,scientific_publications,Alternative Source
+KOR,South Korea,2014,fixed_broadband,ITU
+KOR,South Korea,2014,internet_users,ITU
+KOR,South Korea,2014,tertiary_enrolment,UNESCO UIS
 KOR,South Korea,2014,government_education,UNESCO UIS
+KOR,South Korea,2014,fdi,WDI / UNCTAD
+KOR,South Korea,2014,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2014,trade_openness,Alternative Source
+KOR,South Korea,2014,gdp_current_usd,Alternative Source
+KOR,South Korea,2014,population_total,Alternative Source
+KOR,South Korea,2014,merchandise_exports_total,Alternative Source
+KOR,South Korea,2014,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2015,rd_expenditure,OECD MSTI
+KOR,South Korea,2015,researchers_rd,OECD MSTI
+KOR,South Korea,2015,patent_resident,WIPO
+KOR,South Korea,2015,patent_nonresident,WIPO
+KOR,South Korea,2015,scientific_publications,Alternative Source
+KOR,South Korea,2015,fixed_broadband,ITU
+KOR,South Korea,2015,internet_users,ITU
+KOR,South Korea,2015,tertiary_enrolment,UNESCO UIS
+KOR,South Korea,2015,government_education,UNESCO UIS
+KOR,South Korea,2015,fdi,WDI / UNCTAD
+KOR,South Korea,2015,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2015,trade_openness,Alternative Source
+KOR,South Korea,2015,gdp_current_usd,Alternative Source
+KOR,South Korea,2015,population_total,Alternative Source
+KOR,South Korea,2015,merchandise_exports_total,Alternative Source
+KOR,South Korea,2015,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2016,rd_expenditure,OECD MSTI
+KOR,South Korea,2016,researchers_rd,OECD MSTI
+KOR,South Korea,2016,patent_resident,WIPO
+KOR,South Korea,2016,patent_nonresident,WIPO
+KOR,South Korea,2016,scientific_publications,Alternative Source
+KOR,South Korea,2016,fixed_broadband,ITU
+KOR,South Korea,2016,internet_users,ITU
+KOR,South Korea,2016,tertiary_enrolment,UNESCO UIS
+KOR,South Korea,2016,government_education,UNESCO UIS
+KOR,South Korea,2016,fdi,WDI / UNCTAD
+KOR,South Korea,2016,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2016,trade_openness,Alternative Source
+KOR,South Korea,2016,gdp_current_usd,Alternative Source
+KOR,South Korea,2016,population_total,Alternative Source
+KOR,South Korea,2016,merchandise_exports_total,Alternative Source
+KOR,South Korea,2016,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2017,rd_expenditure,OECD MSTI
+KOR,South Korea,2017,researchers_rd,OECD MSTI
+KOR,South Korea,2017,patent_resident,WIPO
+KOR,South Korea,2017,patent_nonresident,WIPO
+KOR,South Korea,2017,scientific_publications,Alternative Source
+KOR,South Korea,2017,fixed_broadband,ITU
+KOR,South Korea,2017,internet_users,ITU
+KOR,South Korea,2017,tertiary_enrolment,UNESCO UIS
+KOR,South Korea,2017,government_education,UNESCO UIS
+KOR,South Korea,2017,fdi,WDI / UNCTAD
+KOR,South Korea,2017,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2017,trade_openness,Alternative Source
+KOR,South Korea,2017,gdp_current_usd,Alternative Source
+KOR,South Korea,2017,population_total,Alternative Source
+KOR,South Korea,2017,merchandise_exports_total,Alternative Source
+KOR,South Korea,2017,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2018,rd_expenditure,OECD MSTI
+KOR,South Korea,2018,researchers_rd,OECD MSTI
+KOR,South Korea,2018,patent_resident,WIPO
+KOR,South Korea,2018,patent_nonresident,WIPO
+KOR,South Korea,2018,scientific_publications,Alternative Source
+KOR,South Korea,2018,fixed_broadband,ITU
+KOR,South Korea,2018,internet_users,ITU
+KOR,South Korea,2018,tertiary_enrolment,UNESCO UIS
+KOR,South Korea,2018,government_education,UNESCO UIS
+KOR,South Korea,2018,fdi,WDI / UNCTAD
+KOR,South Korea,2018,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2018,trade_openness,Alternative Source
+KOR,South Korea,2018,gdp_current_usd,Alternative Source
+KOR,South Korea,2018,population_total,Alternative Source
+KOR,South Korea,2018,merchandise_exports_total,Alternative Source
+KOR,South Korea,2018,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2019,rd_expenditure,OECD MSTI
+KOR,South Korea,2019,researchers_rd,OECD MSTI
+KOR,South Korea,2019,patent_resident,WIPO
+KOR,South Korea,2019,patent_nonresident,WIPO
+KOR,South Korea,2019,scientific_publications,Alternative Source
+KOR,South Korea,2019,fixed_broadband,ITU
+KOR,South Korea,2019,internet_users,ITU
+KOR,South Korea,2019,tertiary_enrolment,UNESCO UIS
+KOR,South Korea,2019,government_education,UNESCO UIS
+KOR,South Korea,2019,fdi,WDI / UNCTAD
+KOR,South Korea,2019,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2019,trade_openness,Alternative Source
+KOR,South Korea,2019,gdp_current_usd,Alternative Source
+KOR,South Korea,2019,population_total,Alternative Source
+KOR,South Korea,2019,merchandise_exports_total,Alternative Source
+KOR,South Korea,2019,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2020,rd_expenditure,OECD MSTI
+KOR,South Korea,2020,researchers_rd,OECD MSTI
+KOR,South Korea,2020,patent_resident,WIPO
+KOR,South Korea,2020,patent_nonresident,WIPO
+KOR,South Korea,2020,scientific_publications,Alternative Source
+KOR,South Korea,2020,fixed_broadband,ITU
+KOR,South Korea,2020,internet_users,ITU
+KOR,South Korea,2020,tertiary_enrolment,UNESCO UIS
+KOR,South Korea,2020,government_education,UNESCO UIS
+KOR,South Korea,2020,fdi,WDI / UNCTAD
+KOR,South Korea,2020,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2020,trade_openness,Alternative Source
+KOR,South Korea,2020,gdp_current_usd,Alternative Source
+KOR,South Korea,2020,population_total,Alternative Source
+KOR,South Korea,2020,merchandise_exports_total,Alternative Source
+KOR,South Korea,2020,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2021,rd_expenditure,OECD MSTI
+KOR,South Korea,2021,researchers_rd,OECD MSTI
+KOR,South Korea,2021,patent_resident,WIPO
+KOR,South Korea,2021,patent_nonresident,WIPO
+KOR,South Korea,2021,scientific_publications,Alternative Source
+KOR,South Korea,2021,fixed_broadband,ITU
+KOR,South Korea,2021,internet_users,ITU
+KOR,South Korea,2021,tertiary_enrolment,UNESCO UIS
+KOR,South Korea,2021,government_education,UNESCO UIS
+KOR,South Korea,2021,fdi,WDI / UNCTAD
+KOR,South Korea,2021,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2021,trade_openness,Alternative Source
+KOR,South Korea,2021,gdp_current_usd,Alternative Source
+KOR,South Korea,2021,population_total,Alternative Source
+KOR,South Korea,2021,merchandise_exports_total,Alternative Source
+KOR,South Korea,2021,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2022,rd_expenditure,OECD MSTI
+KOR,South Korea,2022,researchers_rd,OECD MSTI
 KOR,South Korea,2022,patent_resident,WIPO
 KOR,South Korea,2022,patent_nonresident,WIPO
+KOR,South Korea,2022,scientific_publications,Alternative Source
+KOR,South Korea,2022,fixed_broadband,ITU
+KOR,South Korea,2022,internet_users,ITU
+KOR,South Korea,2022,tertiary_enrolment,UNESCO UIS
+KOR,South Korea,2022,government_education,UNESCO UIS
+KOR,South Korea,2022,fdi,WDI / UNCTAD
+KOR,South Korea,2022,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2022,trade_openness,Alternative Source
+KOR,South Korea,2022,gdp_current_usd,Alternative Source
+KOR,South Korea,2022,population_total,Alternative Source
+KOR,South Korea,2022,merchandise_exports_total,Alternative Source
+KOR,South Korea,2022,hightech_exports,UN Comtrade / WITS
+KOR,South Korea,2023,rd_expenditure,OECD MSTI
+KOR,South Korea,2023,researchers_rd,OECD MSTI
 KOR,South Korea,2023,patent_resident,WIPO
 KOR,South Korea,2023,patent_nonresident,WIPO
+KOR,South Korea,2023,scientific_publications,Alternative Source
+KOR,South Korea,2023,fixed_broadband,ITU
+KOR,South Korea,2023,internet_users,ITU
+KOR,South Korea,2023,tertiary_enrolment,UNESCO UIS
 KOR,South Korea,2023,government_education,UNESCO UIS
+KOR,South Korea,2023,fdi,WDI / UNCTAD
+KOR,South Korea,2023,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2023,trade_openness,Alternative Source
+KOR,South Korea,2023,gdp_current_usd,Alternative Source
+KOR,South Korea,2023,population_total,Alternative Source
+KOR,South Korea,2023,merchandise_exports_total,Alternative Source
+KOR,South Korea,2023,hightech_exports,UN Comtrade / WITS
 KOR,South Korea,2024,rd_expenditure,OECD MSTI
 KOR,South Korea,2024,researchers_rd,OECD MSTI
 KOR,South Korea,2024,patent_resident,WIPO
 KOR,South Korea,2024,patent_nonresident,WIPO
+KOR,South Korea,2024,scientific_publications,Alternative Source
+KOR,South Korea,2024,fixed_broadband,ITU
+KOR,South Korea,2024,internet_users,ITU
+KOR,South Korea,2024,tertiary_enrolment,UNESCO UIS
 KOR,South Korea,2024,government_education,UNESCO UIS
-KOR,South Korea,2025,hightech_exports,UN Comtrade / WITS
-KOR,South Korea,2025,rd_expenditure,OECD MSTI
-KOR,South Korea,2025,researchers_rd,OECD MSTI
-KOR,South Korea,2025,patent_resident,WIPO
-KOR,South Korea,2025,patent_nonresident,WIPO
-KOR,South Korea,2025,internet_users,ITU
-KOR,South Korea,2025,fixed_broadband,ITU
-KOR,South Korea,2025,tertiary_enrolment,UNESCO UIS
-KOR,South Korea,2025,government_education,UNESCO UIS
-TWN,Taiwan,2000,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2000,rd_expenditure,OECD MSTI
-TWN,Taiwan,2000,researchers_rd,OECD MSTI
-TWN,Taiwan,2000,patent_resident,WIPO
-TWN,Taiwan,2000,patent_nonresident,WIPO
-TWN,Taiwan,2000,internet_users,ITU
-TWN,Taiwan,2000,fixed_broadband,ITU
-TWN,Taiwan,2000,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2000,government_education,UNESCO UIS
-TWN,Taiwan,2000,fdi,WDI / UNCTAD
-TWN,Taiwan,2000,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2001,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2001,rd_expenditure,OECD MSTI
-TWN,Taiwan,2001,researchers_rd,OECD MSTI
-TWN,Taiwan,2001,patent_resident,WIPO
-TWN,Taiwan,2001,patent_nonresident,WIPO
-TWN,Taiwan,2001,internet_users,ITU
-TWN,Taiwan,2001,fixed_broadband,ITU
-TWN,Taiwan,2001,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2001,government_education,UNESCO UIS
-TWN,Taiwan,2001,fdi,WDI / UNCTAD
-TWN,Taiwan,2001,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2002,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2002,rd_expenditure,OECD MSTI
-TWN,Taiwan,2002,researchers_rd,OECD MSTI
-TWN,Taiwan,2002,patent_resident,WIPO
-TWN,Taiwan,2002,patent_nonresident,WIPO
-TWN,Taiwan,2002,internet_users,ITU
-TWN,Taiwan,2002,fixed_broadband,ITU
-TWN,Taiwan,2002,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2002,government_education,UNESCO UIS
-TWN,Taiwan,2002,fdi,WDI / UNCTAD
-TWN,Taiwan,2002,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2003,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2003,rd_expenditure,OECD MSTI
-TWN,Taiwan,2003,researchers_rd,OECD MSTI
-TWN,Taiwan,2003,patent_resident,WIPO
-TWN,Taiwan,2003,patent_nonresident,WIPO
-TWN,Taiwan,2003,internet_users,ITU
-TWN,Taiwan,2003,fixed_broadband,ITU
-TWN,Taiwan,2003,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2003,government_education,UNESCO UIS
-TWN,Taiwan,2003,fdi,WDI / UNCTAD
-TWN,Taiwan,2003,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2004,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2004,rd_expenditure,OECD MSTI
-TWN,Taiwan,2004,researchers_rd,OECD MSTI
-TWN,Taiwan,2004,patent_resident,WIPO
-TWN,Taiwan,2004,patent_nonresident,WIPO
-TWN,Taiwan,2004,internet_users,ITU
-TWN,Taiwan,2004,fixed_broadband,ITU
-TWN,Taiwan,2004,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2004,government_education,UNESCO UIS
-TWN,Taiwan,2004,fdi,WDI / UNCTAD
-TWN,Taiwan,2004,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2005,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2005,rd_expenditure,OECD MSTI
-TWN,Taiwan,2005,researchers_rd,OECD MSTI
-TWN,Taiwan,2005,patent_resident,WIPO
-TWN,Taiwan,2005,patent_nonresident,WIPO
-TWN,Taiwan,2005,internet_users,ITU
-TWN,Taiwan,2005,fixed_broadband,ITU
-TWN,Taiwan,2005,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2005,government_education,UNESCO UIS
-TWN,Taiwan,2005,fdi,WDI / UNCTAD
-TWN,Taiwan,2005,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2006,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2006,rd_expenditure,OECD MSTI
-TWN,Taiwan,2006,researchers_rd,OECD MSTI
-TWN,Taiwan,2006,patent_resident,WIPO
-TWN,Taiwan,2006,patent_nonresident,WIPO
-TWN,Taiwan,2006,internet_users,ITU
-TWN,Taiwan,2006,fixed_broadband,ITU
-TWN,Taiwan,2006,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2006,government_education,UNESCO UIS
-TWN,Taiwan,2006,fdi,WDI / UNCTAD
-TWN,Taiwan,2006,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2007,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2007,rd_expenditure,OECD MSTI
-TWN,Taiwan,2007,researchers_rd,OECD MSTI
-TWN,Taiwan,2007,patent_resident,WIPO
-TWN,Taiwan,2007,patent_nonresident,WIPO
-TWN,Taiwan,2007,internet_users,ITU
-TWN,Taiwan,2007,fixed_broadband,ITU
-TWN,Taiwan,2007,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2007,government_education,UNESCO UIS
-TWN,Taiwan,2007,fdi,WDI / UNCTAD
-TWN,Taiwan,2007,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2008,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2008,rd_expenditure,OECD MSTI
-TWN,Taiwan,2008,researchers_rd,OECD MSTI
-TWN,Taiwan,2008,patent_resident,WIPO
-TWN,Taiwan,2008,patent_nonresident,WIPO
-TWN,Taiwan,2008,internet_users,ITU
-TWN,Taiwan,2008,fixed_broadband,ITU
-TWN,Taiwan,2008,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2008,government_education,UNESCO UIS
-TWN,Taiwan,2008,fdi,WDI / UNCTAD
-TWN,Taiwan,2008,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2009,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2009,rd_expenditure,OECD MSTI
-TWN,Taiwan,2009,researchers_rd,OECD MSTI
-TWN,Taiwan,2009,patent_resident,WIPO
-TWN,Taiwan,2009,patent_nonresident,WIPO
-TWN,Taiwan,2009,internet_users,ITU
-TWN,Taiwan,2009,fixed_broadband,ITU
-TWN,Taiwan,2009,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2009,government_education,UNESCO UIS
-TWN,Taiwan,2009,fdi,WDI / UNCTAD
-TWN,Taiwan,2009,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2010,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2010,rd_expenditure,OECD MSTI
-TWN,Taiwan,2010,researchers_rd,OECD MSTI
-TWN,Taiwan,2010,patent_resident,WIPO
-TWN,Taiwan,2010,patent_nonresident,WIPO
-TWN,Taiwan,2010,internet_users,ITU
-TWN,Taiwan,2010,fixed_broadband,ITU
-TWN,Taiwan,2010,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2010,government_education,UNESCO UIS
-TWN,Taiwan,2010,fdi,WDI / UNCTAD
-TWN,Taiwan,2010,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2011,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2011,rd_expenditure,OECD MSTI
-TWN,Taiwan,2011,researchers_rd,OECD MSTI
-TWN,Taiwan,2011,patent_resident,WIPO
-TWN,Taiwan,2011,patent_nonresident,WIPO
-TWN,Taiwan,2011,internet_users,ITU
-TWN,Taiwan,2011,fixed_broadband,ITU
-TWN,Taiwan,2011,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2011,government_education,UNESCO UIS
-TWN,Taiwan,2011,fdi,WDI / UNCTAD
-TWN,Taiwan,2011,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2012,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2012,rd_expenditure,OECD MSTI
-TWN,Taiwan,2012,researchers_rd,OECD MSTI
-TWN,Taiwan,2012,patent_resident,WIPO
-TWN,Taiwan,2012,patent_nonresident,WIPO
-TWN,Taiwan,2012,internet_users,ITU
-TWN,Taiwan,2012,fixed_broadband,ITU
-TWN,Taiwan,2012,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2012,government_education,UNESCO UIS
-TWN,Taiwan,2012,fdi,WDI / UNCTAD
-TWN,Taiwan,2012,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2013,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2013,rd_expenditure,OECD MSTI
-TWN,Taiwan,2013,researchers_rd,OECD MSTI
-TWN,Taiwan,2013,patent_resident,WIPO
-TWN,Taiwan,2013,patent_nonresident,WIPO
-TWN,Taiwan,2013,internet_users,ITU
-TWN,Taiwan,2013,fixed_broadband,ITU
-TWN,Taiwan,2013,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2013,government_education,UNESCO UIS
-TWN,Taiwan,2013,fdi,WDI / UNCTAD
-TWN,Taiwan,2013,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2014,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2014,rd_expenditure,OECD MSTI
-TWN,Taiwan,2014,researchers_rd,OECD MSTI
-TWN,Taiwan,2014,patent_resident,WIPO
-TWN,Taiwan,2014,patent_nonresident,WIPO
-TWN,Taiwan,2014,internet_users,ITU
-TWN,Taiwan,2014,fixed_broadband,ITU
-TWN,Taiwan,2014,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2014,government_education,UNESCO UIS
-TWN,Taiwan,2014,fdi,WDI / UNCTAD
-TWN,Taiwan,2014,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2015,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2015,rd_expenditure,OECD MSTI
-TWN,Taiwan,2015,researchers_rd,OECD MSTI
-TWN,Taiwan,2015,patent_resident,WIPO
-TWN,Taiwan,2015,patent_nonresident,WIPO
-TWN,Taiwan,2015,internet_users,ITU
-TWN,Taiwan,2015,fixed_broadband,ITU
-TWN,Taiwan,2015,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2015,government_education,UNESCO UIS
-TWN,Taiwan,2015,fdi,WDI / UNCTAD
-TWN,Taiwan,2015,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2016,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2016,rd_expenditure,OECD MSTI
-TWN,Taiwan,2016,researchers_rd,OECD MSTI
-TWN,Taiwan,2016,patent_resident,WIPO
-TWN,Taiwan,2016,patent_nonresident,WIPO
-TWN,Taiwan,2016,internet_users,ITU
-TWN,Taiwan,2016,fixed_broadband,ITU
-TWN,Taiwan,2016,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2016,government_education,UNESCO UIS
-TWN,Taiwan,2016,fdi,WDI / UNCTAD
-TWN,Taiwan,2016,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2017,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2017,rd_expenditure,OECD MSTI
-TWN,Taiwan,2017,researchers_rd,OECD MSTI
-TWN,Taiwan,2017,patent_resident,WIPO
-TWN,Taiwan,2017,patent_nonresident,WIPO
-TWN,Taiwan,2017,internet_users,ITU
-TWN,Taiwan,2017,fixed_broadband,ITU
-TWN,Taiwan,2017,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2017,government_education,UNESCO UIS
-TWN,Taiwan,2017,fdi,WDI / UNCTAD
-TWN,Taiwan,2017,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2018,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2018,rd_expenditure,OECD MSTI
-TWN,Taiwan,2018,researchers_rd,OECD MSTI
-TWN,Taiwan,2018,patent_resident,WIPO
-TWN,Taiwan,2018,patent_nonresident,WIPO
-TWN,Taiwan,2018,internet_users,ITU
-TWN,Taiwan,2018,fixed_broadband,ITU
-TWN,Taiwan,2018,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2018,government_education,UNESCO UIS
-TWN,Taiwan,2018,fdi,WDI / UNCTAD
-TWN,Taiwan,2018,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2019,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2019,rd_expenditure,OECD MSTI
-TWN,Taiwan,2019,researchers_rd,OECD MSTI
-TWN,Taiwan,2019,patent_resident,WIPO
-TWN,Taiwan,2019,patent_nonresident,WIPO
-TWN,Taiwan,2019,internet_users,ITU
-TWN,Taiwan,2019,fixed_broadband,ITU
-TWN,Taiwan,2019,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2019,government_education,UNESCO UIS
-TWN,Taiwan,2019,fdi,WDI / UNCTAD
-TWN,Taiwan,2019,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2020,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2020,rd_expenditure,OECD MSTI
-TWN,Taiwan,2020,researchers_rd,OECD MSTI
-TWN,Taiwan,2020,patent_resident,WIPO
-TWN,Taiwan,2020,patent_nonresident,WIPO
-TWN,Taiwan,2020,internet_users,ITU
-TWN,Taiwan,2020,fixed_broadband,ITU
-TWN,Taiwan,2020,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2020,government_education,UNESCO UIS
-TWN,Taiwan,2020,fdi,WDI / UNCTAD
-TWN,Taiwan,2020,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2021,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2021,rd_expenditure,OECD MSTI
-TWN,Taiwan,2021,researchers_rd,OECD MSTI
-TWN,Taiwan,2021,patent_resident,WIPO
-TWN,Taiwan,2021,patent_nonresident,WIPO
-TWN,Taiwan,2021,internet_users,ITU
-TWN,Taiwan,2021,fixed_broadband,ITU
-TWN,Taiwan,2021,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2021,government_education,UNESCO UIS
-TWN,Taiwan,2021,fdi,WDI / UNCTAD
-TWN,Taiwan,2021,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2022,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2022,rd_expenditure,OECD MSTI
-TWN,Taiwan,2022,researchers_rd,OECD MSTI
-TWN,Taiwan,2022,patent_resident,WIPO
-TWN,Taiwan,2022,patent_nonresident,WIPO
-TWN,Taiwan,2022,internet_users,ITU
-TWN,Taiwan,2022,fixed_broadband,ITU
-TWN,Taiwan,2022,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2022,government_education,UNESCO UIS
-TWN,Taiwan,2022,fdi,WDI / UNCTAD
-TWN,Taiwan,2022,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2023,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2023,rd_expenditure,OECD MSTI
-TWN,Taiwan,2023,researchers_rd,OECD MSTI
-TWN,Taiwan,2023,patent_resident,WIPO
-TWN,Taiwan,2023,patent_nonresident,WIPO
-TWN,Taiwan,2023,internet_users,ITU
-TWN,Taiwan,2023,fixed_broadband,ITU
-TWN,Taiwan,2023,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2023,government_education,UNESCO UIS
-TWN,Taiwan,2023,fdi,WDI / UNCTAD
-TWN,Taiwan,2023,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2024,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2024,rd_expenditure,OECD MSTI
-TWN,Taiwan,2024,researchers_rd,OECD MSTI
-TWN,Taiwan,2024,patent_resident,WIPO
-TWN,Taiwan,2024,patent_nonresident,WIPO
-TWN,Taiwan,2024,internet_users,ITU
-TWN,Taiwan,2024,fixed_broadband,ITU
-TWN,Taiwan,2024,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2024,government_education,UNESCO UIS
-TWN,Taiwan,2024,fdi,WDI / UNCTAD
-TWN,Taiwan,2024,manufacturing_value_added,WDI / UNIDO
-TWN,Taiwan,2025,hightech_exports,UN Comtrade / WITS
-TWN,Taiwan,2025,rd_expenditure,OECD MSTI
-TWN,Taiwan,2025,researchers_rd,OECD MSTI
-TWN,Taiwan,2025,patent_resident,WIPO
-TWN,Taiwan,2025,patent_nonresident,WIPO
-TWN,Taiwan,2025,internet_users,ITU
-TWN,Taiwan,2025,fixed_broadband,ITU
-TWN,Taiwan,2025,tertiary_enrolment,UNESCO UIS
-TWN,Taiwan,2025,government_education,UNESCO UIS
-TWN,Taiwan,2025,fdi,WDI / UNCTAD
-TWN,Taiwan,2025,manufacturing_value_added,WDI / UNIDO
-ISR,Israel,2000,hightech_exports,UN Comtrade / WITS
-ISR,Israel,2000,researchers_rd,OECD MSTI
-ISR,Israel,2000,fixed_broadband,ITU
-ISR,Israel,2000,tertiary_enrolment,UNESCO UIS
-ISR,Israel,2001,hightech_exports,UN Comtrade / WITS
-ISR,Israel,2001,researchers_rd,OECD MSTI
-ISR,Israel,2002,hightech_exports,UN Comtrade / WITS
-ISR,Israel,2002,researchers_rd,OECD MSTI
-ISR,Israel,2003,hightech_exports,UN Comtrade / WITS
-ISR,Israel,2003,researchers_rd,OECD MSTI
-ISR,Israel,2004,hightech_exports,UN Comtrade / WITS
-ISR,Israel,2004,researchers_rd,OECD MSTI
-ISR,Israel,2005,hightech_exports,UN Comtrade / WITS
-ISR,Israel,2005,researchers_rd,OECD MSTI
-ISR,Israel,2006,hightech_exports,UN Comtrade / WITS
-ISR,Israel,2006,researchers_rd,OECD MSTI
-ISR,Israel,2007,researchers_rd,OECD MSTI
-ISR,Israel,2008,researchers_rd,OECD MSTI
+KOR,South Korea,2024,fdi,WDI / UNCTAD
+KOR,South Korea,2024,manufacturing_value_added,WDI / UNIDO
+KOR,South Korea,2024,trade_openness,Alternative Source
+KOR,South Korea,2024,gdp_current_usd,Alternative Source
+KOR,South Korea,2024,population_total,Alternative Source
+KOR,South Korea,2024,merchandise_exports_total,Alternative Source
+KOR,South Korea,2024,hightech_exports,UN Comtrade / WITS
+SGP,Singapore,2009,tertiary_enrolment,UNESCO UIS
+SGP,Singapore,2013,tertiary_enrolment,UNESCO UIS
+SGP,Singapore,2014,tertiary_enrolment,UNESCO UIS
+SGP,Singapore,2015,tertiary_enrolment,UNESCO UIS
+SGP,Singapore,2022,patent_resident,WIPO
+SGP,Singapore,2022,patent_nonresident,WIPO
+SGP,Singapore,2023,rd_expenditure,OECD MSTI
+SGP,Singapore,2023,researchers_rd,OECD MSTI
+SGP,Singapore,2023,patent_resident,WIPO
+SGP,Singapore,2023,patent_nonresident,WIPO
+SGP,Singapore,2024,rd_expenditure,OECD MSTI
+SGP,Singapore,2024,researchers_rd,OECD MSTI
+SGP,Singapore,2024,patent_resident,WIPO
+SGP,Singapore,2024,patent_nonresident,WIPO
+SGP,Singapore,2024,scientific_publications,Alternative Source
+SGP,Singapore,2024,tertiary_enrolment,UNESCO UIS
 ISR,Israel,2009,researchers_rd,OECD MSTI
 ISR,Israel,2010,researchers_rd,OECD MSTI
 ISR,Israel,2011,researchers_rd,OECD MSTI
@@ -471,34 +397,101 @@ ISR,Israel,2024,rd_expenditure,OECD MSTI
 ISR,Israel,2024,researchers_rd,OECD MSTI
 ISR,Israel,2024,patent_resident,WIPO
 ISR,Israel,2024,patent_nonresident,WIPO
+ISR,Israel,2024,scientific_publications,Alternative Source
 ISR,Israel,2024,government_education,UNESCO UIS
-ISR,Israel,2025,hightech_exports,UN Comtrade / WITS
-ISR,Israel,2025,rd_expenditure,OECD MSTI
-ISR,Israel,2025,researchers_rd,OECD MSTI
-ISR,Israel,2025,patent_resident,WIPO
-ISR,Israel,2025,patent_nonresident,WIPO
-ISR,Israel,2025,internet_users,ITU
-ISR,Israel,2025,fixed_broadband,ITU
-ISR,Israel,2025,tertiary_enrolment,UNESCO UIS
-ISR,Israel,2025,government_education,UNESCO UIS
-ISR,Israel,2025,manufacturing_value_added,WDI / UNIDO
-BRA,Brazil,2000,hightech_exports,UN Comtrade / WITS
-BRA,Brazil,2000,tertiary_enrolment,UNESCO UIS
-BRA,Brazil,2001,hightech_exports,UN Comtrade / WITS
-BRA,Brazil,2001,tertiary_enrolment,UNESCO UIS
-BRA,Brazil,2002,hightech_exports,UN Comtrade / WITS
-BRA,Brazil,2002,tertiary_enrolment,UNESCO UIS
-BRA,Brazil,2003,hightech_exports,UN Comtrade / WITS
-BRA,Brazil,2003,tertiary_enrolment,UNESCO UIS
-BRA,Brazil,2003,government_education,UNESCO UIS
-BRA,Brazil,2004,hightech_exports,UN Comtrade / WITS
-BRA,Brazil,2004,tertiary_enrolment,UNESCO UIS
-BRA,Brazil,2005,hightech_exports,UN Comtrade / WITS
-BRA,Brazil,2005,tertiary_enrolment,UNESCO UIS
-BRA,Brazil,2006,hightech_exports,UN Comtrade / WITS
-BRA,Brazil,2006,tertiary_enrolment,UNESCO UIS
-BRA,Brazil,2007,tertiary_enrolment,UNESCO UIS
-BRA,Brazil,2008,tertiary_enrolment,UNESCO UIS
+NLD,Netherlands,2013,tertiary_enrolment,UNESCO UIS
+NLD,Netherlands,2014,tertiary_enrolment,UNESCO UIS
+NLD,Netherlands,2019,tertiary_enrolment,UNESCO UIS
+NLD,Netherlands,2022,patent_resident,WIPO
+NLD,Netherlands,2022,patent_nonresident,WIPO
+NLD,Netherlands,2022,tertiary_enrolment,UNESCO UIS
+NLD,Netherlands,2023,patent_resident,WIPO
+NLD,Netherlands,2023,patent_nonresident,WIPO
+NLD,Netherlands,2023,government_education,UNESCO UIS
+NLD,Netherlands,2024,rd_expenditure,OECD MSTI
+NLD,Netherlands,2024,researchers_rd,OECD MSTI
+NLD,Netherlands,2024,patent_resident,WIPO
+NLD,Netherlands,2024,patent_nonresident,WIPO
+NLD,Netherlands,2024,scientific_publications,Alternative Source
+NLD,Netherlands,2024,tertiary_enrolment,UNESCO UIS
+NLD,Netherlands,2024,government_education,UNESCO UIS
+IRL,Ireland,2009,patent_resident,WIPO
+IRL,Ireland,2009,patent_nonresident,WIPO
+IRL,Ireland,2010,patent_resident,WIPO
+IRL,Ireland,2010,patent_nonresident,WIPO
+IRL,Ireland,2011,patent_resident,WIPO
+IRL,Ireland,2011,patent_nonresident,WIPO
+IRL,Ireland,2012,patent_resident,WIPO
+IRL,Ireland,2012,patent_nonresident,WIPO
+IRL,Ireland,2013,patent_resident,WIPO
+IRL,Ireland,2013,patent_nonresident,WIPO
+IRL,Ireland,2014,patent_resident,WIPO
+IRL,Ireland,2014,patent_nonresident,WIPO
+IRL,Ireland,2015,patent_resident,WIPO
+IRL,Ireland,2015,patent_nonresident,WIPO
+IRL,Ireland,2022,patent_resident,WIPO
+IRL,Ireland,2022,patent_nonresident,WIPO
+IRL,Ireland,2022,government_education,UNESCO UIS
+IRL,Ireland,2023,patent_resident,WIPO
+IRL,Ireland,2023,patent_nonresident,WIPO
+IRL,Ireland,2023,tertiary_enrolment,UNESCO UIS
+IRL,Ireland,2023,government_education,UNESCO UIS
+IRL,Ireland,2024,rd_expenditure,OECD MSTI
+IRL,Ireland,2024,researchers_rd,OECD MSTI
+IRL,Ireland,2024,patent_resident,WIPO
+IRL,Ireland,2024,patent_nonresident,WIPO
+IRL,Ireland,2024,scientific_publications,Alternative Source
+IRL,Ireland,2024,tertiary_enrolment,UNESCO UIS
+IRL,Ireland,2024,government_education,UNESCO UIS
+CHN,China,2009,government_education,UNESCO UIS
+CHN,China,2010,government_education,UNESCO UIS
+CHN,China,2011,government_education,UNESCO UIS
+CHN,China,2012,government_education,UNESCO UIS
+CHN,China,2013,government_education,UNESCO UIS
+CHN,China,2014,government_education,UNESCO UIS
+CHN,China,2015,government_education,UNESCO UIS
+CHN,China,2016,government_education,UNESCO UIS
+CHN,China,2017,government_education,UNESCO UIS
+CHN,China,2018,government_education,UNESCO UIS
+CHN,China,2019,government_education,UNESCO UIS
+CHN,China,2020,government_education,UNESCO UIS
+CHN,China,2021,government_education,UNESCO UIS
+CHN,China,2022,patent_resident,WIPO
+CHN,China,2022,patent_nonresident,WIPO
+CHN,China,2022,government_education,UNESCO UIS
+CHN,China,2023,patent_resident,WIPO
+CHN,China,2023,patent_nonresident,WIPO
+CHN,China,2024,rd_expenditure,OECD MSTI
+CHN,China,2024,researchers_rd,OECD MSTI
+CHN,China,2024,patent_resident,WIPO
+CHN,China,2024,patent_nonresident,WIPO
+CHN,China,2024,scientific_publications,Alternative Source
+CHN,China,2024,government_education,UNESCO UIS
+IND,India,2009,researchers_rd,OECD MSTI
+IND,India,2011,researchers_rd,OECD MSTI
+IND,India,2012,researchers_rd,OECD MSTI
+IND,India,2013,researchers_rd,OECD MSTI
+IND,India,2014,researchers_rd,OECD MSTI
+IND,India,2016,researchers_rd,OECD MSTI
+IND,India,2017,researchers_rd,OECD MSTI
+IND,India,2019,researchers_rd,OECD MSTI
+IND,India,2021,rd_expenditure,OECD MSTI
+IND,India,2021,researchers_rd,OECD MSTI
+IND,India,2022,rd_expenditure,OECD MSTI
+IND,India,2022,researchers_rd,OECD MSTI
+IND,India,2022,patent_resident,WIPO
+IND,India,2022,patent_nonresident,WIPO
+IND,India,2023,rd_expenditure,OECD MSTI
+IND,India,2023,researchers_rd,OECD MSTI
+IND,India,2023,patent_resident,WIPO
+IND,India,2023,patent_nonresident,WIPO
+IND,India,2023,government_education,UNESCO UIS
+IND,India,2024,rd_expenditure,OECD MSTI
+IND,India,2024,researchers_rd,OECD MSTI
+IND,India,2024,patent_resident,WIPO
+IND,India,2024,patent_nonresident,WIPO
+IND,India,2024,scientific_publications,Alternative Source
+IND,India,2024,government_education,UNESCO UIS
 BRA,Brazil,2009,tertiary_enrolment,UNESCO UIS
 BRA,Brazil,2010,tertiary_enrolment,UNESCO UIS
 BRA,Brazil,2011,tertiary_enrolment,UNESCO UIS
@@ -521,13 +514,314 @@ BRA,Brazil,2024,rd_expenditure,OECD MSTI
 BRA,Brazil,2024,researchers_rd,OECD MSTI
 BRA,Brazil,2024,patent_resident,WIPO
 BRA,Brazil,2024,patent_nonresident,WIPO
+BRA,Brazil,2024,scientific_publications,Alternative Source
 BRA,Brazil,2024,government_education,UNESCO UIS
-BRA,Brazil,2025,hightech_exports,UN Comtrade / WITS
-BRA,Brazil,2025,rd_expenditure,OECD MSTI
-BRA,Brazil,2025,researchers_rd,OECD MSTI
-BRA,Brazil,2025,patent_resident,WIPO
-BRA,Brazil,2025,patent_nonresident,WIPO
-BRA,Brazil,2025,internet_users,ITU
-BRA,Brazil,2025,fixed_broadband,ITU
-BRA,Brazil,2025,tertiary_enrolment,UNESCO UIS
-BRA,Brazil,2025,government_education,UNESCO UIS
+MEX,Mexico,2019,government_education,UNESCO UIS
+MEX,Mexico,2022,patent_resident,WIPO
+MEX,Mexico,2022,patent_nonresident,WIPO
+MEX,Mexico,2023,patent_resident,WIPO
+MEX,Mexico,2023,patent_nonresident,WIPO
+MEX,Mexico,2023,government_education,UNESCO UIS
+MEX,Mexico,2024,patent_resident,WIPO
+MEX,Mexico,2024,patent_nonresident,WIPO
+MEX,Mexico,2024,scientific_publications,Alternative Source
+MEX,Mexico,2024,government_education,UNESCO UIS
+POL,Poland,2022,patent_resident,WIPO
+POL,Poland,2022,patent_nonresident,WIPO
+POL,Poland,2023,patent_resident,WIPO
+POL,Poland,2023,patent_nonresident,WIPO
+POL,Poland,2023,government_education,UNESCO UIS
+POL,Poland,2024,rd_expenditure,OECD MSTI
+POL,Poland,2024,researchers_rd,OECD MSTI
+POL,Poland,2024,patent_resident,WIPO
+POL,Poland,2024,patent_nonresident,WIPO
+POL,Poland,2024,scientific_publications,Alternative Source
+POL,Poland,2024,government_education,UNESCO UIS
+CZE,Czechia,2022,patent_resident,WIPO
+CZE,Czechia,2022,patent_nonresident,WIPO
+CZE,Czechia,2023,patent_resident,WIPO
+CZE,Czechia,2023,patent_nonresident,WIPO
+CZE,Czechia,2023,government_education,UNESCO UIS
+CZE,Czechia,2024,rd_expenditure,OECD MSTI
+CZE,Czechia,2024,researchers_rd,OECD MSTI
+CZE,Czechia,2024,patent_resident,WIPO
+CZE,Czechia,2024,patent_nonresident,WIPO
+CZE,Czechia,2024,scientific_publications,Alternative Source
+CZE,Czechia,2024,tertiary_enrolment,UNESCO UIS
+CZE,Czechia,2024,government_education,UNESCO UIS
+TUR,Turkey,2009,rd_expenditure,OECD MSTI
+TUR,Turkey,2009,researchers_rd,OECD MSTI
+TUR,Turkey,2009,patent_resident,WIPO
+TUR,Turkey,2009,patent_nonresident,WIPO
+TUR,Turkey,2009,scientific_publications,Alternative Source
+TUR,Turkey,2009,fixed_broadband,ITU
+TUR,Turkey,2009,internet_users,ITU
+TUR,Turkey,2009,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2009,government_education,UNESCO UIS
+TUR,Turkey,2009,fdi,WDI / UNCTAD
+TUR,Turkey,2009,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2009,trade_openness,Alternative Source
+TUR,Turkey,2009,gdp_current_usd,Alternative Source
+TUR,Turkey,2009,population_total,Alternative Source
+TUR,Turkey,2009,merchandise_exports_total,Alternative Source
+TUR,Turkey,2009,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2010,rd_expenditure,OECD MSTI
+TUR,Turkey,2010,researchers_rd,OECD MSTI
+TUR,Turkey,2010,patent_resident,WIPO
+TUR,Turkey,2010,patent_nonresident,WIPO
+TUR,Turkey,2010,scientific_publications,Alternative Source
+TUR,Turkey,2010,fixed_broadband,ITU
+TUR,Turkey,2010,internet_users,ITU
+TUR,Turkey,2010,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2010,government_education,UNESCO UIS
+TUR,Turkey,2010,fdi,WDI / UNCTAD
+TUR,Turkey,2010,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2010,trade_openness,Alternative Source
+TUR,Turkey,2010,gdp_current_usd,Alternative Source
+TUR,Turkey,2010,population_total,Alternative Source
+TUR,Turkey,2010,merchandise_exports_total,Alternative Source
+TUR,Turkey,2010,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2011,rd_expenditure,OECD MSTI
+TUR,Turkey,2011,researchers_rd,OECD MSTI
+TUR,Turkey,2011,patent_resident,WIPO
+TUR,Turkey,2011,patent_nonresident,WIPO
+TUR,Turkey,2011,scientific_publications,Alternative Source
+TUR,Turkey,2011,fixed_broadband,ITU
+TUR,Turkey,2011,internet_users,ITU
+TUR,Turkey,2011,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2011,government_education,UNESCO UIS
+TUR,Turkey,2011,fdi,WDI / UNCTAD
+TUR,Turkey,2011,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2011,trade_openness,Alternative Source
+TUR,Turkey,2011,gdp_current_usd,Alternative Source
+TUR,Turkey,2011,population_total,Alternative Source
+TUR,Turkey,2011,merchandise_exports_total,Alternative Source
+TUR,Turkey,2011,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2012,rd_expenditure,OECD MSTI
+TUR,Turkey,2012,researchers_rd,OECD MSTI
+TUR,Turkey,2012,patent_resident,WIPO
+TUR,Turkey,2012,patent_nonresident,WIPO
+TUR,Turkey,2012,scientific_publications,Alternative Source
+TUR,Turkey,2012,fixed_broadband,ITU
+TUR,Turkey,2012,internet_users,ITU
+TUR,Turkey,2012,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2012,government_education,UNESCO UIS
+TUR,Turkey,2012,fdi,WDI / UNCTAD
+TUR,Turkey,2012,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2012,trade_openness,Alternative Source
+TUR,Turkey,2012,gdp_current_usd,Alternative Source
+TUR,Turkey,2012,population_total,Alternative Source
+TUR,Turkey,2012,merchandise_exports_total,Alternative Source
+TUR,Turkey,2012,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2013,rd_expenditure,OECD MSTI
+TUR,Turkey,2013,researchers_rd,OECD MSTI
+TUR,Turkey,2013,patent_resident,WIPO
+TUR,Turkey,2013,patent_nonresident,WIPO
+TUR,Turkey,2013,scientific_publications,Alternative Source
+TUR,Turkey,2013,fixed_broadband,ITU
+TUR,Turkey,2013,internet_users,ITU
+TUR,Turkey,2013,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2013,government_education,UNESCO UIS
+TUR,Turkey,2013,fdi,WDI / UNCTAD
+TUR,Turkey,2013,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2013,trade_openness,Alternative Source
+TUR,Turkey,2013,gdp_current_usd,Alternative Source
+TUR,Turkey,2013,population_total,Alternative Source
+TUR,Turkey,2013,merchandise_exports_total,Alternative Source
+TUR,Turkey,2013,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2014,rd_expenditure,OECD MSTI
+TUR,Turkey,2014,researchers_rd,OECD MSTI
+TUR,Turkey,2014,patent_resident,WIPO
+TUR,Turkey,2014,patent_nonresident,WIPO
+TUR,Turkey,2014,scientific_publications,Alternative Source
+TUR,Turkey,2014,fixed_broadband,ITU
+TUR,Turkey,2014,internet_users,ITU
+TUR,Turkey,2014,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2014,government_education,UNESCO UIS
+TUR,Turkey,2014,fdi,WDI / UNCTAD
+TUR,Turkey,2014,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2014,trade_openness,Alternative Source
+TUR,Turkey,2014,gdp_current_usd,Alternative Source
+TUR,Turkey,2014,population_total,Alternative Source
+TUR,Turkey,2014,merchandise_exports_total,Alternative Source
+TUR,Turkey,2014,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2015,rd_expenditure,OECD MSTI
+TUR,Turkey,2015,researchers_rd,OECD MSTI
+TUR,Turkey,2015,patent_resident,WIPO
+TUR,Turkey,2015,patent_nonresident,WIPO
+TUR,Turkey,2015,scientific_publications,Alternative Source
+TUR,Turkey,2015,fixed_broadband,ITU
+TUR,Turkey,2015,internet_users,ITU
+TUR,Turkey,2015,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2015,government_education,UNESCO UIS
+TUR,Turkey,2015,fdi,WDI / UNCTAD
+TUR,Turkey,2015,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2015,trade_openness,Alternative Source
+TUR,Turkey,2015,gdp_current_usd,Alternative Source
+TUR,Turkey,2015,population_total,Alternative Source
+TUR,Turkey,2015,merchandise_exports_total,Alternative Source
+TUR,Turkey,2015,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2016,rd_expenditure,OECD MSTI
+TUR,Turkey,2016,researchers_rd,OECD MSTI
+TUR,Turkey,2016,patent_resident,WIPO
+TUR,Turkey,2016,patent_nonresident,WIPO
+TUR,Turkey,2016,scientific_publications,Alternative Source
+TUR,Turkey,2016,fixed_broadband,ITU
+TUR,Turkey,2016,internet_users,ITU
+TUR,Turkey,2016,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2016,government_education,UNESCO UIS
+TUR,Turkey,2016,fdi,WDI / UNCTAD
+TUR,Turkey,2016,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2016,trade_openness,Alternative Source
+TUR,Turkey,2016,gdp_current_usd,Alternative Source
+TUR,Turkey,2016,population_total,Alternative Source
+TUR,Turkey,2016,merchandise_exports_total,Alternative Source
+TUR,Turkey,2016,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2017,rd_expenditure,OECD MSTI
+TUR,Turkey,2017,researchers_rd,OECD MSTI
+TUR,Turkey,2017,patent_resident,WIPO
+TUR,Turkey,2017,patent_nonresident,WIPO
+TUR,Turkey,2017,scientific_publications,Alternative Source
+TUR,Turkey,2017,fixed_broadband,ITU
+TUR,Turkey,2017,internet_users,ITU
+TUR,Turkey,2017,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2017,government_education,UNESCO UIS
+TUR,Turkey,2017,fdi,WDI / UNCTAD
+TUR,Turkey,2017,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2017,trade_openness,Alternative Source
+TUR,Turkey,2017,gdp_current_usd,Alternative Source
+TUR,Turkey,2017,population_total,Alternative Source
+TUR,Turkey,2017,merchandise_exports_total,Alternative Source
+TUR,Turkey,2017,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2018,rd_expenditure,OECD MSTI
+TUR,Turkey,2018,researchers_rd,OECD MSTI
+TUR,Turkey,2018,patent_resident,WIPO
+TUR,Turkey,2018,patent_nonresident,WIPO
+TUR,Turkey,2018,scientific_publications,Alternative Source
+TUR,Turkey,2018,fixed_broadband,ITU
+TUR,Turkey,2018,internet_users,ITU
+TUR,Turkey,2018,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2018,government_education,UNESCO UIS
+TUR,Turkey,2018,fdi,WDI / UNCTAD
+TUR,Turkey,2018,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2018,trade_openness,Alternative Source
+TUR,Turkey,2018,gdp_current_usd,Alternative Source
+TUR,Turkey,2018,population_total,Alternative Source
+TUR,Turkey,2018,merchandise_exports_total,Alternative Source
+TUR,Turkey,2018,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2019,rd_expenditure,OECD MSTI
+TUR,Turkey,2019,researchers_rd,OECD MSTI
+TUR,Turkey,2019,patent_resident,WIPO
+TUR,Turkey,2019,patent_nonresident,WIPO
+TUR,Turkey,2019,scientific_publications,Alternative Source
+TUR,Turkey,2019,fixed_broadband,ITU
+TUR,Turkey,2019,internet_users,ITU
+TUR,Turkey,2019,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2019,government_education,UNESCO UIS
+TUR,Turkey,2019,fdi,WDI / UNCTAD
+TUR,Turkey,2019,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2019,trade_openness,Alternative Source
+TUR,Turkey,2019,gdp_current_usd,Alternative Source
+TUR,Turkey,2019,population_total,Alternative Source
+TUR,Turkey,2019,merchandise_exports_total,Alternative Source
+TUR,Turkey,2019,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2020,rd_expenditure,OECD MSTI
+TUR,Turkey,2020,researchers_rd,OECD MSTI
+TUR,Turkey,2020,patent_resident,WIPO
+TUR,Turkey,2020,patent_nonresident,WIPO
+TUR,Turkey,2020,scientific_publications,Alternative Source
+TUR,Turkey,2020,fixed_broadband,ITU
+TUR,Turkey,2020,internet_users,ITU
+TUR,Turkey,2020,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2020,government_education,UNESCO UIS
+TUR,Turkey,2020,fdi,WDI / UNCTAD
+TUR,Turkey,2020,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2020,trade_openness,Alternative Source
+TUR,Turkey,2020,gdp_current_usd,Alternative Source
+TUR,Turkey,2020,population_total,Alternative Source
+TUR,Turkey,2020,merchandise_exports_total,Alternative Source
+TUR,Turkey,2020,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2021,rd_expenditure,OECD MSTI
+TUR,Turkey,2021,researchers_rd,OECD MSTI
+TUR,Turkey,2021,patent_resident,WIPO
+TUR,Turkey,2021,patent_nonresident,WIPO
+TUR,Turkey,2021,scientific_publications,Alternative Source
+TUR,Turkey,2021,fixed_broadband,ITU
+TUR,Turkey,2021,internet_users,ITU
+TUR,Turkey,2021,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2021,government_education,UNESCO UIS
+TUR,Turkey,2021,fdi,WDI / UNCTAD
+TUR,Turkey,2021,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2021,trade_openness,Alternative Source
+TUR,Turkey,2021,gdp_current_usd,Alternative Source
+TUR,Turkey,2021,population_total,Alternative Source
+TUR,Turkey,2021,merchandise_exports_total,Alternative Source
+TUR,Turkey,2021,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2022,rd_expenditure,OECD MSTI
+TUR,Turkey,2022,researchers_rd,OECD MSTI
+TUR,Turkey,2022,patent_resident,WIPO
+TUR,Turkey,2022,patent_nonresident,WIPO
+TUR,Turkey,2022,scientific_publications,Alternative Source
+TUR,Turkey,2022,fixed_broadband,ITU
+TUR,Turkey,2022,internet_users,ITU
+TUR,Turkey,2022,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2022,government_education,UNESCO UIS
+TUR,Turkey,2022,fdi,WDI / UNCTAD
+TUR,Turkey,2022,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2022,trade_openness,Alternative Source
+TUR,Turkey,2022,gdp_current_usd,Alternative Source
+TUR,Turkey,2022,population_total,Alternative Source
+TUR,Turkey,2022,merchandise_exports_total,Alternative Source
+TUR,Turkey,2022,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2023,rd_expenditure,OECD MSTI
+TUR,Turkey,2023,researchers_rd,OECD MSTI
+TUR,Turkey,2023,patent_resident,WIPO
+TUR,Turkey,2023,patent_nonresident,WIPO
+TUR,Turkey,2023,scientific_publications,Alternative Source
+TUR,Turkey,2023,fixed_broadband,ITU
+TUR,Turkey,2023,internet_users,ITU
+TUR,Turkey,2023,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2023,government_education,UNESCO UIS
+TUR,Turkey,2023,fdi,WDI / UNCTAD
+TUR,Turkey,2023,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2023,trade_openness,Alternative Source
+TUR,Turkey,2023,gdp_current_usd,Alternative Source
+TUR,Turkey,2023,population_total,Alternative Source
+TUR,Turkey,2023,merchandise_exports_total,Alternative Source
+TUR,Turkey,2023,hightech_exports,UN Comtrade / WITS
+TUR,Turkey,2024,rd_expenditure,OECD MSTI
+TUR,Turkey,2024,researchers_rd,OECD MSTI
+TUR,Turkey,2024,patent_resident,WIPO
+TUR,Turkey,2024,patent_nonresident,WIPO
+TUR,Turkey,2024,scientific_publications,Alternative Source
+TUR,Turkey,2024,fixed_broadband,ITU
+TUR,Turkey,2024,internet_users,ITU
+TUR,Turkey,2024,tertiary_enrolment,UNESCO UIS
+TUR,Turkey,2024,government_education,UNESCO UIS
+TUR,Turkey,2024,fdi,WDI / UNCTAD
+TUR,Turkey,2024,manufacturing_value_added,WDI / UNIDO
+TUR,Turkey,2024,trade_openness,Alternative Source
+TUR,Turkey,2024,gdp_current_usd,Alternative Source
+TUR,Turkey,2024,population_total,Alternative Source
+TUR,Turkey,2024,merchandise_exports_total,Alternative Source
+TUR,Turkey,2024,hightech_exports,UN Comtrade / WITS
+MYS,Malaysia,2013,rd_expenditure,OECD MSTI
+MYS,Malaysia,2013,researchers_rd,OECD MSTI
+MYS,Malaysia,2017,rd_expenditure,OECD MSTI
+MYS,Malaysia,2017,researchers_rd,OECD MSTI
+MYS,Malaysia,2019,rd_expenditure,OECD MSTI
+MYS,Malaysia,2019,researchers_rd,OECD MSTI
+MYS,Malaysia,2021,rd_expenditure,OECD MSTI
+MYS,Malaysia,2021,researchers_rd,OECD MSTI
+MYS,Malaysia,2022,patent_resident,WIPO
+MYS,Malaysia,2022,patent_nonresident,WIPO
+MYS,Malaysia,2023,rd_expenditure,OECD MSTI
+MYS,Malaysia,2023,researchers_rd,OECD MSTI
+MYS,Malaysia,2023,patent_resident,WIPO
+MYS,Malaysia,2023,patent_nonresident,WIPO
+MYS,Malaysia,2024,rd_expenditure,OECD MSTI
+MYS,Malaysia,2024,researchers_rd,OECD MSTI
+MYS,Malaysia,2024,patent_resident,WIPO
+MYS,Malaysia,2024,patent_nonresident,WIPO
+MYS,Malaysia,2024,scientific_publications,Alternative Source
+MYS,Malaysia,2024,government_education,UNESCO UIS
