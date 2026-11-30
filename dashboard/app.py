@@ -13,6 +13,9 @@ from config import (
 )
 from src.decision_analytics.siting_advisor import HighTechSitingAdvisor
 from src.decision_analytics.counterfactual_simulator import CounterfactualPolicySimulator
+from src.utils.logger import get_logger
+
+logger = get_logger("dashboard")
 
 st.set_page_config(
     page_title="Innovation Ecosystem Intelligence",
@@ -20,6 +23,13 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
 )
+
+try:
+    if "app_initialized" not in st.session_state:
+        st.session_state["app_initialized"] = True
+        logger.info("Innovation Ecosystem Intelligence dashboard session initialized")
+except Exception:
+    pass
 
 BG = "#F6F5F1"
 SURFACE = "#FFFFFF"
@@ -633,26 +643,37 @@ def load_cached_data():
     Returns None for individual datasets that are missing or fail to parse,
     preventing full application crashes.
     """
+    logger.info("Loading cached analytical datasets and model artifacts")
+
     df_sectors = None
     if SECTOR_DISTRIBUTION.exists():
         try:
             df_sectors = pd.read_csv(SECTOR_DISTRIBUTION)
-        except Exception:
+        except Exception as exc:
+            logger.error("Failed to read sector distribution from %s: %s", SECTOR_DISTRIBUTION, exc, exc_info=True)
             df_sectors = None
+    else:
+        logger.warning("Sector distribution file not found at %s", SECTOR_DISTRIBUTION)
 
     df_dist = None
     if DTW_DISTANCE_MATRIX.exists():
         try:
             df_dist = pd.read_csv(DTW_DISTANCE_MATRIX, index_col=0)
-        except Exception:
+        except Exception as exc:
+            logger.error("Failed to read DTW distance matrix from %s: %s", DTW_DISTANCE_MATRIX, exc, exc_info=True)
             df_dist = None
+    else:
+        logger.warning("DTW distance matrix not found at %s", DTW_DISTANCE_MATRIX)
 
     df_dtw = None
     if DTW_ASSIGNMENTS.exists():
         try:
             df_dtw = pd.read_csv(DTW_ASSIGNMENTS)
-        except Exception:
+        except Exception as exc:
+            logger.error("Failed to read DTW assignments from %s: %s", DTW_ASSIGNMENTS, exc, exc_info=True)
             df_dtw = None
+    else:
+        logger.warning("DTW assignments file not found at %s", DTW_ASSIGNMENTS)
 
     test_file = RESULTS_DIR / "machine_learning" / "test_predictions_untouched.csv"
     preds_target = test_file if test_file.exists() else B7_TEST_PREDICTIONS
@@ -660,8 +681,11 @@ def load_cached_data():
     if preds_target.exists():
         try:
             df_preds = pd.read_csv(preds_target)
-        except Exception:
+        except Exception as exc:
+            logger.error("Failed to read predictions from %s: %s", preds_target, exc, exc_info=True)
             df_preds = None
+    else:
+        logger.warning("Predictions dataset not found at %s", preds_target)
 
     eval_file = RESULTS_DIR / "decision_analytics" / "test_evaluation_frozen_thresholds.csv"
     audit_file = RESULTS_DIR / "decision_analytics" / "threshold_leakage_audit_comparison.csv"
@@ -671,23 +695,43 @@ def load_cached_data():
     if eval_file.exists():
         try:
             df_eval = pd.read_csv(eval_file)
-        except Exception:
+        except Exception as exc:
+            logger.error("Failed to read frozen evaluation results from %s: %s", eval_file, exc, exc_info=True)
             df_eval = None
+    else:
+        logger.warning("Frozen evaluation results not found at %s", eval_file)
 
     df_audit = None
     if audit_file.exists():
         try:
             df_audit = pd.read_csv(audit_file)
-        except Exception:
+        except Exception as exc:
+            logger.error("Failed to read threshold audit comparison from %s: %s", audit_file, exc, exc_info=True)
             df_audit = None
+    else:
+        logger.warning("Threshold audit comparison file not found at %s", audit_file)
 
     frozen = None
     if artifact_file.exists():
         try:
             with open(artifact_file, encoding="utf-8") as f:
                 frozen = json.load(f)
-        except Exception:
+        except Exception as exc:
+            logger.error("Failed to parse threshold selection JSON from %s: %s", artifact_file, exc, exc_info=True)
             frozen = None
+    else:
+        logger.warning("Threshold selection JSON not found at %s", artifact_file)
+
+    logger.info(
+        "Cached artifact loading complete (sectors=%s, dist=%s, dtw=%s, preds=%s, eval=%s, audit=%s, frozen=%s)",
+        df_sectors is not None,
+        df_dist is not None,
+        df_dtw is not None,
+        df_preds is not None,
+        df_eval is not None,
+        df_audit is not None,
+        frozen is not None,
+    )
 
     return df_sectors, df_dist, df_dtw, df_preds, df_eval, df_audit, frozen
 
@@ -844,6 +888,7 @@ elif nav == "Enterprise Siting":
     try:
         advisor = HighTechSitingAdvisor()
     except Exception as e:
+        logger.error("Enterprise Siting Advisor initialization failed: %s", e, exc_info=True)
         st.error(f"Enterprise Siting Advisor could not be initialized: {e}")
         st.info("Please verify that metadata and sector distribution files exist in 'data/' and 'results/'.")
         st.stop()
@@ -853,6 +898,7 @@ elif nav == "Enterprise Siting":
     countries = sorted(advisor.country_macro.keys()) if hasattr(advisor, "country_macro") and advisor.country_macro else []
 
     if not countries:
+        logger.warning("No economy data available for Enterprise Siting Advisor")
         st.error("No economy data is available.")
         st.stop()
 
@@ -873,6 +919,7 @@ elif nav == "Enterprise Siting":
     )
 
     if not products:
+        logger.warning("No high-technology products available for Enterprise Siting Advisor")
         st.error("No high-technology products are available.")
         st.stop()
 
@@ -901,7 +948,23 @@ elif nav == "Enterprise Siting":
             selected_product,
             risk_appetite=risk_profile.lower(),
         )
+        logger.info(
+            "Enterprise Siting evaluation successful (country=%s, product=%s, risk=%s, tier=%s, action=%s)",
+            selected_country,
+            selected_product,
+            risk_profile,
+            result.get("strategic_tier"),
+            result.get("action_code"),
+        )
     except Exception as e:
+        logger.error(
+            "Enterprise Siting evaluation failed (country=%s, product=%s, risk=%s): %s",
+            selected_country,
+            selected_product,
+            risk_profile,
+            e,
+            exc_info=True,
+        )
         st.error(f"Failed to assess entry opportunity for {selected_country} / {selected_product}: {e}")
         st.stop()
 
@@ -975,6 +1038,7 @@ elif nav == "Enterprise Siting":
             use_container_width=True,
         )
     else:
+        logger.warning("SHAP driver ranking unavailable or empty for %s / %s", selected_country, selected_product)
         st.info("No SHAP driver ranking available for this assessment.")
 
 
@@ -989,6 +1053,7 @@ elif nav == "R&D Policy Simulator":
     try:
         sim = CounterfactualPolicySimulator()
     except Exception as e:
+        logger.error("R&D Policy Simulator initialization failed: %s", e, exc_info=True)
         st.error(f"R&D Policy Simulator could not be initialized: {e}")
         st.info("Please verify that Layer A panel data exists in 'data/processed/layer_a/'.")
         st.stop()
@@ -1073,7 +1138,19 @@ elif nav == "R&D Policy Simulator":
                 strategy="distal_leap",
             ),
         }
+        logger.info(
+            "R&D counterfactual simulation executed successfully (country=%s, shock=+%.2f%% GDP)",
+            country,
+            shock,
+        )
     except Exception as e:
+        logger.error(
+            "R&D counterfactual simulation failed for %s (shock=+%.2f%% GDP): %s",
+            country,
+            shock,
+            e,
+            exc_info=True,
+        )
         st.error(f"Counterfactual simulation failed for {country}: {e}")
         st.stop()
 
@@ -1376,19 +1453,19 @@ elif nav == "Decision Analytics":
         )
 
     if df_preds is None or df_preds.empty:
-
+        logger.error("Decision analytics: prediction dataset (df_preds) is missing or unreadable")
         st.error(
             "Holdout prediction dataset is missing or unreadable."
         )
 
     elif selected_col not in df_preds.columns:
-
+        logger.warning("Decision analytics: prediction column '%s' not found in dataset", selected_col)
         st.error(
             f"Prediction column not found: {selected_col}"
         )
 
     elif "actual_entry" not in df_preds.columns:
-
+        logger.error("Decision analytics: ground-truth column 'actual_entry' not found in dataset")
         st.error(
             "Ground-truth column 'actual_entry' not found in prediction dataset."
         )
@@ -1535,7 +1612,7 @@ elif nav == "Innovation Trajectories":
         )
 
     else:
-
+        logger.warning("Innovation trajectories: trajectory distance matrix (df_dist) is missing or unreadable")
         st.warning(
             "Trajectory distance matrix dataset is missing or unreadable."
         )
@@ -1592,7 +1669,7 @@ elif nav == "Innovation Trajectories":
             show_table(summary)
 
     else:
-
+        logger.warning("Innovation trajectories: trajectory cluster assignment dataset (df_dtw) is missing or unreadable")
         st.warning(
             "Trajectory cluster assignment dataset is missing or unreadable."
         )
