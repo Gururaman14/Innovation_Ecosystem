@@ -953,5 +953,106 @@ class TestDashboardDataLoaderRepositoryIntegration(unittest.TestCase):
             self.assertIsNotNone(frozen)
 
 
+class TestPolicySimulatorCountryMetadataRepositoryIntegration(unittest.TestCase):
+    """
+    Integration tests verifying policy simulator country metadata resolution
+    through DataRepository, dictionary updating, and defensive missing/corrupted fallbacks.
+    """
+
+    def test_country_metadata_resolution_from_repository(self):
+        """Test A: Verify country metadata is resolved using repo.get_country_metadata()."""
+        repo = FileSystemDataRepository()
+        df_cm = repo.get_country_metadata()
+        self.assertIsInstance(df_cm, pd.DataFrame)
+        self.assertIn("iso3", df_cm.columns)
+        self.assertIn("country", df_cm.columns)
+        self.assertIn("POL", df_cm["iso3"].tolist())
+        self.assertIn("USA", df_cm["iso3"].tolist())
+
+    def test_country_names_mapping_update_with_custom_metadata(self):
+        """Test B: Verify country names dictionary updates correctly from repository metadata."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            p_cm = tmp_path / "custom_country_list.csv"
+            pd.DataFrame({
+                "iso3": ["ISL", "NZL"],
+                "country": ["Iceland", "New Zealand"],
+            }).to_csv(p_cm, index=False)
+
+            custom_repo = FileSystemDataRepository(paths={"country_metadata": p_cm})
+            df_cm = custom_repo.get_country_metadata()
+
+            country_names = {"POL": "Poland", "USA": "United States"}
+            if "iso3" in df_cm.columns and "country" in df_cm.columns:
+                country_names.update(dict(zip(df_cm["iso3"], df_cm["country"])))
+
+            self.assertEqual(country_names["ISL"], "Iceland")
+            self.assertEqual(country_names["NZL"], "New Zealand")
+            self.assertEqual(country_names["POL"], "Poland")
+
+    def test_country_names_fallback_when_metadata_missing(self):
+        """Test C: Verify the fallback dictionary of 18 country names remains functional when metadata file is missing."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p_missing = Path(tmp) / "nonexistent_countries.csv"
+            custom_repo = FileSystemDataRepository(paths={"country_metadata": p_missing})
+
+            base_18_names = {
+                "BRA": "Brazil", "CHN": "China", "CZE": "Czechia", "DEU": "Germany",
+                "FRA": "France", "GBR": "United Kingdom", "IND": "India", "IRL": "Ireland",
+                "ISR": "Israel", "JPN": "Japan", "KOR": "South Korea", "MEX": "Mexico",
+                "MYS": "Malaysia", "NLD": "Netherlands", "POL": "Poland", "SGP": "Singapore",
+                "TUR": "Türkiye", "USA": "United States",
+            }
+            country_names = dict(base_18_names)
+
+            try:
+                df_cm = custom_repo.get_country_metadata()
+                if "iso3" in df_cm.columns and "country" in df_cm.columns:
+                    country_names.update(dict(zip(df_cm["iso3"], df_cm["country"])))
+            except (FileNotFoundError, ValueError):
+                pass
+
+            self.assertEqual(len(country_names), 18)
+            self.assertEqual(country_names, base_18_names)
+
+    def test_country_names_fallback_when_metadata_corrupt(self):
+        """Test D: Verify fallback dictionary remains intact when metadata file is empty/corrupt."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p_corrupt = Path(tmp) / "corrupt_countries.csv"
+            p_corrupt.write_text("")  # Empty file triggers EmptyDataError (ValueError)
+
+            custom_repo = FileSystemDataRepository(paths={"country_metadata": p_corrupt})
+
+            base_18_names = {
+                "BRA": "Brazil", "CHN": "China", "CZE": "Czechia", "DEU": "Germany",
+                "FRA": "France", "GBR": "United Kingdom", "IND": "India", "IRL": "Ireland",
+                "ISR": "Israel", "JPN": "Japan", "KOR": "South Korea", "MEX": "Mexico",
+                "MYS": "Malaysia", "NLD": "Netherlands", "POL": "Poland", "SGP": "Singapore",
+                "TUR": "Türkiye", "USA": "United States",
+            }
+            country_names = dict(base_18_names)
+
+            try:
+                df_cm = custom_repo.get_country_metadata()
+                if "iso3" in df_cm.columns and "country" in df_cm.columns:
+                    country_names.update(dict(zip(df_cm["iso3"], df_cm["country"])))
+            except (FileNotFoundError, ValueError):
+                pass
+
+            self.assertEqual(len(country_names), 18)
+            self.assertEqual(country_names, base_18_names)
+
+    def test_simulator_engine_retains_repo_for_metadata(self):
+        """Test E: Verify CounterfactualPolicySimulator retains repo instance and resolves country metadata."""
+        sim = CounterfactualPolicySimulator()
+        self.assertTrue(hasattr(sim, "repo"))
+        self.assertIsNotNone(sim.repo)
+
+        df_cm = sim.repo.get_country_metadata()
+        self.assertIsInstance(df_cm, pd.DataFrame)
+        self.assertIn("iso3", df_cm.columns)
+        self.assertIn("country", df_cm.columns)
+
+
 if __name__ == "__main__":
     unittest.main()

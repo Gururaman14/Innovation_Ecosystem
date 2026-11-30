@@ -8,7 +8,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-from config import METADATA_DIR
+from src.storage.filesystem import FileSystemDataRepository
 from src.decision_analytics.counterfactual_simulator import CounterfactualPolicySimulator
 from dashboard.components import (
     page_header,
@@ -52,7 +52,6 @@ def render_policy_simulator():
             "ISR", "JPN", "KOR", "MEX", "MYS", "NLD", "POL", "SGP", "TUR", "USA"
         ]
 
-    country_file = METADATA_DIR / "country_list.csv"
     country_names = {
         "BRA": "Brazil",
         "CHN": "China",
@@ -73,12 +72,19 @@ def render_policy_simulator():
         "TUR": "Türkiye",
         "USA": "United States",
     }
-    if country_file.exists():
-        try:
-            df_cm = pd.read_csv(country_file)
+    repo = (
+        sim.repo
+        if hasattr(sim, "repo") and sim.repo is not None
+        else FileSystemDataRepository()
+    )
+    try:
+        df_cm = repo.get_country_metadata()
+        if "iso3" in df_cm.columns and "country" in df_cm.columns:
             country_names.update(dict(zip(df_cm["iso3"], df_cm["country"])))
-        except Exception:
-            pass
+    except (FileNotFoundError, ValueError) as exc:
+        logger.warning("Country metadata unavailable from repository: %s; using default mapping", exc)
+    except Exception as exc:
+        logger.error("Unexpected error loading country metadata: %s; using default mapping", exc, exc_info=True)
 
     default_index = (
         available_countries.index("POL")
