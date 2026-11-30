@@ -105,12 +105,86 @@ def run_stage_tests():
     logger.info("Stage 5 completed successfully in %.3fs (%d tests passed)", elapsed, result.testsRun)
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Master Pipeline Orchestrator for Innovation Ecosystem Analytics")
-    parser.add_argument("--stage", type=str, default="all", choices=["all", "contracts", "econometrics", "decision-analytics", "dtw", "tests"])
-    parser.add_argument("--all", action="store_true", help="Execute all pipeline stages")
-    args = parser.parse_args()
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Master Pipeline Orchestrator for Innovation Ecosystem Analytics",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Execution Modes:
+  Safe Validation (Read-Only):
+    python run_pipeline.py --validate
+      Runs Contracts -> Decision Analytics -> Tests without mutating any research outputs.
 
+  Full Reproduction (Output-Generating):
+    python run_pipeline.py --all
+      Runs all 5 stages in sequence. Regenerates Econometrics & DTW output artifacts.
+
+  Individual Stage Execution:
+    python run_pipeline.py --stage contracts          (Read-only schema audit)
+    python run_pipeline.py --stage econometrics       (Output-generating: PPML & Hypothesis Matrix)
+    python run_pipeline.py --stage decision-analytics (Read-only threshold evaluation)
+    python run_pipeline.py --stage dtw                (Output-generating: DTW Distance Matrix & Clusters)
+    python run_pipeline.py --stage tests              (Read-only regression suite)
+"""
+    )
+    parser.add_argument(
+        "--stage",
+        type=str,
+        default=None,
+        choices=["all", "contracts", "econometrics", "decision-analytics", "dtw", "tests"],
+        help="Execute an individual pipeline stage or 'all'"
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Execute all 5 pipeline stages (Regenerates Econometrics & DTW outputs)"
+    )
+    parser.add_argument(
+        "--validate",
+        action="store_true",
+        help="Execute composite read-only validation sequence: Contracts -> Decision Analytics -> Tests"
+    )
+    args = parser.parse_args(argv)
+
+    # Validate mutually exclusive / conflicting options
+    if args.validate:
+        if args.all:
+            parser.error("Cannot combine --validate (read-only) with --all (output-generating full reproduction).")
+        if args.stage is not None:
+            parser.error(f"Cannot combine --validate with --stage {args.stage}. Select either --validate or an explicit --stage.")
+
+    if args.all and args.stage is not None and args.stage != "all":
+        parser.error(f"Cannot combine --all with an individual --stage {args.stage}. Select either --all or --stage <name>.")
+
+    # Safe default: if no execution mode is specified, display help and exit safely
+    if not args.validate and not args.all and args.stage is None:
+        parser.print_help()
+        print("\n  [SAFE DEFAULT] No execution stage selected. Exiting safely with zero side effects.")
+        print("  Use '--validate' for read-only validation, '--stage <name>' for a single stage, or '--all' for full reproduction.")
+        return 0
+
+    # Composite read-only validation sequence
+    if args.validate:
+        start = time.perf_counter()
+        logger.info("Composite validation sequence initiated (contracts -> decision-analytics -> tests)")
+        print("  INNOVATION ECOSYSTEM RESEARCH VALIDATION (READ-ONLY)")
+        print("  MSc Data Analytics | Composite Non-Mutating Validation Suite")
+
+        validation_stages = [
+            ("contracts", run_stage_contracts),
+            ("decision-analytics", run_stage_decision_analytics),
+            ("tests", run_stage_tests),
+        ]
+
+        for name, func in validation_stages:
+            func()
+
+        total_time = time.perf_counter() - start
+        print(f"  COMPOSITE VALIDATION COMPLETED SUCCESSFULLY IN {total_time:.2f}s")
+        logger.info("Composite validation completed successfully in %.2fs", total_time)
+        return 0
+
+    # Standard pipeline execution (individual stage or full reproduction)
     stage = "all" if args.all else args.stage
     start = time.perf_counter()
 
@@ -133,7 +207,8 @@ def main():
     total_time = time.perf_counter() - start
     print(f"  PIPELINE EXECUTION COMPLETED SUCCESSFULLY IN {total_time:.2f}s")
     logger.info("Pipeline execution completed successfully in %.2fs (stage=%s)", total_time, stage)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
