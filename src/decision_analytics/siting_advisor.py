@@ -1,30 +1,31 @@
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 import argparse
 import json
 import numpy as np
 import pandas as pd
 
-from config import (
-    LAYER_A_PANEL,
-    SECTOR_DISTRIBUTION,
-    DTW_ASSIGNMENTS,
-    METADATA_DIR,
-)
+from src.storage.interface import DataRepository
+from src.storage.filesystem import FileSystemDataRepository
 
 
 class HighTechSitingAdvisor:
 
-    def __init__(self):
+    def __init__(self, repository: Optional[DataRepository] = None):
+        self.repo = (
+            repository
+            if repository is not None
+            else FileSystemDataRepository()
+        )
         self._load_datasets()
 
     def _load_datasets(self):
-        self.df_sectors = pd.read_csv(SECTOR_DISTRIBUTION)
+        self.df_sectors = self.repo.get_sector_distribution()
         self.sector_map = dict(zip(
             self.df_sectors['sector'],
             self.df_sectors['Entry_Rate_Pct']
         ))
 
-        self.df_dtw = pd.read_csv(DTW_ASSIGNMENTS)
+        self.df_dtw = self.repo.get_dtw_assignments()
         self.country_clusters = dict(zip(
             self.df_dtw['Country'],
             self.df_dtw['Cluster_ID']
@@ -34,10 +35,8 @@ class HighTechSitingAdvisor:
             self.df_dtw['Cluster_Archetype']
         ))
 
-        prod_map_file = METADATA_DIR / "hs4_product_mapping.csv"
-
-        if prod_map_file.exists():
-            self.df_prod = pd.read_csv(prod_map_file)
+        try:
+            self.df_prod = self.repo.get_product_mapping()
             desc_col = (
                 'hs4_description'
                 if 'hs4_description' in self.df_prod.columns
@@ -52,12 +51,12 @@ class HighTechSitingAdvisor:
                 self.df_prod['hs4_code'].astype(str),
                 self.df_prod['sector']
             ))
-        else:
+        except FileNotFoundError:
+            self.df_prod = None
             self.prod_names = {}
             self.prod_sectors = {}
 
-        df_grav = pd.read_csv(LAYER_A_PANEL)
-        df_2024 = df_grav[df_grav['year'] == 2024].copy()
+        df_2024 = self.repo.get_gravity_panel(year=2024)
 
         self.country_macro = df_2024.groupby('country').agg({
             'rd_expenditure_lag2': 'mean',
