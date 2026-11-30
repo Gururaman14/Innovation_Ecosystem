@@ -81,7 +81,7 @@ def run_stage_dtw():
     logger.info("Stage 4 started: Dynamic Time Warping Trajectory Clustering")
     t0 = time.perf_counter()
     try:
-        result = evaluate_dtw_clustering()
+        result = evaluate_dtw_clustering(write_output=True)
         print(f"  [DTW] Cophenetic Correlation: r = {result['cophenetic_correlation']:.4f}")
         print(f"  [PAM] Exact Global Medoids (k=3, 816 triples): {result['pam_medoids']} (Loss: {result['pam_loss']:.4f})")
         elapsed = time.perf_counter() - t0

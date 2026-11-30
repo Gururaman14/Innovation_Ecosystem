@@ -1,4 +1,5 @@
-from typing import Dict, Any, Tuple, List
+from pathlib import Path
+from typing import Dict, Any, Tuple, List, Optional, Union
 from itertools import combinations
 
 import numpy as np
@@ -9,8 +10,22 @@ from scipy.cluster.hierarchy import linkage, cophenet
 from config import LAYER_A_PANEL, TRAJECTORIES_DIR
 
 
-def build_trajectory_tensor(filepath=LAYER_A_PANEL) -> Tuple[np.ndarray, List[str], List[int]]:
-    df_a = pd.read_csv(filepath)
+def build_trajectory_tensor(
+    df: Optional[pd.DataFrame] = None,
+    repository: Optional[Any] = None,
+    filepath: Optional[Union[str, Path]] = None,
+) -> Tuple[np.ndarray, List[str], List[int]]:
+    if df is not None:
+        if isinstance(df, (str, Path)):
+            df_a = pd.read_csv(df)
+        else:
+            df_a = df.copy()
+    elif repository is not None:
+        df_a = repository.get_gravity_panel()
+    elif filepath is not None:
+        df_a = pd.read_csv(filepath)
+    else:
+        df_a = pd.read_csv(LAYER_A_PANEL)
     countries = sorted(df_a['country'].unique())
     years = sorted(df_a['year'].unique())
 
@@ -115,7 +130,9 @@ def compute_multivariate_dtw(
 def compute_dtw_distance_matrix(
     tensor: np.ndarray,
     countries: List[str],
-    window: int = 3
+    window: int = 3,
+    write_output: bool = False,
+    output_dir: Optional[Union[str, Path]] = None,
 ) -> pd.DataFrame:
 
     N = len(countries)
@@ -136,9 +153,12 @@ def compute_dtw_distance_matrix(
         columns=countries
     )
 
-    df_dist.to_csv(
-        TRAJECTORIES_DIR / "dtw_distance_matrix.csv"
-    )
+    if write_output:
+        target_dir = Path(output_dir) if output_dir is not None else TRAJECTORIES_DIR
+        target_dir.mkdir(parents=True, exist_ok=True)
+        df_dist.to_csv(
+            target_dir / "dtw_distance_matrix.csv"
+        )
 
     return df_dist
 
@@ -188,12 +208,26 @@ def find_exact_pam_medoids(
     }
 
 
-def evaluate_dtw_clustering() -> Dict[str, Any]:
+def evaluate_dtw_clustering(
+    df: Optional[pd.DataFrame] = None,
+    repository: Optional[Any] = None,
+    filepath: Optional[Union[str, Path]] = None,
+    write_output: bool = False,
+    output_dir: Optional[Union[str, Path]] = None,
+) -> Dict[str, Any]:
 
-    tensor, countries, years = build_trajectory_tensor()
+    tensor, countries, years = build_trajectory_tensor(
+        df=df,
+        repository=repository,
+        filepath=filepath,
+    )
 
     df_dist = compute_dtw_distance_matrix(
-        tensor, countries, window=3
+        tensor,
+        countries,
+        window=3,
+        write_output=write_output,
+        output_dir=output_dir,
     )
 
     condensed_dist = squareform(df_dist.values)
