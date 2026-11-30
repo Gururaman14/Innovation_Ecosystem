@@ -25,6 +25,8 @@ from dashboard.components import (
     show_table,
 )
 from dashboard.data_loader import load_cached_data
+from dashboard.views.overview import render_overview
+from dashboard.views.trajectories import render_trajectories
 
 logger = get_logger("dashboard")
 
@@ -90,99 +92,7 @@ st.sidebar.markdown(
 
 if nav == "Overview":
 
-    page_header(
-        "Research overview",
-        "Understanding how economies build technological capability",
-        "This platform brings together trade structure, high-technology product entry, predictive modelling and innovation trajectories. It is designed to help explore where capabilities exist, how they develop and what the evidence can—and cannot—tell us.",
-    )
-
-    st.markdown(
-        '<div class="insight">The central question is not simply which economies export high-technology products. It is how existing capabilities, research investment and technological relatedness shape the possibility of entering new products—and whether those entries persist.</div>',
-        unsafe_allow_html=True,
-    )
-
-    metric_cols = st.columns(4)
-
-    metrics = [
-        ("Trade observations", "79,704", "PPML estimation sample"),
-        ("Entry observations", "4,147", "166 observed entry events"),
-        ("Observed entry rate", "4.003%", "Rare-event outcome"),
-        ("Trajectory groups", "3", "DTW-based country clusters"),
-    ]
-
-    for col, (label, value, note) in zip(metric_cols, metrics):
-        with col:
-            stat_card(label, value, note)
-
-    section_header(
-        "Four ways of looking at innovation",
-        "Each analytical layer answers a different part of the research question.",
-    )
-
-    layer_cols = st.columns(2, gap="large")
-
-    layers = [
-        (
-            "01 / TRADE STRUCTURE",
-            "How is production distributed?",
-            "The PPML analysis examines export values across economies and products, accounting for persistent differences between trading relationships.",
-        ),
-        (
-            "02 / PRODUCT ENTRY",
-            "What makes a new product attainable?",
-            "The entry models examine whether technological relatedness and national R&D are associated with the emergence of new high-technology specialisations.",
-        ),
-        (
-            "03 / PREDICTIVE EVIDENCE",
-            "How well does the evidence generalise?",
-            "Chronological holdout and leave-one-country-out validation assess predictive performance across time and across economies.",
-        ),
-        (
-            "04 / DEVELOPMENT PATHS",
-            "Do economies follow similar trajectories?",
-            "Dynamic Time Warping compares changes in capability density, R&D intensity and high-technology export breadth over time.",
-        ),
-    ]
-
-    for i, layer in enumerate(layers):
-        with layer_cols[i % 2]:
-            st.markdown(
-                f"""
-                <div style="background:#FFFFFF;border:1px solid {LINE};border-radius:10px;padding:1.2rem 1.25rem;margin-bottom:1rem;min-height:178px">
-                    <div class="layer-number">{layer[0]}</div>
-                    <div class="layer-heading">{layer[1]}</div>
-                    <div class="layer-copy">{layer[2]}</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-    section_header("What the current evidence suggests")
-
-    left, right = st.columns([1.1, 1], gap="large")
-
-    with left:
-        st.markdown(
-            """
-            **Related capabilities matter.** Product entry is studied in relation to the capabilities an economy already possesses.
-
-            **Prediction is not explanation.** The best-performing predictive model is not automatically evidence of a causal mechanism.
-
-            **Country pathways differ.** The trajectory analysis groups economies by the shape of their development over time, rather than by income or export size alone.
-            """
-        )
-
-    with right:
-        st.markdown(
-            """
-            <div style="background:#F0F0E9;border-radius:10px;padding:1.2rem 1.3rem">
-                <div class="layer-number">A NOTE ON INTERPRETATION</div>
-                <div class="layer-heading">Evidence before certainty</div>
-                <div class="layer-copy">The results are observational. Statistical associations, model predictions and simulated policy scenarios should be interpreted separately. A non-significant interaction is not proof that an effect does not exist.</div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+    render_overview()
 
 
 
@@ -881,112 +791,7 @@ elif nav == "Decision Analytics":
 
 elif nav == "Innovation Trajectories":
 
-    page_header(
-        "Country development pathways",
-        "Economies do not all follow the same innovation path",
-        "Dynamic Time Warping compares the shape of each economy's 2009–2024 trajectory across capability density, R&D intensity and high-technology export breadth. Similarity here refers to trajectory patterns, not identical economic conditions.",
-    )
-
-    section_header(
-        "How similar are the observed trajectories?",
-        "The heatmap presents pairwise DTW distances. Lower values indicate more similar multivariate trajectories.",
-    )
-
-    if df_dist is not None and not df_dist.empty:
-
-        fig = px.imshow(
-            df_dist.values,
-            x=df_dist.columns,
-            y=df_dist.index,
-            color_continuous_scale=[
-                "#F3F1E9",
-                "#B7C9BE",
-                GREEN,
-            ],
-            labels={
-                "x": "Economy",
-                "y": "Economy",
-                "color": "DTW distance",
-            },
-            aspect="auto",
-        )
-
-        fig.update_layout(
-            title="Pairwise trajectory dissimilarity"
-        )
-
-        st.plotly_chart(
-            style_figure(fig, 570),
-            use_container_width=True,
-        )
-
-    else:
-        logger.warning("Innovation trajectories: trajectory distance matrix (df_dist) is missing or unreadable")
-        st.warning(
-            "Trajectory distance matrix dataset is missing or unreadable."
-        )
-
-    section_header(
-        "Three trajectory groups",
-        "The table shows the assigned cluster and the indicators used to describe each economy's position in 2024.",
-    )
-
-    if df_dtw is not None and not df_dtw.empty:
-
-        display_cols = [
-            "Country",
-            "Cluster_ID",
-            "Cluster_Archetype",
-            "Mean_Density_2024",
-            "RD_Expenditure_2024",
-            "Active_HighTech_Products_2024",
-        ]
-
-        available_cols = [
-            c for c in display_cols if c in df_dtw.columns
-        ]
-
-        if available_cols:
-            show_table(
-                df_dtw[available_cols].sort_values(
-                    "Cluster_ID"
-                    if "Cluster_ID" in available_cols
-                    else available_cols[0]
-                )
-            )
-
-        if (
-            "Cluster_Archetype" in df_dtw.columns
-            and "Cluster_ID" in df_dtw.columns
-        ):
-
-            summary = (
-                df_dtw.groupby(
-                    ["Cluster_ID", "Cluster_Archetype"],
-                    dropna=False,
-                )
-                .agg(
-                    Economies=("Country", "count"),
-                    Mean_density_2024=("Mean_Density_2024", "mean"),
-                    Mean_RD_2024=("RD_Expenditure_2024", "mean"),
-                )
-                .reset_index()
-            )
-
-            section_header("A closer look at each group")
-
-            show_table(summary)
-
-    else:
-        logger.warning("Innovation trajectories: trajectory cluster assignment dataset (df_dtw) is missing or unreadable")
-        st.warning(
-            "Trajectory cluster assignment dataset is missing or unreadable."
-        )
-
-    st.markdown(
-        '<div class="small-note">Cluster labels are descriptive summaries of the observed groups. They should not be interpreted as rankings of national innovation performance.</div>',
-        unsafe_allow_html=True,
-    )
+    render_trajectories(df_dist, df_dtw)
 
 
 st.markdown(
