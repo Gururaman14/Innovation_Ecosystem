@@ -2,6 +2,7 @@ import inspect
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
@@ -222,6 +223,66 @@ class TestFirthLogitDecouplingAndSafeguards(unittest.TestCase):
             "run_layer_b_models(write_output=True)",
             source,
             "Stage 2 in run_pipeline.py must explicitly invoke run_layer_b_models(write_output=True)"
+        )
+
+
+class TestPPMLDecouplingAndSafeguards(unittest.TestCase):
+
+    def test_default_no_write_behavior(self):
+        ppml_path = MODELS_DIR / "ppml_final_results.csv"
+        mtime_before = ppml_path.stat().st_mtime if ppml_path.exists() else None
+        size_before = ppml_path.stat().st_size if ppml_path.exists() else None
+
+        df = get_verified_ppml_results()
+        self.assertIsInstance(df, pd.DataFrame)
+        self.assertEqual(len(df), 5)
+
+        # Confirm official output file was not modified
+        if ppml_path.exists():
+            self.assertEqual(ppml_path.stat().st_mtime, mtime_before)
+            self.assertEqual(ppml_path.stat().st_size, size_before)
+
+        # Confirm existing specification assertions
+        spec5 = df[df["Model_ID"] == "PPML_SPEC_5_DYAD_YEAR"].iloc[0]
+        self.assertEqual(spec5["N"], 78538)
+        self.assertEqual(spec5["Separated_Dyads_Dropped"], 85)
+        self.assertAlmostEqual(spec5["Inter_Coef"], -0.2820, places=3)
+
+    def test_explicit_export_to_temporary_destination(self):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp_csv = Path(tmp_dir) / "custom_ppml_results.csv"
+            df = get_verified_ppml_results(write_output=True, filepath=tmp_csv)
+            self.assertTrue(tmp_csv.exists())
+
+            df_loaded = pd.read_csv(tmp_csv)
+            self.assertEqual(len(df_loaded), 5)
+            self.assertEqual(list(df_loaded.columns), list(df.columns))
+            self.assertNotIn("Unnamed: 0", df_loaded.columns)
+
+    def test_default_path_export_with_mocking(self):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            with patch("src.econometrics.ppml.MODELS_DIR", Path(tmp_dir)):
+                df = get_verified_ppml_results(write_output=True)
+                exported_file = Path(tmp_dir) / "ppml_final_results.csv"
+                self.assertTrue(exported_file.exists())
+
+                df_loaded = pd.read_csv(exported_file)
+                self.assertEqual(len(df_loaded), 5)
+                self.assertEqual(list(df_loaded.columns), list(df.columns))
+
+    def test_write_gating_behavior(self):
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp_csv = Path(tmp_dir) / "should_not_exist.csv"
+            df = get_verified_ppml_results(write_output=False, filepath=tmp_csv)
+            self.assertIsInstance(df, pd.DataFrame)
+            self.assertFalse(tmp_csv.exists(), "Supplying filepath without write_output=True must not write file")
+
+    def test_stage2_explicitly_enables_ppml_output(self):
+        source = inspect.getsource(run_pipeline.run_stage_econometrics)
+        self.assertIn(
+            "get_verified_ppml_results(write_output=True)",
+            source,
+            "Stage 2 in run_pipeline.py must explicitly invoke get_verified_ppml_results(write_output=True)"
         )
 
 

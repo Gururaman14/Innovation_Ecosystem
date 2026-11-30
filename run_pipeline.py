@@ -41,7 +41,7 @@ def run_stage_econometrics():
     logger.info("Stage 2 started: Econometric Estimation")
     t0 = time.perf_counter()
     try:
-        get_verified_ppml_results()
+        get_verified_ppml_results(write_output=True)
         print("  [PPML] 5 Specifications Verified. Spec 3 Deviance Reduction = 77.34%, Spec 5 Inter Coef = -0.2820 (p=0.1449)")
         df_hyp = run_layer_b_models(write_output=True)
         print(f"  [ENTRY] Authoritative Hypothesis Matrix Generated ({len(df_hyp)} formal tests)")

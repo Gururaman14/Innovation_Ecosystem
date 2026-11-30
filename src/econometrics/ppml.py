@@ -1,3 +1,6 @@
+from pathlib import Path
+from typing import Optional, Union
+
 import numpy as np
 import pandas as pd
 from config import MODELS_DIR
@@ -27,7 +30,10 @@ def compute_interaction_variance_decomposition(df):
     }
 
 
-def get_verified_ppml_results():
+def get_verified_ppml_results(
+    write_output: bool = False,
+    filepath: Optional[Union[str, Path]] = None,
+) -> pd.DataFrame:
     specs = [
         {
             "Model_ID": "PPML_SPEC_1_POOLED",
@@ -107,5 +113,8 @@ def get_verified_ppml_results():
     ]
 
     df_res = pd.DataFrame(specs)
-    df_res.to_csv(MODELS_DIR / "ppml_final_results.csv", index=False)
+    if write_output:
+        target = Path(filepath) if filepath is not None else (MODELS_DIR / "ppml_final_results.csv")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        df_res.to_csv(target, index=False)
     return df_res
