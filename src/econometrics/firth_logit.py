@@ -1,3 +1,6 @@
+from pathlib import Path
+from typing import Optional, Union, Tuple, List, Dict, Any
+
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
@@ -97,18 +100,32 @@ def compute_logit_ame_contrast(params, cov_mat, X_df, dens_low=0.10, dens_high=0
     }
 
 
-def run_layer_b_models(filepath=LAYER_B_PANEL):
-    df = pd.read_csv(filepath)
-    df['log_gdp'] = np.log(df['gdp_current_usd_lag2'])
-    df['rd'] = df['rd_expenditure_lag2']
-    df['density'] = df['lagged_density']
-    df['openness'] = df['trade_openness_lag2']
-    df['inter'] = df['density'] * df['rd']
+def run_layer_b_models(
+    df: Optional[pd.DataFrame] = None,
+    filepath: Optional[Union[str, Path]] = None,
+    write_output: bool = False,
+    output_dir: Optional[Union[str, Path]] = None,
+) -> pd.DataFrame:
+    if df is not None:
+        if isinstance(df, (str, Path)):
+            df_b = pd.read_csv(df)
+        else:
+            df_b = df.copy()
+    elif filepath is not None:
+        df_b = pd.read_csv(filepath)
+    else:
+        df_b = pd.read_csv(LAYER_B_PANEL)
 
-    y = df['product_entry'].astype(float).values
-    clusters = df['country'].values
+    df_b['log_gdp'] = np.log(df_b['gdp_current_usd_lag2'])
+    df_b['rd'] = df_b['rd_expenditure_lag2']
+    df_b['density'] = df_b['lagged_density']
+    df_b['openness'] = df_b['trade_openness_lag2']
+    df_b['inter'] = df_b['density'] * df_b['rd']
+
+    y = df_b['product_entry'].astype(float).values
+    clusters = df_b['country'].values
     core_vars = ['density', 'rd', 'inter', 'log_gdp', 'openness']
-    X_macro = sm.add_constant(df[core_vars])
+    X_macro = sm.add_constant(df_b[core_vars])
 
     m_b2 = sm.GLM(y, X_macro, family=sm.families.Binomial()).fit(cov_type='cluster', cov_kwds={'groups': clusters})
     ame_dict = compute_logit_ame_contrast(m_b2.params.values, m_b2.cov_params().values, X_macro)
@@ -124,5 +141,10 @@ def run_layer_b_models(filepath=LAYER_B_PANEL):
     ]
 
     df_hyp = pd.DataFrame(h_matrix)
-    df_hyp.to_csv(MODELS_DIR / "authoritative_hypothesis_matrix.csv", index=False)
+
+    if write_output:
+        target_dir = Path(output_dir) if output_dir is not None else MODELS_DIR
+        target_dir.mkdir(parents=True, exist_ok=True)
+        df_hyp.to_csv(target_dir / "authoritative_hypothesis_matrix.csv", index=False)
+
     return df_hyp
