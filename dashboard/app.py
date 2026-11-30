@@ -628,24 +628,66 @@ def show_table(dataframe):
 
 @st.cache_data
 def load_cached_data():
-    df_sectors = pd.read_csv(SECTOR_DISTRIBUTION)
-    df_dist = pd.read_csv(DTW_DISTANCE_MATRIX, index_col=0)
-    df_dtw = pd.read_csv(DTW_ASSIGNMENTS)
+    """
+    Safely load analytical artifacts and datasets required for the dashboard.
+    Returns None for individual datasets that are missing or fail to parse,
+    preventing full application crashes.
+    """
+    df_sectors = None
+    if SECTOR_DISTRIBUTION.exists():
+        try:
+            df_sectors = pd.read_csv(SECTOR_DISTRIBUTION)
+        except Exception:
+            df_sectors = None
+
+    df_dist = None
+    if DTW_DISTANCE_MATRIX.exists():
+        try:
+            df_dist = pd.read_csv(DTW_DISTANCE_MATRIX, index_col=0)
+        except Exception:
+            df_dist = None
+
+    df_dtw = None
+    if DTW_ASSIGNMENTS.exists():
+        try:
+            df_dtw = pd.read_csv(DTW_ASSIGNMENTS)
+        except Exception:
+            df_dtw = None
 
     test_file = RESULTS_DIR / "machine_learning" / "test_predictions_untouched.csv"
-    df_preds = pd.read_csv(test_file if test_file.exists() else B7_TEST_PREDICTIONS)
+    preds_target = test_file if test_file.exists() else B7_TEST_PREDICTIONS
+    df_preds = None
+    if preds_target.exists():
+        try:
+            df_preds = pd.read_csv(preds_target)
+        except Exception:
+            df_preds = None
 
     eval_file = RESULTS_DIR / "decision_analytics" / "test_evaluation_frozen_thresholds.csv"
     audit_file = RESULTS_DIR / "decision_analytics" / "threshold_leakage_audit_comparison.csv"
     artifact_file = RESULTS_DIR.parent / "artifacts" / "threshold_selection.json"
 
-    df_eval = pd.read_csv(eval_file) if eval_file.exists() else None
-    df_audit = pd.read_csv(audit_file) if audit_file.exists() else None
-    frozen = None
+    df_eval = None
+    if eval_file.exists():
+        try:
+            df_eval = pd.read_csv(eval_file)
+        except Exception:
+            df_eval = None
 
+    df_audit = None
+    if audit_file.exists():
+        try:
+            df_audit = pd.read_csv(audit_file)
+        except Exception:
+            df_audit = None
+
+    frozen = None
     if artifact_file.exists():
-        with open(artifact_file, encoding="utf-8") as f:
-            frozen = json.load(f)
+        try:
+            with open(artifact_file, encoding="utf-8") as f:
+                frozen = json.load(f)
+        except Exception:
+            frozen = None
 
     return df_sectors, df_dist, df_dtw, df_preds, df_eval, df_audit, frozen
 
@@ -799,11 +841,16 @@ elif nav == "Enterprise Siting":
         "Explore a country–product combination using the project's capability, entry-probability and persistence-risk assessments. The output is a structured decision aid, not a guarantee of commercial success.",
     )
 
-    advisor = HighTechSitingAdvisor()
+    try:
+        advisor = HighTechSitingAdvisor()
+    except Exception as e:
+        st.error(f"Enterprise Siting Advisor could not be initialized: {e}")
+        st.info("Please verify that metadata and sector distribution files exist in 'data/' and 'results/'.")
+        st.stop()
 
     c1, c2, c3 = st.columns([1, 1.6, 1])
 
-    countries = sorted(advisor.country_macro.keys())
+    countries = sorted(advisor.country_macro.keys()) if hasattr(advisor, "country_macro") and advisor.country_macro else []
 
     if not countries:
         st.error("No economy data is available.")
@@ -821,7 +868,7 @@ elif nav == "Enterprise Siting":
 
     products = (
         list(advisor.prod_names.keys())
-        if advisor.prod_names
+        if hasattr(advisor, "prod_names") and advisor.prod_names
         else ["8542", "8479", "3004", "8802", "9018", "8517"]
     )
 
@@ -848,11 +895,15 @@ elif nav == "Enterprise Siting":
         index=1,
     )
 
-    result = advisor.evaluate_entry_opportunity(
-        selected_country,
-        selected_product,
-        risk_appetite=risk_profile.lower(),
-    )
+    try:
+        result = advisor.evaluate_entry_opportunity(
+            selected_country,
+            selected_product,
+            risk_appetite=risk_profile.lower(),
+        )
+    except Exception as e:
+        st.error(f"Failed to assess entry opportunity for {selected_country} / {selected_product}: {e}")
+        st.stop()
 
     st.markdown('<hr class="soft-rule">', unsafe_allow_html=True)
 
@@ -901,26 +952,30 @@ elif nav == "Enterprise Siting":
         "The SHAP ranking shows which model inputs contributed most to this individual assessment.",
     )
 
-    shap_data = pd.DataFrame(result["shap_driver_ranking"])
+    shap_ranking = result.get("shap_driver_ranking", [])
+    shap_data = pd.DataFrame(shap_ranking)
 
-    fig = px.bar(
-        shap_data.sort_values("weight"),
-        x="weight",
-        y="factor",
-        orientation="h",
-        color="direction" if "direction" in shap_data.columns else None,
-        color_discrete_sequence=[GREEN, BLUE, AMBER],
-        labels={
-            "weight": "SHAP contribution",
-            "factor": "Model factor",
-            "direction": "Direction",
-        },
-    )
+    if not shap_data.empty and "weight" in shap_data.columns and "factor" in shap_data.columns:
+        fig = px.bar(
+            shap_data.sort_values("weight"),
+            x="weight",
+            y="factor",
+            orientation="h",
+            color="direction" if "direction" in shap_data.columns else None,
+            color_discrete_sequence=[GREEN, BLUE, AMBER],
+            labels={
+                "weight": "SHAP contribution",
+                "factor": "Model factor",
+                "direction": "Direction",
+            },
+        )
 
-    st.plotly_chart(
-        style_figure(fig, 360),
-        use_container_width=True,
-    )
+        st.plotly_chart(
+            style_figure(fig, 360),
+            use_container_width=True,
+        )
+    else:
+        st.info("No SHAP driver ranking available for this assessment.")
 
 
 elif nav == "R&D Policy Simulator":
@@ -931,7 +986,12 @@ elif nav == "R&D Policy Simulator":
         "Adjust a hypothetical R&D investment shock and compare three policy approaches. These are model-based counterfactual scenarios, not forecasts or guaranteed policy outcomes.",
     )
 
-    sim = CounterfactualPolicySimulator()
+    try:
+        sim = CounterfactualPolicySimulator()
+    except Exception as e:
+        st.error(f"R&D Policy Simulator could not be initialized: {e}")
+        st.info("Please verify that Layer A panel data exists in 'data/processed/layer_a/'.")
+        st.stop()
 
     available_countries = (
         sim.get_available_countries()
@@ -995,47 +1055,52 @@ elif nav == "R&D Policy Simulator":
         step=0.10,
     )
 
-    results = {
-        "Smart specialisation": sim.simulate_rd_shock(
-            country,
-            delta_rd_pct_gdp=shock,
-            strategy="smart_specialization",
-        ),
-        "Broad-based subsidies": sim.simulate_rd_shock(
-            country,
-            delta_rd_pct_gdp=shock,
-            strategy="broad_brush",
-        ),
-        "Distal high-tech entry": sim.simulate_rd_shock(
-            country,
-            delta_rd_pct_gdp=shock,
-            strategy="distal_leap",
-        ),
-    }
+    try:
+        results = {
+            "Smart specialisation": sim.simulate_rd_shock(
+                country,
+                delta_rd_pct_gdp=shock,
+                strategy="smart_specialization",
+            ),
+            "Broad-based subsidies": sim.simulate_rd_shock(
+                country,
+                delta_rd_pct_gdp=shock,
+                strategy="broad_brush",
+            ),
+            "Distal high-tech entry": sim.simulate_rd_shock(
+                country,
+                delta_rd_pct_gdp=shock,
+                strategy="distal_leap",
+            ),
+        }
+    except Exception as e:
+        st.error(f"Counterfactual simulation failed for {country}: {e}")
+        st.stop()
 
     comp_df = pd.DataFrame(
         [
             {
                 "Policy approach": name,
-                "New entries": result["total_new_entries_induced"],
-                "Expected persistent entries": result["expected_persistent_entries"],
-                "Export gain ($M)": result["total_export_gain_m_usd"],
-                "Policy cost ($M)": result["cost_of_rd_subsidy_m_usd"],
+                "New entries": result.get("total_new_entries_induced", 0),
+                "Expected persistent entries": result.get("expected_persistent_entries", 0.0),
+                "Export gain ($M)": result.get("total_export_gain_m_usd", 0.0),
+                "Policy cost ($M)": result.get("cost_of_rd_subsidy_m_usd", 0.0),
             }
             for name, result in results.items()
         ]
     )
 
-    df_smart = results["Smart specialisation"]["details_dataframe"]
-    df_broad = results["Broad-based subsidies"]["details_dataframe"]
+    df_smart = results.get("Smart specialisation", {}).get("details_dataframe")
+    df_broad = results.get("Broad-based subsidies", {}).get("details_dataframe")
 
-    n_adjacent = int((df_smart["capability_density"] >= 0.20).sum())
-    max_dens = float(df_smart["capability_density"].max())
-    max_p_counter = float(df_broad["counterfactual_prob"].max())
-    n_base_mastered = int((df_broad["baseline_prob"] >= 0.0493).sum())
+    n_adjacent = int((df_smart["capability_density"] >= 0.20).sum()) if df_smart is not None and "capability_density" in df_smart.columns else 0
+    max_dens = float(df_smart["capability_density"].max()) if df_smart is not None and "capability_density" in df_smart.columns and not df_smart.empty else 0.0
+    max_p_counter = float(df_broad["counterfactual_prob"].max()) if df_broad is not None and "counterfactual_prob" in df_broad.columns and not df_broad.empty else 0.0
+    n_base_mastered = int((df_broad["baseline_prob"] >= 0.0493).sum()) if df_broad is not None and "baseline_prob" in df_broad.columns else 0
 
     total_max_entries = max(
-        r["total_new_entries_induced"] for r in results.values()
+        (r.get("total_new_entries_induced", 0) for r in results.values()),
+        default=0,
     )
 
     c_display = f"{country_names.get(country, country)} ({country})"
@@ -1188,8 +1253,8 @@ elif nav == "Decision Analytics":
     )
 
     fingerprint = (
-        frozen_json["artifact_metadata"]["validation_data_sha256"]
-        if frozen_json and "artifact_metadata" in frozen_json
+        frozen_json.get("artifact_metadata", {}).get("validation_data_sha256", "Not available")
+        if isinstance(frozen_json, dict)
         else "Not available"
     )
 
@@ -1310,10 +1375,22 @@ elif nav == "Decision Analytics":
             step=1.0,
         )
 
-    if selected_col not in df_preds.columns:
+    if df_preds is None or df_preds.empty:
+
+        st.error(
+            "Holdout prediction dataset is missing or unreadable."
+        )
+
+    elif selected_col not in df_preds.columns:
 
         st.error(
             f"Prediction column not found: {selected_col}"
+        )
+
+    elif "actual_entry" not in df_preds.columns:
+
+        st.error(
+            "Ground-truth column 'actual_entry' not found in prediction dataset."
         )
 
     else:
@@ -1429,79 +1506,96 @@ elif nav == "Innovation Trajectories":
         "The heatmap presents pairwise DTW distances. Lower values indicate more similar multivariate trajectories.",
     )
 
-    fig = px.imshow(
-        df_dist.values,
-        x=df_dist.columns,
-        y=df_dist.index,
-        color_continuous_scale=[
-            "#F3F1E9",
-            "#B7C9BE",
-            GREEN,
-        ],
-        labels={
-            "x": "Economy",
-            "y": "Economy",
-            "color": "DTW distance",
-        },
-        aspect="auto",
-    )
+    if df_dist is not None and not df_dist.empty:
 
-    fig.update_layout(
-        title="Pairwise trajectory dissimilarity"
-    )
+        fig = px.imshow(
+            df_dist.values,
+            x=df_dist.columns,
+            y=df_dist.index,
+            color_continuous_scale=[
+                "#F3F1E9",
+                "#B7C9BE",
+                GREEN,
+            ],
+            labels={
+                "x": "Economy",
+                "y": "Economy",
+                "color": "DTW distance",
+            },
+            aspect="auto",
+        )
 
-    st.plotly_chart(
-        style_figure(fig, 570),
-        use_container_width=True,
-    )
+        fig.update_layout(
+            title="Pairwise trajectory dissimilarity"
+        )
+
+        st.plotly_chart(
+            style_figure(fig, 570),
+            use_container_width=True,
+        )
+
+    else:
+
+        st.warning(
+            "Trajectory distance matrix dataset is missing or unreadable."
+        )
 
     section_header(
         "Three trajectory groups",
         "The table shows the assigned cluster and the indicators used to describe each economy's position in 2024.",
     )
 
-    display_cols = [
-        "Country",
-        "Cluster_ID",
-        "Cluster_Archetype",
-        "Mean_Density_2024",
-        "RD_Expenditure_2024",
-        "Active_HighTech_Products_2024",
-    ]
+    if df_dtw is not None and not df_dtw.empty:
 
-    available_cols = [
-        c for c in display_cols if c in df_dtw.columns
-    ]
+        display_cols = [
+            "Country",
+            "Cluster_ID",
+            "Cluster_Archetype",
+            "Mean_Density_2024",
+            "RD_Expenditure_2024",
+            "Active_HighTech_Products_2024",
+        ]
 
-    show_table(
-        df_dtw[available_cols].sort_values(
-            "Cluster_ID"
-            if "Cluster_ID" in available_cols
-            else available_cols[0]
-        )
-    )
+        available_cols = [
+            c for c in display_cols if c in df_dtw.columns
+        ]
 
-    if (
-        "Cluster_Archetype" in df_dtw.columns
-        and "Cluster_ID" in df_dtw.columns
-    ):
-
-        summary = (
-            df_dtw.groupby(
-                ["Cluster_ID", "Cluster_Archetype"],
-                dropna=False,
+        if available_cols:
+            show_table(
+                df_dtw[available_cols].sort_values(
+                    "Cluster_ID"
+                    if "Cluster_ID" in available_cols
+                    else available_cols[0]
+                )
             )
-            .agg(
-                Economies=("Country", "count"),
-                Mean_density_2024=("Mean_Density_2024", "mean"),
-                Mean_RD_2024=("RD_Expenditure_2024", "mean"),
+
+        if (
+            "Cluster_Archetype" in df_dtw.columns
+            and "Cluster_ID" in df_dtw.columns
+        ):
+
+            summary = (
+                df_dtw.groupby(
+                    ["Cluster_ID", "Cluster_Archetype"],
+                    dropna=False,
+                )
+                .agg(
+                    Economies=("Country", "count"),
+                    Mean_density_2024=("Mean_Density_2024", "mean"),
+                    Mean_RD_2024=("RD_Expenditure_2024", "mean"),
+                )
+                .reset_index()
             )
-            .reset_index()
+
+            section_header("A closer look at each group")
+
+            show_table(summary)
+
+    else:
+
+        st.warning(
+            "Trajectory cluster assignment dataset is missing or unreadable."
         )
-
-        section_header("A closer look at each group")
-
-        show_table(summary)
 
     st.markdown(
         '<div class="small-note">Cluster labels are descriptive summaries of the observed groups. They should not be interpreted as rankings of national innovation performance.</div>',
