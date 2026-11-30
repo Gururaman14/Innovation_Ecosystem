@@ -15,6 +15,7 @@ from src.storage.interface import DataRepository
 from src.storage.filesystem import FileSystemDataRepository
 from src.decision_analytics.siting_advisor import HighTechSitingAdvisor
 from src.decision_analytics.counterfactual_simulator import CounterfactualPolicySimulator
+from dashboard.data_loader import load_cached_data
 
 
 def _sha256_file(filepath: Path) -> str:
@@ -794,6 +795,162 @@ class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
         self.assertEqual(r5["total_export_gain_m_usd"], -30310.91)
         self.assertEqual(r5["cost_of_rd_subsidy_m_usd"], 13912.15)
         self.assertEqual(r5["portfolio_roi_ratio"], -2.1787)
+
+
+class TestDashboardDataLoaderRepositoryIntegration(unittest.TestCase):
+    """
+    Integration tests verifying dashboard data_loader repository injection,
+    accessor routing, defensive missing/corrupted file fallback, and 7-item tuple structure.
+    """
+
+    def setUp(self):
+        load_cached_data.clear()
+
+    def tearDown(self):
+        load_cached_data.clear()
+
+    def test_default_repository_loading(self):
+        """Test A: Verify default zero-argument invocation loads all 7 items cleanly."""
+        res = load_cached_data()
+        self.assertIsInstance(res, tuple)
+        self.assertEqual(len(res), 7)
+
+        df_sectors, df_dist, df_dtw, df_preds, df_eval, df_audit, frozen = res
+
+        # Verify all items loaded successfully
+        self.assertIsNotNone(df_sectors)
+        self.assertIsNotNone(df_dist)
+        self.assertIsNotNone(df_dtw)
+        self.assertIsNotNone(df_preds)
+        self.assertIsNotNone(df_eval)
+        self.assertIsNotNone(df_audit)
+        self.assertIsNotNone(frozen)
+
+        # Verify types and contents
+        self.assertIsInstance(df_sectors, pd.DataFrame)
+        self.assertIn("sector", df_sectors.columns)
+
+        self.assertIsInstance(df_dist, pd.DataFrame)
+        self.assertEqual(df_dist.shape, (18, 18))
+
+        self.assertIsInstance(df_dtw, pd.DataFrame)
+        self.assertIn("Cluster_ID", df_dtw.columns)
+
+        self.assertIsInstance(df_preds, pd.DataFrame)
+        self.assertIn("actual_entry", df_preds.columns)
+
+        self.assertIsInstance(df_eval, pd.DataFrame)
+        self.assertIn("Model", df_eval.columns)
+
+        self.assertIsInstance(df_audit, pd.DataFrame)
+        self.assertIn("Model", df_audit.columns)
+
+        self.assertIsInstance(frozen, dict)
+        self.assertIn("selected_thresholds", frozen)
+
+    def test_repository_dependency_injection(self):
+        """Test B: Verify load_cached_data accepts custom repository instance via _repository."""
+        custom_repo = FileSystemDataRepository()
+        res = load_cached_data(_repository=custom_repo)
+        self.assertIsInstance(res, tuple)
+        self.assertEqual(len(res), 7)
+        self.assertTrue(all(x is not None for x in res))
+
+    def test_accessor_routing(self):
+        """Test C: Verify all seven repository accessors are invoked in expected order."""
+        calls = []
+
+        class RecordingRepository(FileSystemDataRepository):
+            def get_sector_distribution(self):
+                calls.append("get_sector_distribution")
+                return super().get_sector_distribution()
+
+            def get_dtw_distance_matrix(self):
+                calls.append("get_dtw_distance_matrix")
+                return super().get_dtw_distance_matrix()
+
+            def get_dtw_assignments(self):
+                calls.append("get_dtw_assignments")
+                return super().get_dtw_assignments()
+
+            def get_test_predictions(self):
+                calls.append("get_test_predictions")
+                return super().get_test_predictions()
+
+            def get_frozen_evaluations(self):
+                calls.append("get_frozen_evaluations")
+                return super().get_frozen_evaluations()
+
+            def get_threshold_leakage_audit(self):
+                calls.append("get_threshold_leakage_audit")
+                return super().get_threshold_leakage_audit()
+
+            def get_frozen_thresholds(self):
+                calls.append("get_frozen_thresholds")
+                return super().get_frozen_thresholds()
+
+        rec_repo = RecordingRepository()
+        res = load_cached_data(_repository=rec_repo)
+
+        expected_calls = [
+            "get_sector_distribution",
+            "get_dtw_distance_matrix",
+            "get_dtw_assignments",
+            "get_test_predictions",
+            "get_frozen_evaluations",
+            "get_threshold_leakage_audit",
+            "get_frozen_thresholds",
+        ]
+        self.assertEqual(calls, expected_calls)
+        self.assertEqual(len(res), 7)
+
+    def test_defensive_missing_file_fallback(self):
+        """Test D: Verify missing individual datasets return None without crashing remaining loads."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "nonexistent.csv"
+            fail_repo = FileSystemDataRepository(paths={
+                "sector_distribution": p,
+                "threshold_leakage_audit": p,
+            })
+
+            res = load_cached_data(_repository=fail_repo)
+            self.assertEqual(len(res), 7)
+
+            df_sectors, df_dist, df_dtw, df_preds, df_eval, df_audit, frozen = res
+
+            # Missing datasets evaluate to None
+            self.assertIsNone(df_sectors)
+            self.assertIsNone(df_audit)
+
+            # Remaining datasets load successfully
+            self.assertIsNotNone(df_dist)
+            self.assertIsNotNone(df_dtw)
+            self.assertIsNotNone(df_preds)
+            self.assertIsNotNone(df_eval)
+            self.assertIsNotNone(frozen)
+
+    def test_defensive_corrupt_file_handling(self):
+        """Test E: Verify corrupted file raising ValueError returns None without blocking remaining data."""
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "corrupt.csv"
+            p.write_text("")  # Empty CSV file causes EmptyDataError (ValueError)
+
+            fail_repo = FileSystemDataRepository(paths={"dtw_assignments": p})
+            res = load_cached_data(_repository=fail_repo)
+            self.assertEqual(len(res), 7)
+
+            df_sectors, df_dist, df_dtw, df_preds, df_eval, df_audit, frozen = res
+
+            # Corrupted item evaluates to None
+            self.assertIsNone(df_dtw)
+
+            # Remaining items load successfully
+            self.assertIsNotNone(df_sectors)
+            self.assertIsNotNone(df_dist)
+            self.assertIsNotNone(df_preds)
+            self.assertIsNotNone(df_eval)
+            self.assertIsNotNone(df_audit)
+            self.assertIsNotNone(frozen)
 
 
 if __name__ == "__main__":

@@ -4,107 +4,98 @@ Provides safe, cached ingestion of analytical datasets, model predictions,
 and frozen research artifacts with defensive fallback and error logging.
 """
 
-import json
+from typing import Optional, Tuple, Dict, Any
 import streamlit as st
 import pandas as pd
 
-from config import (
-    RESULTS_DIR,
-    SECTOR_DISTRIBUTION,
-    DTW_DISTANCE_MATRIX,
-    DTW_ASSIGNMENTS,
-    B7_TEST_PREDICTIONS,
-)
+from src.storage.interface import DataRepository
+from src.storage.filesystem import FileSystemDataRepository
 from src.utils.logger import get_logger
 
 logger = get_logger("dashboard")
 
 
 @st.cache_data
-def load_cached_data():
+def load_cached_data(
+    _repository: Optional[DataRepository] = None,
+) -> Tuple[
+    Optional[pd.DataFrame],
+    Optional[pd.DataFrame],
+    Optional[pd.DataFrame],
+    Optional[pd.DataFrame],
+    Optional[pd.DataFrame],
+    Optional[pd.DataFrame],
+    Optional[Dict[str, Any]],
+]:
     """
     Safely load analytical artifacts and datasets required for the dashboard.
     Returns None for individual datasets that are missing or fail to parse,
     preventing full application crashes.
+
+    Parameters
+    ----------
+    _repository : Optional[DataRepository], default None
+        Optional repository instance for dependency injection.
+        Prefixed with underscore to prevent Streamlit from hashing the repository instance.
     """
     logger.info("Loading cached analytical datasets and model artifacts")
+    repo = _repository if _repository is not None else FileSystemDataRepository()
 
     df_sectors = None
-    if SECTOR_DISTRIBUTION.exists():
-        try:
-            df_sectors = pd.read_csv(SECTOR_DISTRIBUTION)
-        except Exception as exc:
-            logger.error("Failed to read sector distribution from %s: %s", SECTOR_DISTRIBUTION, exc, exc_info=True)
-            df_sectors = None
-    else:
-        logger.warning("Sector distribution file not found at %s", SECTOR_DISTRIBUTION)
+    try:
+        df_sectors = repo.get_sector_distribution()
+    except (FileNotFoundError, ValueError) as exc:
+        logger.warning("Sector distribution dataset unavailable: %s", exc)
+    except Exception as exc:
+        logger.error("Unexpected error loading sector distribution: %s", exc, exc_info=True)
 
     df_dist = None
-    if DTW_DISTANCE_MATRIX.exists():
-        try:
-            df_dist = pd.read_csv(DTW_DISTANCE_MATRIX, index_col=0)
-        except Exception as exc:
-            logger.error("Failed to read DTW distance matrix from %s: %s", DTW_DISTANCE_MATRIX, exc, exc_info=True)
-            df_dist = None
-    else:
-        logger.warning("DTW distance matrix not found at %s", DTW_DISTANCE_MATRIX)
+    try:
+        df_dist = repo.get_dtw_distance_matrix()
+    except (FileNotFoundError, ValueError) as exc:
+        logger.warning("DTW distance matrix dataset unavailable: %s", exc)
+    except Exception as exc:
+        logger.error("Unexpected error loading DTW distance matrix: %s", exc, exc_info=True)
 
     df_dtw = None
-    if DTW_ASSIGNMENTS.exists():
-        try:
-            df_dtw = pd.read_csv(DTW_ASSIGNMENTS)
-        except Exception as exc:
-            logger.error("Failed to read DTW assignments from %s: %s", DTW_ASSIGNMENTS, exc, exc_info=True)
-            df_dtw = None
-    else:
-        logger.warning("DTW assignments file not found at %s", DTW_ASSIGNMENTS)
+    try:
+        df_dtw = repo.get_dtw_assignments()
+    except (FileNotFoundError, ValueError) as exc:
+        logger.warning("DTW assignments dataset unavailable: %s", exc)
+    except Exception as exc:
+        logger.error("Unexpected error loading DTW assignments: %s", exc, exc_info=True)
 
-    test_file = RESULTS_DIR / "machine_learning" / "test_predictions_untouched.csv"
-    preds_target = test_file if test_file.exists() else B7_TEST_PREDICTIONS
     df_preds = None
-    if preds_target.exists():
-        try:
-            df_preds = pd.read_csv(preds_target)
-        except Exception as exc:
-            logger.error("Failed to read predictions from %s: %s", preds_target, exc, exc_info=True)
-            df_preds = None
-    else:
-        logger.warning("Predictions dataset not found at %s", preds_target)
-
-    eval_file = RESULTS_DIR / "decision_analytics" / "test_evaluation_frozen_thresholds.csv"
-    audit_file = RESULTS_DIR / "decision_analytics" / "threshold_leakage_audit_comparison.csv"
-    artifact_file = RESULTS_DIR.parent / "artifacts" / "threshold_selection.json"
+    try:
+        df_preds = repo.get_test_predictions()
+    except (FileNotFoundError, ValueError) as exc:
+        logger.warning("Test predictions dataset unavailable: %s", exc)
+    except Exception as exc:
+        logger.error("Unexpected error loading test predictions: %s", exc, exc_info=True)
 
     df_eval = None
-    if eval_file.exists():
-        try:
-            df_eval = pd.read_csv(eval_file)
-        except Exception as exc:
-            logger.error("Failed to read frozen evaluation results from %s: %s", eval_file, exc, exc_info=True)
-            df_eval = None
-    else:
-        logger.warning("Frozen evaluation results not found at %s", eval_file)
+    try:
+        df_eval = repo.get_frozen_evaluations()
+    except (FileNotFoundError, ValueError) as exc:
+        logger.warning("Frozen evaluation dataset unavailable: %s", exc)
+    except Exception as exc:
+        logger.error("Unexpected error loading frozen evaluations: %s", exc, exc_info=True)
 
     df_audit = None
-    if audit_file.exists():
-        try:
-            df_audit = pd.read_csv(audit_file)
-        except Exception as exc:
-            logger.error("Failed to read threshold audit comparison from %s: %s", audit_file, exc, exc_info=True)
-            df_audit = None
-    else:
-        logger.warning("Threshold audit comparison file not found at %s", audit_file)
+    try:
+        df_audit = repo.get_threshold_leakage_audit()
+    except (FileNotFoundError, ValueError) as exc:
+        logger.warning("Threshold leakage audit dataset unavailable: %s", exc)
+    except Exception as exc:
+        logger.error("Unexpected error loading threshold leakage audit: %s", exc, exc_info=True)
 
     frozen = None
-    if artifact_file.exists():
-        try:
-            with open(artifact_file, encoding="utf-8") as f:
-                frozen = json.load(f)
-        except Exception as exc:
-            logger.error("Failed to parse threshold selection JSON from %s: %s", artifact_file, exc, exc_info=True)
-            frozen = None
-    else:
-        logger.warning("Threshold selection JSON not found at %s", artifact_file)
+    try:
+        frozen = repo.get_frozen_thresholds()
+    except (FileNotFoundError, ValueError) as exc:
+        logger.warning("Frozen threshold selection artifact unavailable: %s", exc)
+    except Exception as exc:
+        logger.error("Unexpected error loading frozen threshold selection: %s", exc, exc_info=True)
 
     logger.info(
         "Cached artifact loading complete (sectors=%s, dist=%s, dtw=%s, preds=%s, eval=%s, audit=%s, frozen=%s)",
