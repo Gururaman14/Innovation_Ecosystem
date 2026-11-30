@@ -55,10 +55,11 @@ def run_stage_econometrics():
 
 def run_stage_decision_analytics():
     print_banner("3. Decision Analytics & Enterprise Risk Optimization")
-    logger.info("Stage 3 started: Decision Analytics & Enterprise Risk Optimization")
+    logger.info("Stage 3 started: Decision Analytics & Enterprise Risk Optimization (read-only evaluation)")
     t0 = time.perf_counter()
     try:
-        summary = run_threshold_optimization()
+        # Evaluates existing frozen research thresholds in read-only mode without recalibration or disk mutation
+        summary = run_threshold_optimization(recalibrate=False)
         print("  [THRESHOLDS] Evaluated test set (N=1,713, 76 entry events)")
         for name, res in summary.items():
             r = res["optimal_f1"]
