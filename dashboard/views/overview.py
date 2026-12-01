@@ -6,11 +6,7 @@ analytical layers, and core empirical takeaways.
 
 import streamlit as st
 
-from dashboard.components import (
-    page_header,
-    section_header,
-    stat_card,
-)
+from dashboard.components import page_header, section_header, stat_card
 from dashboard.styles import LINE
 
 

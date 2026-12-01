@@ -2,7 +2,6 @@ from typing import Dict, Any, Optional
 import argparse
 import json
 import numpy as np
-import pandas as pd
 
 from src.storage.interface import DataRepository
 from src.storage.filesystem import FileSystemDataRepository

@@ -1,23 +1,13 @@
-"""
-Isolated unit test suite for PostgreSQLDataRepository backend.
-Strictly hermetic: uses mock connections and test doubles with ZERO connection to real PostgreSQL servers.
-Validates protocol compliance, parameterized SQL queries, error handling, defensive copying,
-and explicit no-silent-fallback behavior.
-"""
+"""Isolated unit tests for PostgreSQLDataRepository (mocked connections, zero live DB)."""
 
-import unittest
-from unittest.mock import MagicMock, patch
-import os
 import json
+import os
+import unittest
+from unittest.mock import patch
 import pandas as pd
 
 from src.storage.interface import DataRepository
-from src.storage.postgresql import (
-    PostgreSQLDataRepository,
-    DataRepositoryError,
-    DataRepositoryConnectionError,
-    DataRepositoryQueryError,
-)
+from src.storage.postgresql import DataRepositoryConnectionError, PostgreSQLDataRepository
 
 
 class MockCursor:
@@ -148,15 +138,11 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
             ),
         }
 
-    # 1. Protocol compliance
     def test_protocol_compliance(self):
-        """Verify PostgreSQLDataRepository adheres to DataRepository Protocol."""
         repo = PostgreSQLDataRepository()
         self.assertTrue(isinstance(repo, DataRepository))
 
-    # 2. Default configuration
     def test_default_configuration(self):
-        """Verify default connection parameters adhere to specified defaults."""
         repo = PostgreSQLDataRepository()
         self.assertEqual(repo.host, "localhost")
         self.assertEqual(repo.port, 5432)
@@ -166,9 +152,7 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertEqual(repo.connect_timeout, 5)
         self.assertFalse(repo.has_gravity_panel)
 
-    # 3. Explicit configuration override
     def test_custom_configuration(self):
-        """Verify constructor parameters override defaults."""
         repo = PostgreSQLDataRepository(
             host="db.internal",
             port=5433,
@@ -188,9 +172,7 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertEqual(repo.connect_timeout, 10)
         self.assertTrue(repo.has_gravity_panel)
 
-    # 4. Connection URL parsing
     def test_connection_url_parsing(self):
-        """Verify connection_url correctly populates parameters."""
         url = "postgresql://test_user:test_pwd@custom-host:5439/custom_db"
         repo = PostgreSQLDataRepository(connection_url=url)
         self.assertEqual(repo.host, "custom-host")
@@ -199,9 +181,7 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertEqual(repo.user, "test_user")
         self.assertEqual(repo.password, "test_pwd")
 
-    # 5. Environment variable resolution
     def test_env_var_resolution(self):
-        """Verify environment variables are read when constructor args are None."""
         env_vars = {
             "INNOVATION_DB_HOST": "env-host",
             "INNOVATION_DB_PORT": "5440",
@@ -219,18 +199,14 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
             self.assertEqual(repo.schema, "env_schema")
             self.assertEqual(repo.connect_timeout, 8)
 
-    # 6. Password sanitization in repr and errors
     def test_password_sanitization_in_repr(self):
-        """Verify __repr__ never leaks the password."""
         repo = PostgreSQLDataRepository(password="super_sensitive_password")
         repr_str = repr(repo)
         self.assertNotIn("super_sensitive_password", repr_str)
         self.assertIn("user='postgres'", repr_str)
         self.assertIn("host='localhost':5432", repr_str)
 
-    # 7. Connection failure raises DataRepositoryConnectionError
     def test_connection_failure_raises_connection_error(self):
-        """Verify connection errors raise DataRepositoryConnectionError with sanitized message."""
         def failing_connect():
             raise Exception("connection to server at localhost:5432 failed: password was secret123")
 
@@ -241,9 +217,7 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertNotIn("secret123", str(ctx.exception))
         self.assertIn("********", str(ctx.exception))
 
-    # 8. No silent fallback to filesystem on connection error
     def test_no_silent_fallback_on_connection_error(self):
-        """Verify that connection failure does NOT fallback to filesystem data."""
         def failing_connect():
             raise Exception("Database server offline")
 
@@ -251,9 +225,7 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         with self.assertRaises(DataRepositoryConnectionError):
             repo.get_sector_distribution()
 
-    # 9. Missing table error handling
     def test_missing_table_raises_filenotfound(self):
-        """Verify missing table query error raises FileNotFoundError."""
         class MockMissingTableCursor(MockCursor):
             def execute(self, query, params=None):
                 if "SET search_path" in query:
@@ -268,11 +240,8 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
 
         self.assertIn("does not exist", str(ctx.exception))
 
-    # 10. get_sector_distribution success
     def test_get_sector_distribution_success(self):
-        """Verify get_sector_distribution returns expected DataFrame and columns."""
-        mock_cursor = MockCursor(self.sample_responses)
-        mock_conn = MockConnection(mock_cursor)
+        mock_conn = MockConnection(MockCursor(self.sample_responses))
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)
 
         df = repo.get_sector_distribution()
@@ -283,11 +252,8 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertIn("Entry_Rate_Pct", df.columns)
         self.assertEqual(df["sector"].iloc[0], "Aerospace")
 
-    # 11. get_dtw_distance_matrix success
     def test_get_dtw_distance_matrix_success(self):
-        """Verify get_dtw_distance_matrix sets country index matching index_col=0 contract."""
-        mock_cursor = MockCursor(self.sample_responses)
-        mock_conn = MockConnection(mock_cursor)
+        mock_conn = MockConnection(MockCursor(self.sample_responses))
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)
 
         df = repo.get_dtw_distance_matrix()
@@ -296,11 +262,8 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertEqual(list(df.columns), ["BRA", "USA"])
         self.assertEqual(df.loc["BRA", "USA"], 55.19)
 
-    # 12. get_dtw_assignments success
     def test_get_dtw_assignments_success(self):
-        """Verify get_dtw_assignments returns developmental position metrics."""
-        mock_cursor = MockCursor(self.sample_responses)
-        mock_conn = MockConnection(mock_cursor)
+        mock_conn = MockConnection(MockCursor(self.sample_responses))
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)
 
         df = repo.get_dtw_assignments()
@@ -309,11 +272,8 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertIn("Cluster_ID", df.columns)
         self.assertEqual(df["Country"].iloc[0], "BRA")
 
-    # 13. get_product_mapping success
     def test_get_product_mapping_success(self):
-        """Verify get_product_mapping returns HS4 product metadata."""
-        mock_cursor = MockCursor(self.sample_responses)
-        mock_conn = MockConnection(mock_cursor)
+        mock_conn = MockConnection(MockCursor(self.sample_responses))
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)
 
         df = repo.get_product_mapping()
@@ -322,11 +282,8 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertIn("product_name", df.columns)
         self.assertEqual(df["hs4_code"].iloc[0], 2801)
 
-    # 14. get_country_metadata success
     def test_get_country_metadata_success(self):
-        """Verify get_country_metadata returns country reference metadata."""
-        mock_cursor = MockCursor(self.sample_responses)
-        mock_conn = MockConnection(mock_cursor)
+        mock_conn = MockConnection(MockCursor(self.sample_responses))
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)
 
         df = repo.get_country_metadata()
@@ -335,11 +292,8 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertIn("country", df.columns)
         self.assertEqual(df["iso3"].iloc[0], "USA")
 
-    # 15. get_test_predictions success
     def test_get_test_predictions_success(self):
-        """Verify get_test_predictions returns holdout predictions."""
-        mock_cursor = MockCursor(self.sample_responses)
-        mock_conn = MockConnection(mock_cursor)
+        mock_conn = MockConnection(MockCursor(self.sample_responses))
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)
 
         df = repo.get_test_predictions()
@@ -348,11 +302,8 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertIn("pred_prob_b7_xgboost", df.columns)
         self.assertEqual(df["country"].iloc[0], "BRA")
 
-    # 16. get_frozen_evaluations success
     def test_get_frozen_evaluations_success(self):
-        """Verify get_frozen_evaluations returns official evaluation metrics."""
-        mock_cursor = MockCursor(self.sample_responses)
-        mock_conn = MockConnection(mock_cursor)
+        mock_conn = MockConnection(MockCursor(self.sample_responses))
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)
 
         df = repo.get_frozen_evaluations()
@@ -361,11 +312,8 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertIn("Test_F1_Score", df.columns)
         self.assertEqual(df["Model"].iloc[0], "Model_B2_Macro")
 
-    # 17. get_threshold_leakage_audit success
     def test_get_threshold_leakage_audit_success(self):
-        """Verify get_threshold_leakage_audit returns methodological audit."""
-        mock_cursor = MockCursor(self.sample_responses)
-        mock_conn = MockConnection(mock_cursor)
+        mock_conn = MockConnection(MockCursor(self.sample_responses))
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)
 
         df = repo.get_threshold_leakage_audit()
@@ -374,11 +322,8 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertIn("Methodological_Validity", df.columns)
         self.assertEqual(df["Evaluation_Type"].iloc[0], "Flawed_Leaked_Test_Tuned")
 
-    # 18. get_frozen_thresholds parsed JSON dict
     def test_get_frozen_thresholds_success(self):
-        """Verify get_frozen_thresholds returns deep-copied dictionary artifact."""
-        mock_cursor = MockCursor(self.sample_responses)
-        mock_conn = MockConnection(mock_cursor)
+        mock_conn = MockConnection(MockCursor(self.sample_responses))
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)
 
         data = repo.get_frozen_thresholds()
@@ -390,36 +335,27 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
             0.0774,
         )
 
-    # 19. get_frozen_thresholds empty result raises FileNotFoundError
     def test_get_frozen_thresholds_missing_raises_filenotfound(self):
-        """Verify missing artifact record raises FileNotFoundError."""
         empty_responses = {"frozen_threshold_artifacts": (["artifact_data"], [])}
-        mock_cursor = MockCursor(empty_responses)
-        mock_conn = MockConnection(mock_cursor)
+        mock_conn = MockConnection(MockCursor(empty_responses))
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)
 
         with self.assertRaises(FileNotFoundError):
             repo.get_frozen_thresholds()
 
-    # 20. Layer A gravity panel excluded by default
     def test_get_gravity_panel_excluded_by_default(self):
-        """Verify gravity panel raises FileNotFoundError when has_gravity_panel=False."""
         repo = PostgreSQLDataRepository(has_gravity_panel=False)
         with self.assertRaises(FileNotFoundError) as ctx:
             repo.get_gravity_panel()
         self.assertIn("not provisioned in the initial PostgreSQL mirror", str(ctx.exception))
 
-    # 21. Layer A gravity panel invalid year raises ValueError
     def test_get_gravity_panel_invalid_year(self):
-        """Verify invalid year argument raises ValueError."""
         repo = PostgreSQLDataRepository(has_gravity_panel=True)
         with self.assertRaises(ValueError) as ctx:
             repo.get_gravity_panel(year="invalid_year")
         self.assertIn("Year filter must be an integer", str(ctx.exception))
 
-    # 22. Layer A gravity panel parameterized query when provisioned
     def test_get_gravity_panel_parameterized_query(self):
-        """Verify gravity panel executes parameterized query with explicit ORDER BY."""
         mock_cursor = MockCursor(self.sample_responses)
         mock_conn = MockConnection(mock_cursor)
         repo = PostgreSQLDataRepository(has_gravity_panel=True, connect_fn=lambda: mock_conn)
@@ -428,17 +364,13 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertIsInstance(df, pd.DataFrame)
         self.assertEqual(len(df), 2)
 
-        # Check last executed query for parameter binding
         query, params = mock_cursor.executed_queries[-1]
         self.assertIn("WHERE year = %s", query)
         self.assertIn("ORDER BY country, year, product_code", query)
         self.assertEqual(params, (2024,))
 
-    # 23. Defensive copying: DataFrame mutation does not alter subsequent calls
     def test_defensive_copying_dataframe(self):
-        """Verify mutating a returned DataFrame does not affect subsequent calls."""
-        mock_cursor = MockCursor(self.sample_responses)
-        mock_conn = MockConnection(mock_cursor)
+        mock_conn = MockConnection(MockCursor(self.sample_responses))
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)
 
         df1 = repo.get_sector_distribution()
@@ -447,11 +379,8 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         df2 = repo.get_sector_distribution()
         self.assertEqual(df2["sector"].iloc[0], "Aerospace")
 
-    # 24. Defensive copying: Dict mutation does not alter subsequent calls
     def test_defensive_copying_dict(self):
-        """Verify mutating returned threshold dict does not affect subsequent calls."""
-        mock_cursor = MockCursor(self.sample_responses)
-        mock_conn = MockConnection(mock_cursor)
+        mock_conn = MockConnection(MockCursor(self.sample_responses))
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)
 
         d1 = repo.get_frozen_thresholds()
@@ -460,9 +389,7 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         d2 = repo.get_frozen_thresholds()
         self.assertEqual(d2["artifact_metadata"]["version"], "2.0.0")
 
-    # 25. Parameterization for frozen threshold artifact query
     def test_parameterization_frozen_thresholds(self):
-        """Verify artifact_id query uses %s parameter binding."""
         mock_cursor = MockCursor(self.sample_responses)
         mock_conn = MockConnection(mock_cursor)
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)
@@ -472,9 +399,7 @@ class TestPostgreSQLDataRepository(unittest.TestCase):
         self.assertIn("WHERE artifact_id = %s", query)
         self.assertEqual(params, ("frozen_threshold_selection",))
 
-    # 26. Deterministic ordering verified across all analytical queries
     def test_deterministic_ordering_in_queries(self):
-        """Verify all analytical accessor queries contain explicit ORDER BY clauses."""
         mock_cursor = MockCursor(self.sample_responses)
         mock_conn = MockConnection(mock_cursor)
         repo = PostgreSQLDataRepository(connect_fn=lambda: mock_conn)

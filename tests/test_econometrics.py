@@ -10,11 +10,7 @@ import pandas as pd
 from config import LAYER_A_PANEL, MODELS_DIR
 import run_pipeline
 from src.econometrics.ppml import compute_interaction_variance_decomposition, get_verified_ppml_results
-from src.econometrics.firth_logit import (
-    compute_logit_ame_contrast,
-    fit_firth_logit,
-    run_layer_b_models,
-)
+from src.econometrics.firth_logit import compute_logit_ame_contrast, fit_firth_logit, run_layer_b_models
 
 
 class TestEconometricModels(unittest.TestCase):

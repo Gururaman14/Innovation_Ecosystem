@@ -4,28 +4,23 @@ Provides counterfactual scenario analysis across smart specialisation, broad-bas
 subsidies, and distal high-tech entry strategies under hypothetical R&D shocks.
 """
 
+from typing import Optional
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 
+from src.storage import is_data_repository_error, is_layer_a_excluded_error
 from src.storage.filesystem import FileSystemDataRepository
+from src.storage.interface import DataRepository
 from src.decision_analytics.counterfactual_simulator import CounterfactualPolicySimulator
-from dashboard.components import (
-    page_header,
-    section_header,
-    style_figure,
-    show_table,
-)
-from dashboard.styles import (
-    GREEN,
-    BLUE,
-)
+from dashboard.components import page_header, section_header, show_table, style_figure
+from dashboard.styles import BLUE, GREEN
 from src.utils.logger import get_logger
 
 logger = get_logger("dashboard")
 
 
-def render_policy_simulator():
+def render_policy_simulator(repository: Optional[DataRepository] = None):
     """Render the R&D Policy Simulator Counterfactual Exploration view."""
     page_header(
         "Scenario exploration",
@@ -34,12 +29,37 @@ def render_policy_simulator():
     )
 
     try:
-        sim = CounterfactualPolicySimulator()
-    except Exception as e:
-        logger.error("R&D Policy Simulator initialization failed: %s", e, exc_info=True)
-        st.error(f"R&D Policy Simulator could not be initialized: {e}")
-        st.info("Please verify that Layer A panel data exists in 'data/processed/layer_a/'.")
+        sim = CounterfactualPolicySimulator(repository=repository)
+    except FileNotFoundError as e:
+        if is_layer_a_excluded_error(repository, e):
+            logger.warning("R&D Policy Simulator unavailable on selected backend (Layer A excluded): %s", e)
+            st.warning(
+                "R&D Policy Simulator requires the Layer A gravity panel (`layer_a_gravity_panel`), "
+                "which is intentionally excluded from the PostgreSQL mirror."
+            )
+            st.info(
+                "No fallback to local filesystem was performed. "
+                "Use the default `filesystem` backend (`INNOVATION_STORAGE_BACKEND=filesystem`) to run counterfactual simulations."
+            )
+        else:
+            logger.error("R&D Policy Simulator initialization failed: %s", e, exc_info=True)
+            st.error(f"R&D Policy Simulator could not be initialized: {e}")
+            st.info("Please verify that Layer A panel data exists in 'data/processed/layer_a/'.")
         st.stop()
+        return
+    except Exception as e:
+        if is_data_repository_error(e):
+            logger.error("R&D Policy Simulator database error: %s", e)
+            st.error(
+                "R&D Policy Simulator failed to access the selected PostgreSQL backend. "
+                "No fallback to local filesystem was performed."
+            )
+        else:
+            logger.error("R&D Policy Simulator initialization failed: %s", e, exc_info=True)
+            st.error(f"R&D Policy Simulator could not be initialized: {e}")
+            st.info("Please verify that Layer A panel data exists in 'data/processed/layer_a/'.")
+        st.stop()
+        return
 
     available_countries = (
         sim.get_available_countries()
@@ -73,9 +93,13 @@ def render_policy_simulator():
         "USA": "United States",
     }
     repo = (
-        sim.repo
-        if hasattr(sim, "repo") and sim.repo is not None
-        else FileSystemDataRepository()
+        repository
+        if repository is not None
+        else (
+            sim.repo
+            if hasattr(sim, "repo") and sim.repo is not None
+            else FileSystemDataRepository()
+        )
     )
     try:
         df_cm = repo.get_country_metadata()
@@ -84,6 +108,14 @@ def render_policy_simulator():
     except (FileNotFoundError, ValueError) as exc:
         logger.warning("Country metadata unavailable from repository: %s; using default mapping", exc)
     except Exception as exc:
+        if is_data_repository_error(exc):
+            logger.error("Database error loading country metadata: %s", exc)
+            st.error(
+                "Failed to load country metadata from the selected PostgreSQL backend. "
+                "No fallback to local filesystem was performed."
+            )
+            st.stop()
+            return
         logger.error("Unexpected error loading country metadata: %s; using default mapping", exc, exc_info=True)
 
     default_index = (

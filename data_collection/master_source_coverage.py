@@ -5,7 +5,7 @@ import pandas as pd
 import requests
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
-from config import COMTRADE_CODES, COUNTRIES, SOURCES_AUDIT_DIR, STUDY_END, STUDY_START, STUDY_YEARS
+from config import COUNTRIES, SOURCES_AUDIT_DIR, STUDY_END, STUDY_START, STUDY_YEARS
 
 TIMEOUT = 45
 

@@ -4,30 +4,22 @@ Provides decision support for high-technology product expansion, risk profiling,
 and SHAP driver ranking analysis.
 """
 
+from typing import Optional
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 
 from src.decision_analytics.siting_advisor import HighTechSitingAdvisor
-from dashboard.components import (
-    page_header,
-    section_header,
-    style_figure,
-)
-from dashboard.styles import (
-    LINE,
-    INK,
-    MUTED,
-    GREEN,
-    BLUE,
-    AMBER,
-)
+from src.storage import is_data_repository_error, is_layer_a_excluded_error
+from src.storage.interface import DataRepository
+from dashboard.components import page_header, section_header, style_figure
+from dashboard.styles import AMBER, BLUE, GREEN, INK, LINE, MUTED
 from src.utils.logger import get_logger
 
 logger = get_logger("dashboard")
 
 
-def render_enterprise_siting():
+def render_enterprise_siting(repository: Optional[DataRepository] = None):
     """Render the Enterprise Siting Decision Support view."""
     page_header(
         "Decision support",
@@ -36,12 +28,37 @@ def render_enterprise_siting():
     )
 
     try:
-        advisor = HighTechSitingAdvisor()
-    except Exception as e:
-        logger.error("Enterprise Siting Advisor initialization failed: %s", e, exc_info=True)
-        st.error(f"Enterprise Siting Advisor could not be initialized: {e}")
-        st.info("Please verify that metadata and sector distribution files exist in 'data/' and 'results/'.")
+        advisor = HighTechSitingAdvisor(repository=repository)
+    except FileNotFoundError as e:
+        if is_layer_a_excluded_error(repository, e):
+            logger.warning("Enterprise Siting unavailable on selected backend (Layer A excluded): %s", e)
+            st.warning(
+                "Enterprise Siting requires the Layer A gravity panel (`layer_a_gravity_panel`), "
+                "which is intentionally excluded from the PostgreSQL mirror."
+            )
+            st.info(
+                "No fallback to local filesystem was performed. "
+                "Use the default `filesystem` backend (`INNOVATION_STORAGE_BACKEND=filesystem`) to access Enterprise Siting."
+            )
+        else:
+            logger.error("Enterprise Siting Advisor initialization failed: %s", e, exc_info=True)
+            st.error(f"Enterprise Siting Advisor could not be initialized: {e}")
+            st.info("Please verify that metadata and sector distribution files exist in 'data/' and 'results/'.")
         st.stop()
+        return
+    except Exception as e:
+        if is_data_repository_error(e):
+            logger.error("Enterprise Siting Advisor database error: %s", e)
+            st.error(
+                "Enterprise Siting Advisor failed to access the selected PostgreSQL backend. "
+                "No fallback to local filesystem was performed."
+            )
+        else:
+            logger.error("Enterprise Siting Advisor initialization failed: %s", e, exc_info=True)
+            st.error(f"Enterprise Siting Advisor could not be initialized: {e}")
+            st.info("Please verify that metadata and sector distribution files exist in 'data/' and 'results/'.")
+        st.stop()
+        return
 
     c1, c2, c3 = st.columns([1, 1.6, 1])
 

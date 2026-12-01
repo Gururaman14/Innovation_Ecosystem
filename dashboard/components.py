@@ -4,7 +4,6 @@ Provides standardized typography, stat cards, research table formatting, and Plo
 """
 
 import streamlit as st
-import pandas as pd
 
 from dashboard.styles import BG
 

@@ -14,19 +14,16 @@ import pandas as pd
 
 try:
     import psycopg2
-    from psycopg2 import sql
     from psycopg2 import OperationalError as PsycopgOperationalError
     from psycopg2 import DatabaseError as PsycopgDatabaseError
     from psycopg2 import ProgrammingError as PsycopgProgrammingError
 except ImportError:
     psycopg2 = None
-    sql = None
     PsycopgOperationalError = Exception
     PsycopgDatabaseError = Exception
     PsycopgProgrammingError = Exception
 
 from src.utils.logger import get_logger
-from src.storage.interface import DataRepository
 
 
 class DataRepositoryError(Exception):

@@ -10,12 +10,7 @@ import logging
 from pathlib import Path
 import re
 
-from src.utils.logger import (
-    setup_logging,
-    get_logger,
-    clear_logging_handlers,
-    LOG_FORMAT,
-)
+from src.utils.logger import clear_logging_handlers, get_logger, setup_logging
 
 
 class TestLoggingInfrastructure(unittest.TestCase):

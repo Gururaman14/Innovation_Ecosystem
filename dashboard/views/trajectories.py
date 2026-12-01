@@ -7,12 +7,7 @@ and 2024 developmental position metrics.
 import streamlit as st
 import plotly.express as px
 
-from dashboard.components import (
-    page_header,
-    section_header,
-    style_figure,
-    show_table,
-)
+from dashboard.components import page_header, section_header, show_table, style_figure
 from dashboard.styles import GREEN
 from src.utils.logger import get_logger
 

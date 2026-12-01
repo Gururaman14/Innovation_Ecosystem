@@ -9,7 +9,6 @@ import copy
 import pandas as pd
 
 from src.utils.logger import get_logger
-from src.storage.interface import DataRepository
 
 
 class InMemoryDataRepository:

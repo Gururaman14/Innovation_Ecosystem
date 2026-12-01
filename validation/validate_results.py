@@ -1,7 +1,7 @@
 import json
 import numpy as np
 import pandas as pd
-from config import DATA_DIR, RESULTS_DIR, METADATA_DIR, RAW_DIR, PROCESSED_DIR, VALIDATION_DIR, EXPECTED_COUNTRIES, EXPECTED_SECTORS
+from config import METADATA_DIR, PROCESSED_DIR, RAW_DIR, RESULTS_DIR, VALIDATION_DIR, EXPECTED_COUNTRIES, EXPECTED_SECTORS
 from capability_analysis.capability_analysis import calculate_rca, calculate_capability, calculate_loco_proximity, calculate_density
 from data_preparation.build_panel import align_lagged_density, add_product_entry
 
