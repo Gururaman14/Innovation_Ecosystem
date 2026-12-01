@@ -22,6 +22,73 @@ Does national R&D spending help countries enter brand-new high-technology produc
 
 ---
 
+## Application Setup and Database Configuration
+
+### 1. Prerequisites
+
+Before running the application, ensure the following are installed:
+
+- Python 3.10 or later
+- PostgreSQL
+- Git
+
+### 2. Install Dependencies
+
+Clone the repository and install the required dependencies:
+
+'''bash
+git clone https://github.com/Gururaman14/Innovation_Ecosystem.git
+cd Innovation_Ecosystem
+pip install -r requirements.txt
+'''
+
+### 3. PostgreSQL Configuration 
+
+Filesystem storage is used by default. To use PostgreSQL, configure the following environment variables:
+
+'''bash
+INNOVATION_STORAGE_BACKEND=postgresql
+INNOVATION_DB_HOST=localhost
+INNOVATION_DB_PORT=5432
+INNOVATION_DB_NAME=innovation_ecosystem
+INNOVATION_DB_USER=postgres
+INNOVATION_DB_PASSWORD=Innovation@123
+INNOVATION_DB_SCHEMA=research
+'''
+
+PostgreSQL requires the datasets to be imported into the configured database. The Layer A gravity panel remains filesystem-based. Database credentials are not included in the repository.
+
+---
+
+### 4. Run the Dashboard
+
+To launch the Streamlit application:
+
+'''bash
+streamlit run dashboard/app.py
+'''
+
+The application will open in your browser.
+
+### 5. Storage Backend
+
+The application supports the following storage backends:
+
+- **Filesystem:** Uses the existing project datasets and research outputs.
+- **PostgreSQL:** Accesses the datasets mirrored into the configured PostgreSQL database.
+- **In-memory:** Supports testing and controlled application execution.
+
+PostgreSQL mode accesses the datasets integrated into the database. The large Layer A gravity panel remains filesystem-based and is not included in the PostgreSQL mirror.
+
+### 6. Run Tests
+
+To execute the automated test suite:
+
+'''bash
+python -m unittest discover -s tests
+'''
+
+
 ## Weekly Research Development and Code Structure
 
 Each week represents a major stage of the research, together with the corresponding Python files and analytical tasks.
@@ -236,6 +303,8 @@ visualization/
 - Predictive performance and calibration figures.
 - Data quality visualisations.
 
+---
+
 ### Week 8 - Interactive Platform and Final Integration
 
 **Research Work**
@@ -274,4 +343,187 @@ Project configuration and execution:
 - Final project documentation and validation records.
 
 ---
+
+## Week 9 - Software Architecture, Storage Integration and Testing
+
+### Research Work
+
+Week 9 focuses on improving the software architecture of the research platform and integrating alternative data-storage mechanisms. The application is reorganised around a common data-repository interface, allowing analytical and dashboard components to access data through interchangeable storage backends.
+
+Filesystem, in-memory and PostgreSQL repository implementations are developed and integrated. The dashboard, decision analytics modules and policy simulator are adapted to use repository injection, while existing research outputs and analytical calculations are preserved.
+
+Testing is expanded to verify repository behaviour, backend isolation, data-access consistency and application integration. Code hygiene and test organisation are also addressed to improve maintainability without altering research methodology.
+
+### Files and Project Components
+
+'''text
+src/
+│
+├── storage/
+│   ├── interface.py
+│   ├── filesystem.py
+│   ├── memory.py
+│   └── postgresql.py
+│
+├── decision_analytics/
+│   ├── siting_advisor.py
+│   └── counterfactual_simulator.py
+│
+dashboard/
+│
+├── app.py
+├── data_loader.py
+└── views/
+'''
+
+### Main Development Steps
+
+1. Introduce a common data-repository interface.
+2. Implement filesystem and in-memory repository backends.
+3. Implement PostgreSQL repository integration.
+4. Inject repositories into decision analytics components.
+5. Integrate the dashboard with backend selection.
+6. Implement controlled PostgreSQL dataset importing.
+7. Validate database data parity against source datasets.
+8. Add backend isolation and error-handling tests.
+9. Reorganise larger test modules.
+10. Simplify code and remove unnecessary comments and docstrings.
+11. Run regression tests and verify frozen research artifacts.
+
+### Main Outputs
+
+- Common data-repository abstraction.
+- Filesystem repository.
+- In-memory repository.
+- PostgreSQL repository.
+- Dashboard backend selection.
+- PostgreSQL data-import mechanism.
+- Repository-injected decision analytics modules.
+- Expanded automated regression testing.
+- Verified storage integration and data parity.
+- Protected research outputs and datasets.
+
+---
+
+## Week 10 - Functional Readiness, Documentation and Code Freeze
+
+### Research Work
+
+Week 10 focuses on evaluating the research platform as a complete analytical application rather than continuing structural development.
+
+A functional readiness audit is conducted to assess dashboard usability, decision analytics presentation, data consistency, navigation, error handling and delivery requirements. The audit identifies practical deficiencies affecting the usability and reproducibility of the research platform.
+
+The remaining delivery documentation is prepared, including installation instructions, application startup procedures, test execution instructions and backend configuration details. Only confirmed and meaningful deficiencies are addressed before the application enters code freeze.
+
+### Files and Project Components
+
+'''text
+dashboard/
+│
+└── app.py
+
+Project documentation and configuration:
+│
+├── README.md
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+└── run_pipeline.py
+'''
+
+### Main Development Steps
+
+1. Conduct a functional readiness audit of all dashboard views.
+2. Review dashboard navigation and analytical presentation.
+3. Evaluate the Enterprise Siting Advisor.
+4. Evaluate the R&D Policy Simulator.
+5. Review the Decision Analytics and Innovation Trajectories views.
+6. Verify that displayed analytical metrics correspond to the existing research outputs.
+7. Review error handling and storage backend limitations.
+8. Identify delivery documentation gaps.
+9. Prepare README installation instructions.
+10. Document dashboard startup and test execution.
+11. Document filesystem and PostgreSQL configuration.
+12. Resolve only confirmed high-priority or meaningful usability issues.
+13. Run regression tests and verify frozen research hashes.
+14. Establish the final code checkpoint.
+
+### Main Outputs
+
+- Functional readiness audit.
+- Dashboard usability assessment.
+- Decision analytics usability assessment.
+- Delivery and configuration documentation.
+- Installation and startup instructions.
+- Backend configuration guidance.
+- Final regression verification.
+- Protected research artifact verification.
+- Final software checkpoint.
+- Code freeze preparation.
+
+---
+
+## Week 11 - Final Research Validation, Reproducibility and Academic Delivery
+
+### Research Work
+
+Week 11 focuses on the final validation of the research project, verification of analytical results and preparation for academic submission and demonstration.
+
+The completed analytical pipeline and interactive research platform are reviewed against the research objectives, hypotheses and methodological specifications. The final research outputs, predictive evaluation, econometric findings, trajectory analysis and dashboard interpretation are checked for consistency with the documented methodology.
+
+The software development phase is formally closed following the completed architecture integration, testing, functional readiness assessment and documentation work. The project is prepared for dissertation writing, academic presentation and portfolio demonstration, with further software changes restricted to critical issues identified during final verification.
+
+### Files and Project Components
+
+'''text
+Project:
+│
+├── README.md
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+├── run_pipeline.py
+│
+├── dashboard/
+│   └── app.py
+│
+├── results/
+│
+├── artifacts/
+│
+├── src/
+│
+└── tests/
+'''
+
+### Main Development Steps
+
+1. Review the final research objectives and hypotheses against the implemented analyses.
+2. Verify the consistency of the reported econometric results with the final model outputs.
+3. Review predictive modelling performance and validation methodology.
+4. Review TreeSHAP interpretations and their limitations.
+5. Review the DTW trajectory clustering results and interpretations.
+6. Verify the final analytical figures and tables intended for dissertation reporting.
+7. Confirm the project installation, configuration and reproducibility instructions.
+8. Verify the dashboard startup and demonstration procedure.
+9. Confirm the automated test execution procedure.
+10. Review the completed research platform and its analytical limitations.
+11. Organise the findings, tables and figures for dissertation writing.
+12. Prepare a demonstration narrative explaining the research methodology, analytical pipeline and platform functionality.
+13. Prepare the final research presentation and portfolio materials.
+14. Record the final software checkpoint and development closure.
+
+### Main Outputs
+
+- Final research validation.
+- Verified analytical results and interpretations.
+- Reviewed econometric and predictive modelling findings.
+- Final TreeSHAP and DTW interpretation.
+- Dissertation-ready tables and figures.
+- Reproducibility and execution documentation.
+- Final research platform demonstration.
+- Academic presentation materials.
+- Portfolio-ready project documentation.
+- Software development closure and code freeze.
+
 
