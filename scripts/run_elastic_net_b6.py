@@ -20,7 +20,6 @@ warnings.filterwarnings('ignore')
 OUT_DIR = RESULTS_DIR / "week6" / "final" / "improvement" / "elastic_net_b6"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# Load and prepare data
 df = pd.read_csv(LAYER_B_PANEL)
 df = df[df["capability_lag2"] == 0.0].copy()
 df = df.dropna(subset=["product_entry", "lagged_density", "rd_expenditure_lag2"]).copy()
@@ -112,7 +111,6 @@ best_expanded = grid_expanded.sort_values("Mean_PR_AUC", ascending=False).iloc[0
 
 df_hyper.drop(columns=["Fold_Metrics"]).to_csv(OUT_DIR / "b6_hyperparameter_results.csv", index=False)
 
-# Winning fold-level results
 fold_results_records = []
 
 for best_row, label in [(best_base, "B6_Base_Winning"), (best_expanded, "B6_Expanded_Winning")]:
@@ -134,7 +132,6 @@ for best_row, label in [(best_base, "B6_Base_Winning"), (best_expanded, "B6_Expa
 
 pd.DataFrame(fold_results_records).to_csv(OUT_DIR / "b6_fold_results.csv", index=False)
 
-# Feature selection stability
 stability_records = []
 
 for fname, tr_yrs, val_yr in chron_folds:
@@ -174,7 +171,6 @@ for feat in feat_expanded:
 
 pd.DataFrame(stab_summary).to_csv(OUT_DIR / "b6_feature_selection_stability.csv", index=False)
 
-# Final models
 scaler_base = StandardScaler()
 X_tr_base_sc = scaler_base.fit_transform(df_tr[feat_base].values)
 X_te_base_sc = scaler_base.transform(df_te[feat_base].values)
@@ -198,7 +194,6 @@ clf_b6_exp_balanced = LogisticRegression(penalty='elasticnet', solver='saga', C=
 clf_b6_exp_balanced.fit(X_tr_exp_sc, y_tr_full)
 p_te_b6_exp_balanced = clf_b6_exp_balanced.predict_proba(X_te_exp_sc)[:, 1]
 
-# Coefficients
 coef_records = []
 
 for f_idx, feat in enumerate(feat_base):
@@ -225,7 +220,6 @@ for f_idx, feat in enumerate(feat_expanded):
 
 pd.DataFrame(coef_records).to_csv(OUT_DIR / "b6_coefficients.csv", index=False)
 
-# Frozen benchmark predictions
 preds_v2_path = RESULTS_DIR / "week6" / "final" / "improvement" / "baseline_validation_v2" / "validation_v2_predictions.csv"
 df_v2_preds = pd.read_csv(preds_v2_path)
 
@@ -244,7 +238,6 @@ df_b6_preds = pd.DataFrame({
 
 df_b6_preds.to_csv(OUT_DIR / "b6_predictions.csv", index=False)
 
-# Calibration metrics
 test_prev = float(np.mean(y_te_full))
 
 
@@ -296,7 +289,6 @@ for m_id, p_arr, m_desc in eval_models:
 
 pd.DataFrame(cv_metric_records).to_csv(OUT_DIR / "b6_cv_metrics.csv", index=False)
 
-# Paired bootstrap comparison: B6 Expanded vs B4
 np.random.seed(42)
 boot_diff_auc, boot_diff_pr, boot_diff_brier = [], [], []
 
@@ -325,7 +317,6 @@ diff_auc_mean, diff_auc_ci, p_val_auc = bootstrap_summary(boot_diff_auc)
 diff_pr_mean, diff_pr_ci, p_val_pr = bootstrap_summary(boot_diff_pr)
 diff_brier_mean, diff_brier_ci, p_val_brier = bootstrap_summary(boot_diff_brier)
 
-# Issues table
 issues = [
     {
         "Issue_ID": "B6-ISS-01", "Category": "Model Performance Deficit",

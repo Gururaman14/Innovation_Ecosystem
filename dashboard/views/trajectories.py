@@ -1,9 +1,3 @@
-"""
-Innovation Trajectories view for the Innovation Ecosystem Intelligence dashboard.
-Presents Dynamic Time Warping pairwise distance heatmaps, PAM medoid clusters,
-and 2024 developmental position metrics.
-"""
-
 import streamlit as st
 import plotly.express as px
 
@@ -15,16 +9,6 @@ logger = get_logger("dashboard")
 
 
 def render_trajectories(df_dist, df_dtw):
-    """
-    Render the Innovation Trajectories view.
-
-    Parameters
-    ----------
-    df_dist : pd.DataFrame or None
-        Pairwise DTW trajectory distance matrix (18x18).
-    df_dtw : pd.DataFrame or None
-        Cluster assignments and 2024 indicators per economy.
-    """
     page_header(
         "Country development pathways",
         "Economies do not all follow the same innovation path",

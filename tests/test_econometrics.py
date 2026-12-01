@@ -99,7 +99,6 @@ class TestFirthLogitDecouplingAndSafeguards(unittest.TestCase):
             tmp_csv = Path(tmp_dir) / "secondary.csv"
             df_secondary.to_csv(tmp_csv, index=False)
 
-            # df takes precedence over filepath
             df_hyp = run_layer_b_models(df=df_primary, filepath=tmp_csv)
             h1a_obtained = df_hyp.loc[df_hyp["Test_ID"] == "H1-A", "Point_Estimate"].iloc[0]
             self.assertAlmostEqual(h1a_obtained, primary_h1a, places=6)
@@ -123,7 +122,6 @@ class TestFirthLogitDecouplingAndSafeguards(unittest.TestCase):
 
         _ = run_layer_b_models(df=df_synthetic)
 
-        # Confirm original DataFrame columns did not gain engineered features
         self.assertEqual(list(df_synthetic.columns), original_cols)
         self.assertTrue(df_synthetic.equals(df_copy))
 
@@ -168,7 +166,6 @@ class TestFirthLogitDecouplingAndSafeguards(unittest.TestCase):
                 "Verdict",
             ]
             self.assertEqual(list(df_loaded.columns), expected_cols)
-            # Ensure no unnamed index column was written (index=False)
             self.assertNotIn("Unnamed: 0", df_loaded.columns)
 
     def test_no_creation_of_repository_output_files_during_default_execution(self):
@@ -184,7 +181,6 @@ class TestFirthLogitDecouplingAndSafeguards(unittest.TestCase):
             self.assertEqual(hyp_path.stat().st_mtime, mtime_before)
 
     def test_delta_method_ame_contrast_computation(self):
-        # Create synthetic design matrix and parameters
         rng = np.random.RandomState(42)
         cols = ["const", "density", "rd", "inter", "log_gdp", "openness"]
         X_df = pd.DataFrame(rng.uniform(0.1, 1.0, size=(50, len(cols))), columns=cols)
@@ -233,12 +229,10 @@ class TestPPMLDecouplingAndSafeguards(unittest.TestCase):
         self.assertIsInstance(df, pd.DataFrame)
         self.assertEqual(len(df), 5)
 
-        # Confirm official output file was not modified
         if ppml_path.exists():
             self.assertEqual(ppml_path.stat().st_mtime, mtime_before)
             self.assertEqual(ppml_path.stat().st_size, size_before)
 
-        # Confirm existing specification assertions
         spec5 = df[df["Model_ID"] == "PPML_SPEC_5_DYAD_YEAR"].iloc[0]
         self.assertEqual(spec5["N"], 78538)
         self.assertEqual(spec5["Separated_Dyads_Dropped"], 85)

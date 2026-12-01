@@ -1,9 +1,3 @@
-"""
-Counterfactual Innovation Policy & R&D Simulation Engine.
-Simulates macro-level R&D policy interventions and evaluates structural portfolio returns,
-comparing broad-brush R&D subsidies against Smart Specialization and Distal Leap strategies.
-"""
-
 from typing import Dict, Any, List, Optional
 import numpy as np
 import pandas as pd
@@ -14,10 +8,6 @@ from src.storage.filesystem import FileSystemDataRepository
 
 
 class CounterfactualPolicySimulator:
-    """
-    Simulates counterfactual R&D shocks on national product portfolios,
-    evaluating new product entries, persistence hazards, and continuous export returns.
-    """
 
     def __init__(self, repository: Optional[DataRepository] = None):
         self.repo = (
@@ -29,13 +19,11 @@ class CounterfactualPolicySimulator:
 
     def _load_baseline_data(self):
         df_grav = self.repo.get_gravity_panel()
-        # Forward-fill macro features within each country to resolve trailing indicator lags
         df_grav['rd_expenditure_lag2'] = df_grav.groupby('country')['rd_expenditure_lag2'].ffill()
         df_grav['trade_openness_lag2'] = df_grav.groupby('country')['trade_openness_lag2'].ffill()
         df_grav['gdp_current_usd_lag2'] = df_grav.groupby('country')['gdp_current_usd_lag2'].ffill()
         self.df_2024 = df_grav[df_grav['year'] == 2024].copy()
 
-        # Product mappings
         try:
             df_prod = self.repo.get_product_mapping()
             desc_col = (
@@ -56,7 +44,6 @@ class CounterfactualPolicySimulator:
             self.prod_sectors = {}
 
     def get_available_countries(self) -> List[str]:
-        """Returns a sorted list of unique country codes available in the 2024 baseline data."""
         if hasattr(self, 'df_2024') and 'country' in self.df_2024.columns:
             return sorted(self.df_2024['country'].dropna().unique().tolist())
         return []
@@ -69,12 +56,6 @@ class CounterfactualPolicySimulator:
         operating_threshold: float = 0.0493
     ) -> Dict[str, Any]:
 
-        """
-        Simulates counterfactual R&D shock (e.g. +0.50% GDP) under three distinct strategic paradigms:
-        1. 'smart_specialization': Focuses R&D on adjacent products (Omega >= 0.20)
-        2. 'distal_leap': Allocates R&D to distant products (Omega < 0.15)
-        3. 'broad_brush': Uniform national R&D increase across all candidate products
-        """
 
         c_code = country.upper()
         sub = self.df_2024[self.df_2024['country'] == c_code].copy()
@@ -93,7 +74,6 @@ class CounterfactualPolicySimulator:
         log_gdp = float(np.log(gdp_val))
         openness = float(sub['trade_openness_lag2'].iloc[0])
 
-        # Model B2 Econometric Parameters
         b0 = 2.9062
         b_dens = 1.8779
         b_rd = 0.2821
@@ -101,7 +81,6 @@ class CounterfactualPolicySimulator:
         b_gdp = -0.2906
         b_open = 0.0039
 
-        # Layer A PPML Parameters (Spec 3)
         ppml_beta_dens = 9.1951
         ppml_beta_rd = 0.3618
         ppml_beta_inter = -1.6829
@@ -113,7 +92,6 @@ class CounterfactualPolicySimulator:
             density = float(row.get('lagged_density', 0.20))
             export_val = float(row.get('export_value_usd', 0.0))
 
-            # Strategy Filter
             if strategy == "smart_specialization" and density < 0.20:
                 applied_delta_rd = 0.0
             elif strategy == "distal_leap" and density >= 0.20:
@@ -123,7 +101,6 @@ class CounterfactualPolicySimulator:
 
             counter_rd = base_rd + applied_delta_rd
 
-            # Baseline entry probability
             eta_base = (
                 b0
                 + b_dens * density
@@ -134,7 +111,6 @@ class CounterfactualPolicySimulator:
             )
             p_base = 1.0 / (1.0 + np.exp(-eta_base))
 
-            # Counterfactual entry probability
             eta_counter = (
                 b0
                 + b_dens * density
@@ -150,7 +126,6 @@ class CounterfactualPolicySimulator:
                 and (p_counter >= operating_threshold)
             )
 
-            # Reversion hazard calculation
             base_reversion = 33.11
             reversion_hazard = base_reversion - (
                 6.0 if density > 0.30
@@ -162,7 +137,6 @@ class CounterfactualPolicySimulator:
                 0.90
             ))
 
-            # PPML Export growth elasticity
             if applied_delta_rd > 0:
                 pct_export_gain = np.exp(
                     ppml_beta_rd * applied_delta_rd
@@ -206,7 +180,6 @@ class CounterfactualPolicySimulator:
             df_sim['expected_export_gain_usd'].sum() / 1e6
         )
 
-        # Policy cost estimation: delta_rd % of GDP in USD
         cost_of_rd_m_usd = float(
             (delta_rd_pct_gdp / 100.0) * gdp_val / 1e6
         )
@@ -245,7 +218,6 @@ def run_multi_strategy_comparison(
     repository: Optional[DataRepository] = None
 ) -> pd.DataFrame:
 
-    """Compares the three strategic paradigms side-by-side for a given country."""
 
     simulator = CounterfactualPolicySimulator(repository=repository)
     strategies = [

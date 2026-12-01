@@ -1,9 +1,3 @@
-"""
-Unit tests for the storage abstraction foundation.
-Validates protocol compliance, FileSystemDataRepository implementation,
-defensive missing/invalid data handling, filtering, and read-only integrity.
-"""
-
 import unittest
 import tempfile
 import json
@@ -27,13 +21,11 @@ def _sha256_file(filepath: Path) -> str:
 
 
 class TestStorageRepository(unittest.TestCase):
-    """Test suite for DataRepository and FileSystemDataRepository."""
 
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.base = Path(self.temp_dir.name)
 
-        # Create synthetic fixture files
         self.p_grav = self.base / "gravity.csv"
         df_grav = pd.DataFrame({
             "country": ["USA", "DEU", "USA", "JPN"],
@@ -129,11 +121,9 @@ class TestStorageRepository(unittest.TestCase):
         self.temp_dir.cleanup()
 
     def test_protocol_conformance(self):
-        """Verify FileSystemDataRepository conforms to the DataRepository protocol."""
         self.assertTrue(isinstance(self.repo, DataRepository))
 
     def test_synthetic_loading_all_datasets(self):
-        """Verify all 10 accessor methods successfully load their synthetic fixtures."""
         df_grav = self.repo.get_gravity_panel()
         self.assertEqual(len(df_grav), 4)
 
@@ -168,28 +158,22 @@ class TestStorageRepository(unittest.TestCase):
         self.assertEqual(frozen["selected_thresholds"]["B7"], 0.1330)
 
     def test_gravity_panel_year_filtering(self):
-        """Verify get_gravity_panel filtering by year."""
-        # Full loading
         df_all = self.repo.get_gravity_panel(year=None)
         self.assertEqual(len(df_all), 4)
 
-        # Filter year 2024
         df_2024 = self.repo.get_gravity_panel(year=2024)
         self.assertEqual(len(df_2024), 2)
         self.assertTrue((df_2024["year"] == 2024).all())
         self.assertEqual(set(df_2024["country"]), {"USA", "JPN"})
 
-        # Filter year 2020
         df_2020 = self.repo.get_gravity_panel(year=2020)
         self.assertEqual(len(df_2020), 2)
         self.assertTrue((df_2020["year"] == 2020).all())
 
-        # Non-existent year returns empty DataFrame without error
         df_1999 = self.repo.get_gravity_panel(year=1999)
         self.assertEqual(len(df_1999), 0)
 
     def test_gravity_panel_missing_year_column(self):
-        """Verify error is raised if gravity panel is missing the 'year' column."""
         p_bad = self.base / "bad_gravity.csv"
         pd.DataFrame({"country": ["USA"], "export_value": [100]}).to_csv(p_bad, index=False)
         bad_repo = FileSystemDataRepository(paths={"gravity_panel": p_bad})
@@ -198,7 +182,6 @@ class TestStorageRepository(unittest.TestCase):
         self.assertIn("missing required 'year' column", str(ctx.exception))
 
     def test_missing_files_raise_filenotfound(self):
-        """Verify FileNotFoundError is raised when a requested dataset does not exist."""
         missing_repo = FileSystemDataRepository(paths={
             "gravity_panel": self.base / "does_not_exist.csv",
             "frozen_thresholds": self.base / "does_not_exist.json",
@@ -215,7 +198,6 @@ class TestStorageRepository(unittest.TestCase):
             missing_repo.get_test_predictions()
 
     def test_test_predictions_fallback_behavior(self):
-        """Verify fallback is used if primary predictions file does not exist."""
         p_fallback = self.base / "fallback_preds.csv"
         pd.DataFrame({"actual_entry": [1], "fallback": [True]}).to_csv(p_fallback, index=False)
 
@@ -228,15 +210,11 @@ class TestStorageRepository(unittest.TestCase):
         self.assertIn("fallback", df.columns)
 
     def test_invalid_csv_raises_value_error(self):
-        """Verify corrupted CSV raises ValueError."""
         p_corrupt = self.base / "corrupt.csv"
-        # Write binary garbage that pandas cannot parse as valid CSV
         with open(p_corrupt, "wb") as f:
             f.write(b"\x00\xff\xfe\x00\x01\x02\x03\n\x00")
 
         corrupt_repo = FileSystemDataRepository(paths={"sector_distribution": p_corrupt})
-        # Note: pandas or python parser will either raise or load; test with permission error or parse error
-        # Let's test with an empty file that raises EmptyDataError (subclass of ValueError)
         p_empty = self.base / "empty.csv"
         p_empty.touch()
         empty_repo = FileSystemDataRepository(paths={"sector_distribution": p_empty})
@@ -244,7 +222,6 @@ class TestStorageRepository(unittest.TestCase):
             empty_repo.get_sector_distribution()
 
     def test_malformed_json_raises_value_error(self):
-        """Verify malformed JSON raises ValueError."""
         p_bad_json = self.base / "bad.json"
         with open(p_bad_json, "w", encoding="utf-8") as f:
             f.write("{this is not json}")
@@ -253,7 +230,6 @@ class TestStorageRepository(unittest.TestCase):
             bad_json_repo.get_frozen_thresholds()
 
     def test_json_root_not_dict_raises_value_error(self):
-        """Verify JSON artifact where root is a list raises ValueError."""
         p_list_json = self.base / "list.json"
         with open(p_list_json, "w", encoding="utf-8") as f:
             json.dump(["item1", "item2"], f)
@@ -262,16 +238,13 @@ class TestStorageRepository(unittest.TestCase):
             list_json_repo.get_frozen_thresholds()
 
     def test_frozen_artifact_non_mutation(self):
-        """Verify that get_frozen_thresholds does not modify the JSON artifact on disk."""
         sha_before = _sha256_file(self.p_json)
         data = self.repo.get_frozen_thresholds()
-        # Mutate the returned dictionary in memory
         data["selected_thresholds"]["B7"] = 0.999
         sha_after = _sha256_file(self.p_json)
         self.assertEqual(sha_before, sha_after)
 
     def test_repository_read_only_no_writes(self):
-        """Verify repository operations perform zero writes or file creations."""
         files_before = set(self.base.iterdir())
         _ = self.repo.get_gravity_panel(year=2024)
         _ = self.repo.get_sector_distribution()
@@ -287,58 +260,43 @@ class TestStorageRepository(unittest.TestCase):
         self.assertEqual(files_before, files_after)
 
     def test_live_repository_loading(self):
-        """Verify the default FileSystemDataRepository correctly reads live repository files."""
         live_repo = FileSystemDataRepository()
 
-        # Check DTW distance matrix (18x18)
         df_dtw_mat = live_repo.get_dtw_distance_matrix()
         self.assertEqual(df_dtw_mat.shape, (18, 18))
 
-        # Check DTW assignments (18 countries)
         df_dtw_assign = live_repo.get_dtw_assignments()
         self.assertEqual(len(df_dtw_assign), 18)
 
-        # Check Sector distribution (7 sectors)
         df_sec = live_repo.get_sector_distribution()
         self.assertGreater(len(df_sec), 0)
         self.assertIn("Entry_Rate_Pct", df_sec.columns)
 
-        # Check Country metadata (18 countries)
         df_cm = live_repo.get_country_metadata()
         self.assertEqual(len(df_cm), 18)
 
-        # Check Test predictions (1,713 holdout observations)
         df_preds = live_repo.get_test_predictions()
         self.assertEqual(len(df_preds), 1713)
         self.assertIn("actual_entry", df_preds.columns)
 
-        # Check Frozen evaluations
         df_eval = live_repo.get_frozen_evaluations()
         self.assertGreater(len(df_eval), 0)
 
-        # Check Threshold leakage audit
         df_audit = live_repo.get_threshold_leakage_audit()
         self.assertGreater(len(df_audit), 0)
 
-        # Check Frozen thresholds
         frozen = live_repo.get_frozen_thresholds()
         self.assertIn("artifact_metadata", frozen)
         self.assertIn("selected_thresholds", frozen)
 
-        # Check Gravity panel 2024 subset
         df_2024 = live_repo.get_gravity_panel(year=2024)
         self.assertGreater(len(df_2024), 0)
         self.assertTrue((df_2024["year"] == 2024).all())
 
 
 class TestHighTechSitingAdvisorRepositoryInjection(unittest.TestCase):
-    """
-    Integration tests verifying HighTechSitingAdvisor dependency injection,
-    accessor routing, synthetic isolation, missing-file fallback, and analytical parity.
-    """
 
     def test_zero_argument_compatibility(self):
-        """Test A: Verify zero-argument constructor uses FileSystemDataRepository as default."""
         advisor = HighTechSitingAdvisor()
         self.assertIsInstance(advisor.repo, FileSystemDataRepository)
         res = advisor.evaluate_entry_opportunity("DEU", "8479")
@@ -346,13 +304,11 @@ class TestHighTechSitingAdvisorRepositoryInjection(unittest.TestCase):
         self.assertIn("TIER 1", res["strategic_tier"])
 
     def test_repository_injection(self):
-        """Test B: Verify advisor accepts and uses the injected repository instance."""
         custom_repo = FileSystemDataRepository()
         advisor = HighTechSitingAdvisor(repository=custom_repo)
         self.assertIs(advisor.repo, custom_repo)
 
     def test_accessor_routing(self):
-        """Test C: Verify advisor calls expected accessors with correct arguments (year=2024)."""
         calls = []
 
         class RecordingRepository(FileSystemDataRepository):
@@ -375,20 +331,17 @@ class TestHighTechSitingAdvisorRepositoryInjection(unittest.TestCase):
         rec_repo = RecordingRepository()
         advisor = HighTechSitingAdvisor(repository=rec_repo)
 
-        # Verify accessors were called during initialization
         method_names = [call[0] for call in calls]
         self.assertIn("get_sector_distribution", method_names)
         self.assertIn("get_dtw_assignments", method_names)
         self.assertIn("get_product_mapping", method_names)
         self.assertIn("get_gravity_panel", method_names)
 
-        # Specifically verify year=2024 was requested
         grav_calls = [call for call in calls if call[0] == "get_gravity_panel"]
         self.assertEqual(len(grav_calls), 1)
         self.assertEqual(grav_calls[0][1], (2024,))
 
     def test_synthetic_repository_isolation(self):
-        """Test D: Verify engine initializes and evaluates using synthetic data without reading project files."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
 
@@ -443,10 +396,8 @@ class TestHighTechSitingAdvisorRepositoryInjection(unittest.TestCase):
             self.assertEqual(res["national_rd_intensity_pct"], 2.50)
 
     def test_baseline_analytical_output_parity(self):
-        """Test E: Verify bit-for-bit parity against pre-refactor captured baselines for DEU, MYS, USA."""
         advisor = HighTechSitingAdvisor()
 
-        # DEU / 8479
         res_deu = advisor.evaluate_entry_opportunity("DEU", "8479")
         self.assertEqual(res_deu["country"], "DEU")
         self.assertEqual(res_deu["product_code"], "8479")
@@ -463,7 +414,6 @@ class TestHighTechSitingAdvisorRepositoryInjection(unittest.TestCase):
         self.assertEqual(res_deu["action_code"], "PROCEED_SCALE")
         self.assertEqual(len(res_deu["shap_driver_ranking"]), 4)
 
-        # MYS / 8542
         res_mys = advisor.evaluate_entry_opportunity("MYS", "8542")
         self.assertEqual(res_mys["country"], "MYS")
         self.assertEqual(res_mys["product_code"], "8542")
@@ -479,7 +429,6 @@ class TestHighTechSitingAdvisorRepositoryInjection(unittest.TestCase):
         self.assertEqual(res_mys["strategic_tier"], "TIER 2: CONDITIONAL EXPANSION (AMBER)")
         self.assertEqual(res_mys["action_code"], "CO_INVEST_SUPPLIERS")
 
-        # USA / 8542
         res_usa = advisor.evaluate_entry_opportunity("USA", "8542")
         self.assertEqual(res_usa["country"], "USA")
         self.assertEqual(res_usa["product_code"], "8542")
@@ -496,7 +445,6 @@ class TestHighTechSitingAdvisorRepositoryInjection(unittest.TestCase):
         self.assertEqual(res_usa["action_code"], "CO_INVEST_SUPPLIERS")
 
     def test_missing_product_mapping_fallback(self):
-        """Test F: Verify missing product mapping raises FileNotFoundError and triggers graceful fallback."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
 
@@ -524,7 +472,6 @@ class TestHighTechSitingAdvisorRepositoryInjection(unittest.TestCase):
                 "Cluster_Archetype": ["Frontier Diversified Innovators"],
             }).to_csv(p_dtw, index=False)
 
-            # Point product_mapping to non-existent file
             missing_prod_repo = FileSystemDataRepository(paths={
                 "gravity_panel": p_grav,
                 "sector_distribution": p_sec,
@@ -536,19 +483,17 @@ class TestHighTechSitingAdvisorRepositoryInjection(unittest.TestCase):
             self.assertEqual(advisor.prod_names, {})
             self.assertEqual(advisor.prod_sectors, {})
 
-            # Evaluation falls back cleanly without crash
             res = advisor.evaluate_entry_opportunity("USA", "8542")
             self.assertEqual(res["product_name"], "HS Code 8542")
             self.assertEqual(res["sector"], "Advanced Technology")
 
     def test_repository_isolation_no_disk_bypass(self):
-        """Test G: Verify advisor exclusively uses injected repository data."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
 
             p_grav = tmp_path / "grav.csv"
             pd.DataFrame({
-                "country": ["ISL"],  # Iceland (not in standard 18 study economies)
+                "country": ["ISL"],
                 "year": [2024],
                 "product_code": ["1111"],
                 "rd_expenditure_lag2": [2.1],
@@ -586,7 +531,6 @@ class TestHighTechSitingAdvisorRepositoryInjection(unittest.TestCase):
 
             advisor = HighTechSitingAdvisor(repository=custom_repo)
 
-            # Available country is strictly the one from the injected repository
             self.assertEqual(list(advisor.country_macro.keys()), ["ISL"])
             res = advisor.evaluate_entry_opportunity("ISL", "1111")
             self.assertEqual(res["country"], "ISL")
@@ -594,13 +538,8 @@ class TestHighTechSitingAdvisorRepositoryInjection(unittest.TestCase):
 
 
 class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
-    """
-    Integration tests verifying CounterfactualPolicySimulator dependency injection,
-    full-panel accessor routing, synthetic isolation, missing-file fallback, and numerical parity.
-    """
 
     def test_zero_argument_compatibility(self):
-        """Test A: Verify zero-argument constructor uses FileSystemDataRepository as default."""
         sim = CounterfactualPolicySimulator()
         self.assertIsInstance(sim.repo, FileSystemDataRepository)
         countries = sim.get_available_countries()
@@ -609,13 +548,11 @@ class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
         self.assertIn("USA", countries)
 
     def test_repository_injection(self):
-        """Test B: Verify simulator accepts and uses the injected repository instance."""
         custom_repo = FileSystemDataRepository()
         sim = CounterfactualPolicySimulator(repository=custom_repo)
         self.assertIs(sim.repo, custom_repo)
 
     def test_accessor_routing(self):
-        """Test C: Verify simulator calls expected accessors with correct arguments (year=None)."""
         calls = []
 
         class RecordingRepository(FileSystemDataRepository):
@@ -636,11 +573,9 @@ class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
         self.assertIn("get_gravity_panel", call_names)
         self.assertIn("get_product_mapping", call_names)
 
-        # Explicitly verify get_gravity_panel was called with no year filter (None)
         grav_call = next(c for c in calls if c[0] == "get_gravity_panel")
         self.assertEqual(grav_call[1], (None,))
 
-        # Explicitly verify that the full multi-year panel was loaded before forward-fill
         panel_years_call = next(c for c in calls if c[0] == "panel_years")
         years = panel_years_call[1]
         self.assertGreater(len(years), 1)
@@ -648,7 +583,6 @@ class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
         self.assertIn(2009, years)
 
     def test_synthetic_repository_isolation(self):
-        """Test D: Verify simulator executes with synthetic multi-year data exercising forward-fill without disk bypass."""
         import numpy as np
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -659,7 +593,7 @@ class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
                 "country": ["ISL", "ISL"],
                 "year": [2023, 2024],
                 "product_code": ["9999", "9999"],
-                "rd_expenditure_lag2": [2.5, np.nan],  # NaN in 2024 exercises forward-fill
+                "rd_expenditure_lag2": [2.5, np.nan],
                 "gdp_current_usd_lag2": [4e10, np.nan],
                 "trade_openness_lag2": [80.0, np.nan],
                 "lagged_density": [0.35, 0.35],
@@ -680,22 +614,18 @@ class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
 
             sim = CounterfactualPolicySimulator(repository=custom_repo)
 
-            # Isolated dataset has strictly ISL
             self.assertEqual(sim.get_available_countries(), ["ISL"])
 
             res = sim.simulate_rd_shock("ISL", delta_rd_pct_gdp=0.50, strategy="smart_specialization")
-            # Verify forward-fill resolved the 2024 NaN from 2023
             self.assertEqual(res["baseline_rd_pct_gdp"], 2.5)
             self.assertEqual(res["counterfactual_rd_pct_gdp"], 3.0)
             self.assertEqual(res["simulated_products_count"], 1)
 
-            # Verify product mappings came from injected repo
             row = res["details_dataframe"].iloc[0]
             self.assertEqual(row["product_name"], "Arctic Sensor")
             self.assertEqual(row["sector"], "Instrumentation")
 
     def test_missing_product_mapping_fallback(self):
-        """Test E: Verify defensive fallback to generic names and 'Technology' when product mapping is absent."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             repo_no_prod = FileSystemDataRepository(paths={
@@ -712,7 +642,6 @@ class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
             self.assertEqual(row["sector"], "Technology")
 
     def test_missing_gravity_panel_handling(self):
-        """Test F: Verify missing gravity panel raises FileNotFoundError and is not silently suppressed."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             repo_no_grav = FileSystemDataRepository(paths={
@@ -723,10 +652,8 @@ class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
                 CounterfactualPolicySimulator(repository=repo_no_grav)
 
     def test_numerical_parity(self):
-        """Test G: Verify bit-for-bit numerical parity across 5 reference scenarios against pre-refactor baselines."""
         sim = CounterfactualPolicySimulator()
 
-        # 1. POL — smart_specialization — +0.50%
         r1 = sim.simulate_rd_shock("POL", delta_rd_pct_gdp=0.50, strategy="smart_specialization")
         self.assertEqual(r1["country"], "POL")
         self.assertEqual(r1["strategy"], "smart_specialization")
@@ -740,7 +667,6 @@ class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
         self.assertEqual(r1["cost_of_rd_subsidy_m_usd"], 3478.04)
         self.assertEqual(r1["portfolio_roi_ratio"], -2.4104)
 
-        # 2. IRL — broad_brush — +0.50%
         r2 = sim.simulate_rd_shock("IRL", delta_rd_pct_gdp=0.50, strategy="broad_brush")
         self.assertEqual(r2["country"], "IRL")
         self.assertEqual(r2["strategy"], "broad_brush")
@@ -754,7 +680,6 @@ class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
         self.assertEqual(r2["cost_of_rd_subsidy_m_usd"], 2741.71)
         self.assertEqual(r2["portfolio_roi_ratio"], 6.5297)
 
-        # 3. MYS — distal_leap — +0.50%
         r3 = sim.simulate_rd_shock("MYS", delta_rd_pct_gdp=0.50, strategy="distal_leap")
         self.assertEqual(r3["country"], "MYS")
         self.assertEqual(r3["strategy"], "distal_leap")
@@ -768,7 +693,6 @@ class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
         self.assertEqual(r3["cost_of_rd_subsidy_m_usd"], 2039.15)
         self.assertEqual(r3["portfolio_roi_ratio"], 2.6167)
 
-        # 4. POL — smart_specialization — +0.00% (Zero-shock boundary)
         r4 = sim.simulate_rd_shock("POL", delta_rd_pct_gdp=0.0, strategy="smart_specialization")
         self.assertEqual(r4["country"], "POL")
         self.assertEqual(r4["strategy"], "smart_specialization")
@@ -782,7 +706,6 @@ class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
         self.assertEqual(r4["cost_of_rd_subsidy_m_usd"], 0.0)
         self.assertEqual(r4["portfolio_roi_ratio"], 0.0)
 
-        # 5. POL — smart_specialization — +2.00% (Large-shock boundary)
         r5 = sim.simulate_rd_shock("POL", delta_rd_pct_gdp=2.0, strategy="smart_specialization")
         self.assertEqual(r5["country"], "POL")
         self.assertEqual(r5["strategy"], "smart_specialization")
@@ -798,10 +721,6 @@ class TestCounterfactualPolicySimulatorRepositoryInjection(unittest.TestCase):
 
 
 class TestDashboardDataLoaderRepositoryIntegration(unittest.TestCase):
-    """
-    Integration tests verifying dashboard data_loader repository injection,
-    accessor routing, defensive missing/corrupted file fallback, and 7-item tuple structure.
-    """
 
     def setUp(self):
         load_cached_data.clear()
@@ -810,14 +729,12 @@ class TestDashboardDataLoaderRepositoryIntegration(unittest.TestCase):
         load_cached_data.clear()
 
     def test_default_repository_loading(self):
-        """Test A: Verify default zero-argument invocation loads all 7 items cleanly."""
         res = load_cached_data()
         self.assertIsInstance(res, tuple)
         self.assertEqual(len(res), 7)
 
         df_sectors, df_dist, df_dtw, df_preds, df_eval, df_audit, frozen = res
 
-        # Verify all items loaded successfully
         self.assertIsNotNone(df_sectors)
         self.assertIsNotNone(df_dist)
         self.assertIsNotNone(df_dtw)
@@ -826,7 +743,6 @@ class TestDashboardDataLoaderRepositoryIntegration(unittest.TestCase):
         self.assertIsNotNone(df_audit)
         self.assertIsNotNone(frozen)
 
-        # Verify types and contents
         self.assertIsInstance(df_sectors, pd.DataFrame)
         self.assertIn("sector", df_sectors.columns)
 
@@ -849,7 +765,6 @@ class TestDashboardDataLoaderRepositoryIntegration(unittest.TestCase):
         self.assertIn("selected_thresholds", frozen)
 
     def test_repository_dependency_injection(self):
-        """Test B: Verify load_cached_data accepts custom repository instance via _repository."""
         custom_repo = FileSystemDataRepository()
         res = load_cached_data(_repository=custom_repo)
         self.assertIsInstance(res, tuple)
@@ -857,7 +772,6 @@ class TestDashboardDataLoaderRepositoryIntegration(unittest.TestCase):
         self.assertTrue(all(x is not None for x in res))
 
     def test_accessor_routing(self):
-        """Test C: Verify all seven repository accessors are invoked in expected order."""
         calls = []
 
         class RecordingRepository(FileSystemDataRepository):
@@ -905,7 +819,6 @@ class TestDashboardDataLoaderRepositoryIntegration(unittest.TestCase):
         self.assertEqual(len(res), 7)
 
     def test_defensive_missing_file_fallback(self):
-        """Test D: Verify missing individual datasets return None without crashing remaining loads."""
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "nonexistent.csv"
             fail_repo = FileSystemDataRepository(paths={
@@ -918,11 +831,9 @@ class TestDashboardDataLoaderRepositoryIntegration(unittest.TestCase):
 
             df_sectors, df_dist, df_dtw, df_preds, df_eval, df_audit, frozen = res
 
-            # Missing datasets evaluate to None
             self.assertIsNone(df_sectors)
             self.assertIsNone(df_audit)
 
-            # Remaining datasets load successfully
             self.assertIsNotNone(df_dist)
             self.assertIsNotNone(df_dtw)
             self.assertIsNotNone(df_preds)
@@ -930,10 +841,9 @@ class TestDashboardDataLoaderRepositoryIntegration(unittest.TestCase):
             self.assertIsNotNone(frozen)
 
     def test_defensive_corrupt_file_handling(self):
-        """Test E: Verify corrupted file raising ValueError returns None without blocking remaining data."""
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "corrupt.csv"
-            p.write_text("")  # Empty CSV file causes EmptyDataError (ValueError)
+            p.write_text("")
 
             fail_repo = FileSystemDataRepository(paths={"dtw_assignments": p})
             res = load_cached_data(_repository=fail_repo)
@@ -941,10 +851,8 @@ class TestDashboardDataLoaderRepositoryIntegration(unittest.TestCase):
 
             df_sectors, df_dist, df_dtw, df_preds, df_eval, df_audit, frozen = res
 
-            # Corrupted item evaluates to None
             self.assertIsNone(df_dtw)
 
-            # Remaining items load successfully
             self.assertIsNotNone(df_sectors)
             self.assertIsNotNone(df_dist)
             self.assertIsNotNone(df_preds)
@@ -954,13 +862,8 @@ class TestDashboardDataLoaderRepositoryIntegration(unittest.TestCase):
 
 
 class TestPolicySimulatorCountryMetadataRepositoryIntegration(unittest.TestCase):
-    """
-    Integration tests verifying policy simulator country metadata resolution
-    through DataRepository, dictionary updating, and defensive missing/corrupted fallbacks.
-    """
 
     def test_country_metadata_resolution_from_repository(self):
-        """Test A: Verify country metadata is resolved using repo.get_country_metadata()."""
         repo = FileSystemDataRepository()
         df_cm = repo.get_country_metadata()
         self.assertIsInstance(df_cm, pd.DataFrame)
@@ -970,7 +873,6 @@ class TestPolicySimulatorCountryMetadataRepositoryIntegration(unittest.TestCase)
         self.assertIn("USA", df_cm["iso3"].tolist())
 
     def test_country_names_mapping_update_with_custom_metadata(self):
-        """Test B: Verify country names dictionary updates correctly from repository metadata."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             p_cm = tmp_path / "custom_country_list.csv"
@@ -991,7 +893,6 @@ class TestPolicySimulatorCountryMetadataRepositoryIntegration(unittest.TestCase)
             self.assertEqual(country_names["POL"], "Poland")
 
     def test_country_names_fallback_when_metadata_missing(self):
-        """Test C: Verify the fallback dictionary of 18 country names remains functional when metadata file is missing."""
         with tempfile.TemporaryDirectory() as tmp:
             p_missing = Path(tmp) / "nonexistent_countries.csv"
             custom_repo = FileSystemDataRepository(paths={"country_metadata": p_missing})
@@ -1016,10 +917,9 @@ class TestPolicySimulatorCountryMetadataRepositoryIntegration(unittest.TestCase)
             self.assertEqual(country_names, base_18_names)
 
     def test_country_names_fallback_when_metadata_corrupt(self):
-        """Test D: Verify fallback dictionary remains intact when metadata file is empty/corrupt."""
         with tempfile.TemporaryDirectory() as tmp:
             p_corrupt = Path(tmp) / "corrupt_countries.csv"
-            p_corrupt.write_text("")  # Empty file triggers EmptyDataError (ValueError)
+            p_corrupt.write_text("")
 
             custom_repo = FileSystemDataRepository(paths={"country_metadata": p_corrupt})
 
@@ -1043,7 +943,6 @@ class TestPolicySimulatorCountryMetadataRepositoryIntegration(unittest.TestCase)
             self.assertEqual(country_names, base_18_names)
 
     def test_simulator_engine_retains_repo_for_metadata(self):
-        """Test E: Verify CounterfactualPolicySimulator retains repo instance and resolves country metadata."""
         sim = CounterfactualPolicySimulator()
         self.assertTrue(hasattr(sim, "repo"))
         self.assertIsNotNone(sim.repo)

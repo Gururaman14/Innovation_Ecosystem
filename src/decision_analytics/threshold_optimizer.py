@@ -589,33 +589,6 @@ def evaluate_frozen_thresholds(
     write_outputs: bool = False,
     output_dir: Optional[Path] = None
 ) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, Any]]:
-    """
-    Perform strictly read-only evaluation of untouched test predictions using
-    existing frozen research thresholds.
-
-    Evaluates holdout performance and leakage audit comparisons without recalibrating
-    thresholds, without regenerating artifacts, and without mutating any files on disk.
-
-    Parameters
-    ----------
-    test_filepath : Path, default TEST_PREDICTIONS_FILE
-        Path to the untouched test predictions CSV (2019-2024 holdout).
-    artifact_path : Optional[Path], default None
-        Path to the frozen threshold JSON artifact.
-    frozen_artifact_path : Optional[Path], default None
-        Alias for artifact_path.
-    write_outputs : bool, default False
-        Whether to export evaluation CSVs. Default is False (strictly read-only).
-    output_dir : Optional[Path], default None
-        Target directory for CSV exports if write_outputs=True.
-
-    Returns
-    -------
-    Tuple[pd.DataFrame, pd.DataFrame, Dict[str, Any]]
-        - df_official: Official test evaluation metrics across models.
-        - df_leakage: Methodological leakage comparison audit.
-        - summary: Model-keyed dictionary matching consumer expectations for Stage 3 reporting.
-    """
     if frozen_artifact_path is not None:
         target_artifact = Path(frozen_artifact_path)
     elif artifact_path is not None:
@@ -742,14 +715,6 @@ def run_complete_threshold_pipeline(
 
 
 def run_threshold_optimization(recalibrate: bool = False) -> Dict[str, Any]:
-    """
-    Standard entry point for threshold optimization and evaluation.
-
-    By default (recalibrate=False), executes strictly read-only evaluation of existing
-    frozen research thresholds on the holdout test set with zero filesystem mutations.
-
-    If recalibrate=True, executes the training OOF threshold optimization workflow.
-    """
     if recalibrate:
         return optimize_threshold_on_training_oof()
 

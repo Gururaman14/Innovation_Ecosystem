@@ -1,11 +1,3 @@
-"""
-PostgreSQL storage repository backend for the Innovation Ecosystem Analytics project.
-Provides strongly-typed, read-only data access backed by a relational PostgreSQL database,
-preserving the DataRepository Protocol contract with strict parameterization, sanitized logging,
-and explicit error boundaries (no silent fallback).
-"""
-
-from typing import Dict, Any, Optional, Union, Callable
 import os
 import json
 import copy
@@ -27,26 +19,18 @@ from src.utils.logger import get_logger
 
 
 class DataRepositoryError(Exception):
-    """Base exception for all storage repository errors."""
     pass
 
 
 class DataRepositoryConnectionError(DataRepositoryError):
-    """Raised when connecting to the repository backend fails."""
     pass
 
 
 class DataRepositoryQueryError(DataRepositoryError):
-    """Raised when an error occurs during query execution."""
     pass
 
 
 class PostgreSQLDataRepository:
-    """
-    PostgreSQL-backed read-only implementation of DataRepository.
-    Enforces parameterized queries, strict schema isolation, deterministic ordering,
-    and explicit error boundaries (never silently falls back to filesystem).
-    """
 
     DEFAULT_HOST = "localhost"
     DEFAULT_PORT = 5432
@@ -57,52 +41,22 @@ class PostgreSQLDataRepository:
 
     def __init__(
         self,
-        connection_url: Optional[str] = None,
-        host: Optional[str] = None,
-        port: Optional[int] = None,
-        database: Optional[str] = None,
-        user: Optional[str] = None,
-        password: Optional[str] = None,
-        schema: Optional[str] = None,
-        connect_timeout: Optional[int] = None,
-        sslmode: Optional[str] = None,
-        connect_fn: Optional[Callable[..., Any]] = None,
-        has_gravity_panel: bool = False,
+        connection_url=None,
+        host=None,
+        port=None,
+        database=None,
+        user=None,
+        password=None,
+        schema=None,
+        connect_timeout=None,
+        sslmode=None,
+        connect_fn=None,
+        has_gravity_panel=False,
     ):
-        """
-        Initialize the PostgreSQL storage repository.
-
-        Parameters
-        ----------
-        connection_url : Optional[str]
-            Optional database URI (e.g. postgresql://user:pwd@host:port/dbname).
-        host : Optional[str]
-            Database server hostname.
-        port : Optional[int]
-            Database server port.
-        database : Optional[str]
-            Database name.
-        user : Optional[str]
-            Database username.
-        password : Optional[str]
-            Database user password (never logged or exposed in exceptions).
-        schema : Optional[str]
-            PostgreSQL schema to query (default 'research').
-        connect_timeout : Optional[int]
-            Connection timeout in seconds (default 5).
-        sslmode : Optional[str]
-            SSL connection mode (e.g. 'prefer', 'require').
-        connect_fn : Optional[Callable[..., Any]]
-            Custom connection factory used for dependency injection and testing.
-        has_gravity_panel : bool, default False
-            Whether the Layer A gravity panel table is provisioned in the database.
-            Defaults to False for the initial nine-table mirror scope.
-        """
         self.logger = get_logger("storage.postgresql")
         self._connect_fn = connect_fn
         self.has_gravity_panel = has_gravity_panel
 
-        # Resolve configuration from explicit args -> connection URI -> environment variables -> defaults
         raw_url = connection_url or os.environ.get("INNOVATION_DATABASE_URL") or os.environ.get("DATABASE_URL")
         parsed_url = urlparse(raw_url) if raw_url else None
 
@@ -161,9 +115,8 @@ class PostgreSQLDataRepository:
             or ("prefer" if self.host in ("localhost", "127.0.0.1") else "require")
         )
 
-    def _get_connection_params(self) -> Dict[str, Any]:
-        """Return a dictionary of connection parameters suitable for psycopg2.connect."""
-        params: Dict[str, Any] = {
+    def _get_connection_params(self):
+        params = {
             "host": self.host,
             "port": self.port,
             "dbname": self.database,
@@ -175,18 +128,10 @@ class PostgreSQLDataRepository:
             params["password"] = self.password
         return params
 
-    def _sanitize_error_message(self, message: str) -> str:
-        """Strip password and sensitive connection details from error strings."""
-        sanitized = message
-        if self.password:
-            sanitized = sanitized.replace(self.password, "********")
-        return sanitized
+    def _sanitize_error_message(self, message):
+        return message.replace(self.password, "********") if self.password else message
 
-    def _get_connection(self) -> Any:
-        """
-        Acquire a connection using the injected connect_fn or psycopg2.
-        Raises DataRepositoryConnectionError if connection fails.
-        """
+    def _get_connection(self):
         if self._connect_fn is not None:
             try:
                 return self._connect_fn()
@@ -216,37 +161,16 @@ class PostgreSQLDataRepository:
             self.logger.error("Unexpected error connecting to PostgreSQL: %s", sanitized)
             raise DataRepositoryConnectionError(f"Unexpected connection error: {sanitized}") from exc
 
-    def _execute_query(
-        self,
-        query: str,
-        params: Optional[Union[tuple, list, dict]] = None,
-        table_name: Optional[str] = None,
-    ) -> pd.DataFrame:
-        """
-        Execute a parameterized query and return the resulting pandas DataFrame.
-        Enforces explicit schema scoping and maps missing table errors to FileNotFoundError.
-        """
+    def _execute_query(self, query, params=None, table_name=None):
         conn = self._get_connection()
         try:
             cursor = conn.cursor()
             try:
-                # Set search path to designated schema for isolation
                 cursor.execute(f"SET search_path TO {self.schema}, public;")
                 cursor.execute(query, params)
                 records = cursor.fetchall()
                 col_names = [desc[0] for desc in cursor.description] if cursor.description else []
-                df = pd.DataFrame(records, columns=col_names)
-                return df
-            except (PsycopgProgrammingError, PsycopgDatabaseError) as exc:
-                err_str = str(exc)
-                sanitized = self._sanitize_error_message(err_str)
-                # Detect missing table / relation does not exist
-                if "does not exist" in err_str.lower() or "undefinedtable" in type(exc).__name__.lower():
-                    target = table_name or "requested table"
-                    self.logger.error("Table '%s' does not exist in schema '%s': %s", target, self.schema, sanitized)
-                    raise FileNotFoundError(f"Required table '{target}' does not exist in schema '{self.schema}'.") from exc
-                self.logger.error("Query execution failed: %s", sanitized)
-                raise DataRepositoryQueryError(f"Query execution failed: {sanitized}") from exc
+                return pd.DataFrame(records, columns=col_names)
             except Exception as exc:
                 err_str = str(exc)
                 sanitized = self._sanitize_error_message(err_str)
@@ -254,21 +178,16 @@ class PostgreSQLDataRepository:
                     target = table_name or "requested table"
                     self.logger.error("Table '%s' does not exist in schema '%s': %s", target, self.schema, sanitized)
                     raise FileNotFoundError(f"Required table '{target}' does not exist in schema '{self.schema}'.") from exc
-                self.logger.error("Unexpected query error: %s", sanitized)
-                raise DataRepositoryQueryError(f"Unexpected query error: {sanitized}") from exc
+                label = "Query execution failed" if isinstance(exc, (PsycopgProgrammingError, PsycopgDatabaseError)) else "Unexpected query error"
+                self.logger.error("%s: %s", label, sanitized)
+                raise DataRepositoryQueryError(f"{label}: {sanitized}") from exc
             finally:
                 cursor.close()
         finally:
             if hasattr(conn, "close"):
                 conn.close()
 
-    def get_gravity_panel(self, year: Optional[int] = None) -> pd.DataFrame:
-        """
-        Return the Layer A gravity panel dataset from PostgreSQL.
-
-        If the initial PostgreSQL mirror excludes the gravity panel (has_gravity_panel=False),
-        raises FileNotFoundError consistent with existing repository contract.
-        """
+    def get_gravity_panel(self, year=None):
         if year is not None and not isinstance(year, int):
             try:
                 year = int(year)
@@ -296,7 +215,6 @@ class PostgreSQLDataRepository:
         return df.copy(deep=True)
 
     def get_sector_distribution(self) -> pd.DataFrame:
-        """Return the sector entry distribution dataset."""
         table = f"{self.schema}.sector_distribution"
         query = f"""
             SELECT
@@ -312,22 +230,16 @@ class PostgreSQLDataRepository:
         return df.copy(deep=True)
 
     def get_dtw_distance_matrix(self) -> pd.DataFrame:
-        """
-        Return the 18x18 pairwise DTW distance matrix.
-        Sets country index to match the index_col=0 contract of FileSystemDataRepository.
-        """
         table = f"{self.schema}.dtw_distance_matrix"
         query = f"SELECT * FROM {table} ORDER BY country_iso3;"
         df = self._execute_query(query, table_name=table)
 
-        # Set country_iso3 as the DataFrame index to mirror FileSystemDataRepository(index_col=0)
         idx_col = "country_iso3" if "country_iso3" in df.columns else df.columns[0]
         df = df.set_index(idx_col)
-        df.index.name = None  # Match unnamed CSV index
+        df.index.name = None
         return df.copy(deep=True)
 
     def get_dtw_assignments(self) -> pd.DataFrame:
-        """Return DTW cluster assignments and developmental position metrics."""
         table = f"{self.schema}.dtw_cluster_assignments"
         query = f"""
             SELECT
@@ -345,7 +257,6 @@ class PostgreSQLDataRepository:
         return df.copy(deep=True)
 
     def get_product_mapping(self) -> pd.DataFrame:
-        """Return HS4 product mapping dataset."""
         table = f"{self.schema}.product_mapping"
         query = f"""
             SELECT
@@ -364,7 +275,6 @@ class PostgreSQLDataRepository:
         return df.copy(deep=True)
 
     def get_country_metadata(self) -> pd.DataFrame:
-        """Return country reference metadata dataset."""
         table = f"{self.schema}.country_metadata"
         query = f"""
             SELECT
@@ -382,7 +292,6 @@ class PostgreSQLDataRepository:
         return df.copy(deep=True)
 
     def get_test_predictions(self) -> pd.DataFrame:
-        """Return untouched holdout predictions."""
         table = f"{self.schema}.test_predictions"
         query = f"""
             SELECT
@@ -401,7 +310,6 @@ class PostgreSQLDataRepository:
         return df.copy(deep=True)
 
     def get_frozen_evaluations(self) -> pd.DataFrame:
-        """Return official holdout evaluation results under frozen thresholds."""
         table = f"{self.schema}.test_evaluation_frozen_thresholds"
         query = f"""
             SELECT
@@ -431,7 +339,6 @@ class PostgreSQLDataRepository:
         return df.copy(deep=True)
 
     def get_threshold_leakage_audit(self) -> pd.DataFrame:
-        """Return methodological threshold leakage audit comparison."""
         table = f"{self.schema}.threshold_leakage_audit"
         query = f"""
             SELECT
@@ -452,8 +359,7 @@ class PostgreSQLDataRepository:
         df = self._execute_query(query, table_name=table)
         return df.copy(deep=True)
 
-    def get_frozen_thresholds(self) -> Dict[str, Any]:
-        """Return parsed dictionary for frozen threshold selection artifact."""
+    def get_frozen_thresholds(self):
         table = f"{self.schema}.frozen_threshold_artifacts"
         query = f"""
             SELECT artifact_data
@@ -486,7 +392,6 @@ class PostgreSQLDataRepository:
         return copy.deepcopy(data)
 
     def __repr__(self) -> str:
-        """Safe representation without credentials."""
         return (
             f"<PostgreSQLDataRepository "
             f"user={self.user!r} host={self.host!r}:{self.port} "

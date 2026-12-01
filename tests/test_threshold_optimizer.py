@@ -287,7 +287,6 @@ class TestThresholdOptimizationFunctions(unittest.TestCase):
 class TestThresholdFreezingSafeguards(unittest.TestCase):
 
     def test_evaluate_frozen_thresholds_read_only(self):
-        """Test 1: Verify read-only evaluation returns expected structures without file mutations."""
         if not TEST_FILE.exists() or not ARTIFACT_PATH.exists():
             self.skipTest("Missing test predictions or frozen artifact.")
 
@@ -317,13 +316,11 @@ class TestThresholdFreezingSafeguards(unittest.TestCase):
             self.assertIn("f1_score", summary[m_name]["optimal_f1"])
             self.assertIn("recall", summary[m_name]["optimal_f1"])
 
-        # Assert no file modification
         self.assertEqual(compute_file_sha256(ARTIFACT_PATH), hash_before_json)
         if official_csv.exists():
             self.assertEqual(compute_file_sha256(official_csv), hash_before_csv)
 
     def test_freeze_threshold_selection_overwrite_protection(self):
-        """Test 2: Verify FileExistsError is raised when attempting to overwrite without permission."""
         with tempfile.TemporaryDirectory() as tmpdir:
             temp_path = Path(tmpdir) / "protected_thresholds.json"
             initial_content = json.dumps({"test": "immutable_baseline"}, indent=2)
@@ -341,7 +338,6 @@ class TestThresholdFreezingSafeguards(unittest.TestCase):
                 }
             }
 
-            # Attempt freezing without overwrite permission
             with self.assertRaises(FileExistsError):
                 freeze_threshold_selection(
                     dummy_summary,
@@ -350,20 +346,17 @@ class TestThresholdFreezingSafeguards(unittest.TestCase):
                     overwrite=False
                 )
 
-            # Confirm contents and hash are strictly unchanged
             with open(temp_path, "r", encoding="utf-8") as f:
                 content_after = f.read()
             self.assertEqual(content_after, initial_content)
             self.assertEqual(compute_file_sha256(temp_path), hash_before)
 
     def test_freeze_threshold_selection_explicit_overwrite(self):
-        """Test 3: Verify explicit overwrite allows writing to a designated temporary destination."""
         with tempfile.TemporaryDirectory() as tmpdir:
             temp_path = Path(tmpdir) / "test_freeze.json"
             temp_oof = Path(tmpdir) / "test_oof.csv"
             pd.DataFrame({"test": [1, 2]}).to_csv(temp_oof, index=False)
 
-            # Initial write
             dummy_summary = {
                 "Model_B2_Macro": {
                     "optimal_f1": {"threshold": 0.08, "f1_score": 0.15, "precision": 0.1, "recall": 0.3},
@@ -375,7 +368,6 @@ class TestThresholdFreezingSafeguards(unittest.TestCase):
             freeze_threshold_selection(dummy_summary, filepath_oof=temp_oof, artifact_path=temp_path, overwrite=False)
             self.assertTrue(temp_path.exists())
 
-            # Explicit overwrite with updated summary
             dummy_summary["Model_B2_Macro"]["optimal_f1"]["threshold"] = 0.09
             res = freeze_threshold_selection(dummy_summary, filepath_oof=temp_oof, artifact_path=temp_path, overwrite=True)
 
@@ -384,18 +376,15 @@ class TestThresholdFreezingSafeguards(unittest.TestCase):
                 loaded = json.load(f)
             self.assertEqual(loaded["selected_thresholds"]["Model_B2_Macro"]["frozen_threshold_f1"], 0.09)
 
-            # Verify repository-level artifact was untouched
             self.assertTrue(ARTIFACT_PATH.exists())
 
     def test_evaluate_untouched_test_set_write_control(self):
-        """Test 4: Verify default writes nothing, explicit flag writes only to temporary directory."""
         if not TEST_FILE.exists() or not ARTIFACT_PATH.exists():
             self.skipTest("Missing test predictions or frozen artifact.")
 
         with tempfile.TemporaryDirectory() as tmpdir:
             temp_out = Path(tmpdir) / "decision_analytics"
 
-            # Default: write_outputs=False -> no files created in temp_out
             evaluate_untouched_test_set(
                 test_filepath=TEST_FILE,
                 frozen_artifact_path=ARTIFACT_PATH,
@@ -404,7 +393,6 @@ class TestThresholdFreezingSafeguards(unittest.TestCase):
             )
             self.assertFalse((temp_out / "test_evaluation_frozen_thresholds.csv").exists())
 
-            # Explicit: write_outputs=True -> files created in temp_out
             df_eval, df_comp = evaluate_untouched_test_set(
                 test_filepath=TEST_FILE,
                 frozen_artifact_path=ARTIFACT_PATH,
@@ -421,7 +409,6 @@ class TestThresholdFreezingSafeguards(unittest.TestCase):
             self.assertEqual(list(df_disk_eval.columns), list(df_eval.columns))
 
     def test_routine_threshold_wrapper_immutability(self):
-        """Test 5: Verify run_threshold_optimization does not recalibrate, freeze, or mutate artifacts."""
         if not ARTIFACT_PATH.exists():
             self.skipTest("Missing frozen threshold artifact.")
 
@@ -439,12 +426,10 @@ class TestThresholdFreezingSafeguards(unittest.TestCase):
             self.assertIn("f1_score", summary[m_name]["optimal_f1"])
             self.assertIn("recall", summary[m_name]["optimal_f1"])
 
-        # Verify artifact hash is strictly untouched
         hash_after = compute_file_sha256(ARTIFACT_PATH)
         self.assertEqual(hash_before, hash_after)
 
     def test_side_effect_remediation_on_repository_files(self):
-        """Test 6: Verify evaluate_untouched_test_set does not mutate repository results."""
         if not TEST_FILE.exists() or not ARTIFACT_PATH.exists():
             self.skipTest("Missing test predictions or frozen artifact.")
 

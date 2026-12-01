@@ -1,9 +1,3 @@
-"""
-Unit tests for dashboard error handling resilience and analytical edge cases.
-Validates defensive loading, boundary values, and exception handling for
-the enterprise siting advisor, policy simulator, and decision threshold analytics.
-"""
-
 import unittest
 from pathlib import Path
 import numpy as np
@@ -14,7 +8,6 @@ from src.decision_analytics.counterfactual_simulator import CounterfactualPolicy
 
 
 class TestDashboardResilience(unittest.TestCase):
-    """Resilience tests for dashboard analytical backends and defensive guards."""
 
     @classmethod
     def setUpClass(cls):
@@ -22,7 +15,6 @@ class TestDashboardResilience(unittest.TestCase):
         cls.simulator = CounterfactualPolicySimulator()
 
     def test_siting_advisor_valid_evaluation(self):
-        """Verify normal execution returns all expected dashboard keys."""
         res = self.advisor.evaluate_entry_opportunity("DEU", "8479", risk_appetite="balanced")
         expected_keys = [
             "country",
@@ -48,25 +40,21 @@ class TestDashboardResilience(unittest.TestCase):
             self.assertIn("direction", top_shap)
 
     def test_siting_advisor_risk_profiles(self):
-        """Verify all three supported risk profiles execute correctly."""
         for profile in ["conservative", "balanced", "aggressive"]:
             res = self.advisor.evaluate_entry_opportunity("USA", "8542", risk_appetite=profile)
             self.assertTrue(res["strategic_tier"].startswith("TIER"))
             self.assertIn("action_code", res)
 
     def test_siting_advisor_unknown_country_raises_value_error(self):
-        """Verify that an unknown country raises ValueError handled by the dashboard banner."""
         with self.assertRaises(ValueError):
             self.advisor.evaluate_entry_opportunity("ZZZ", "8479")
 
     def test_siting_advisor_missing_product_fallback(self):
-        """Verify that a product not in metadata falls back gracefully to default sector/name."""
         res = self.advisor.evaluate_entry_opportunity("JPN", "9999", risk_appetite="balanced")
         self.assertIn("9999", res["product_name"])
         self.assertGreaterEqual(res["calibrated_entry_probability"], 0.0)
 
     def test_simulator_available_countries(self):
-        """Verify simulator returns sorted list of 18 study economies."""
         countries = self.simulator.get_available_countries()
         self.assertIsInstance(countries, list)
         self.assertEqual(len(countries), 18)
@@ -75,7 +63,6 @@ class TestDashboardResilience(unittest.TestCase):
         self.assertIn("USA", countries)
 
     def test_simulator_strategies_execution(self):
-        """Verify all three simulation strategies execute and produce required dashboard keys."""
         strategies = ["smart_specialization", "broad_brush", "distal_leap"]
         for strat in strategies:
             res = self.simulator.simulate_rd_shock("IRL", delta_rd_pct_gdp=0.50, strategy=strat)
@@ -88,25 +75,19 @@ class TestDashboardResilience(unittest.TestCase):
             self.assertFalse(res["details_dataframe"].empty)
 
     def test_simulator_boundary_shocks(self):
-        """Verify zero shock and large shock run without numerical instability."""
-        # Zero shock
         res_zero = self.simulator.simulate_rd_shock("POL", delta_rd_pct_gdp=0.0, strategy="smart_specialization")
         self.assertEqual(res_zero["cost_of_rd_subsidy_m_usd"], 0.0)
         self.assertEqual(res_zero["total_new_entries_induced"], 0)
 
-        # Large shock (+2.0% GDP)
         res_large = self.simulator.simulate_rd_shock("POL", delta_rd_pct_gdp=2.0, strategy="smart_specialization")
         self.assertGreaterEqual(res_large["cost_of_rd_subsidy_m_usd"], 0.0)
         self.assertGreaterEqual(res_large["total_new_entries_induced"], 0)
 
     def test_simulator_unknown_country_raises_value_error(self):
-        """Verify that an unknown country raises ValueError handled by the dashboard banner."""
         with self.assertRaises(ValueError):
             self.simulator.simulate_rd_shock("XYZ", delta_rd_pct_gdp=0.50)
 
     def test_decision_analytics_threshold_calculations(self):
-        """Verify threshold evaluation and confusion matrix metric formulas under extreme cases."""
-        # Case 1: Normal variation
         y_true = np.array([0, 1, 0, 1, 0, 0, 1, 0])
         y_prob = np.array([0.05, 0.25, 0.10, 0.80, 0.02, 0.15, 0.30, 0.08])
         tau = 0.20
@@ -131,7 +112,6 @@ class TestDashboardResilience(unittest.TestCase):
         self.assertEqual(f1, 1.0)
         self.assertEqual(specificity, 1.0)
 
-        # Case 2: Zero positive predictions (high threshold)
         tau_high = 0.99
         y_pred_zero = (y_prob >= tau_high).astype(int)
         tp_z = int(((y_pred_zero == 1) & (y_true == 1)).sum())
@@ -150,7 +130,6 @@ class TestDashboardResilience(unittest.TestCase):
         self.assertEqual(f1_z, 0.0)
 
     def test_safe_data_loading_simulation(self):
-        """Verify that missing files return None without throwing unhandled exceptions."""
         def safe_load_csv(path: Path):
             if path.exists():
                 try:

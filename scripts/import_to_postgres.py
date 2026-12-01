@@ -1,21 +1,3 @@
-"""
-Controlled PostgreSQL Data Importer for the Innovation Ecosystem Analytics project.
-
-This script implements safe, parameterized, transaction-isolated ingestion of the
-nine audited research datasets into the local PostgreSQL database 'innovation_ecosystem'
-within the dedicated 'research' schema.
-
-Key Safeguards:
-1. Pre-ingestion SHA-256 cryptographic hash and record-count verification of all source files.
-2. Strict database and schema validation (rejects any target other than 'innovation_ecosystem.research').
-3. Empty-table precondition check: aborts if any destination table contains existing records.
-4. Topological dependency order (Level 0 anchors -> Level 1 children -> Level 2 document store).
-5. Single atomic transaction: all 2,115 records commit together or roll back completely on any failure.
-6. Parameterized SQL insertions via psycopg2 (zero string interpolation of data).
-7. Credential sanitization in all log and exception outputs.
-8. No automatic execution on import (isolated entry point).
-"""
-
 import os
 import sys
 import json
@@ -49,7 +31,6 @@ DEFAULT_PORT = 5432
 DEFAULT_USER = "postgres"
 DEFAULT_CONNECT_TIMEOUT = 5
 
-# Approved cryptographic hash registry (SHA-256) established in Phase 7.3D.3A
 APPROVED_HASH_REGISTRY: Dict[str, str] = {
     "data/metadata/country_list.csv": "bec0b92fa8fead070fa7bd2f2f3c6ae51dde84249fc01f32a65e2a2d85d56af2",
     "data/metadata/hs4_product_mapping.csv": "6c3282ed311204edaa0ee77d4349be22b89af31c07135e87f25a7d900dd756ed",
@@ -62,7 +43,6 @@ APPROVED_HASH_REGISTRY: Dict[str, str] = {
     "artifacts/threshold_selection.json": "375a37f5ff03d6429689b2053e0eb55b30865961e71c85e9ea9b122042dee998",
 }
 
-# Approved record count expectations
 EXPECTED_COUNTS: Dict[str, int] = {
     "country_metadata": 18,
     "product_mapping": 324,
@@ -75,9 +55,7 @@ EXPECTED_COUNTS: Dict[str, int] = {
     "frozen_threshold_artifacts": 1,
 }
 
-# Topological dependency order for controlled insertion
 TOPOLOGICAL_IMPORT_ORDER: List[Tuple[str, str, str]] = [
-    # (dataset_key, source_rel_path, target_table_name)
     ("country_metadata", "data/metadata/country_list.csv", "country_metadata"),
     ("product_mapping", "data/metadata/hs4_product_mapping.csv", "product_mapping"),
     ("sector_distribution", "results/robustness/sector_entry_distribution.csv", "sector_distribution"),
@@ -89,7 +67,6 @@ TOPOLOGICAL_IMPORT_ORDER: List[Tuple[str, str, str]] = [
     ("frozen_threshold_artifacts", "artifacts/threshold_selection.json", "frozen_threshold_artifacts"),
 ]
 
-# Exact 18 uppercase ISO3 columns for DTW distance matrix
 DTW_ISO3_COLUMNS: List[str] = [
     "BRA", "CHN", "CZE", "DEU", "FRA", "GBR", "IND", "IRL", "ISR",
     "JPN", "KOR", "MEX", "MYS", "NLD", "POL", "SGP", "TUR", "USA",
@@ -97,22 +74,18 @@ DTW_ISO3_COLUMNS: List[str] = [
 
 
 class SourceIntegrityError(Exception):
-    """Raised when source files are missing, hashes mismatch, or counts differ."""
     pass
 
 
 class DatabasePreconditionError(Exception):
-    """Raised when destination database, schema, or empty-table preconditions fail."""
     pass
 
 
 class ImportExecutionError(Exception):
-    """Raised when data transformation, insertion, or verification fails."""
     pass
 
 
 def compute_sha256(filepath: Union[str, Path]) -> str:
-    """Calculate the SHA-256 hash of a file reading in binary chunks."""
     h = hashlib.sha256()
     with open(filepath, "rb") as f:
         while chunk := f.read(65536):
@@ -121,7 +94,6 @@ def compute_sha256(filepath: Union[str, Path]) -> str:
 
 
 def sanitize_error_message(message: str, password: Optional[str] = None) -> str:
-    """Strip password and sensitive connection details from error strings."""
     sanitized = message
     if password:
         sanitized = sanitized.replace(password, "********")
@@ -129,11 +101,6 @@ def sanitize_error_message(message: str, password: Optional[str] = None) -> str:
 
 
 def verify_source_integrity(base_dir: Union[str, Path] = ".") -> Dict[str, Any]:
-    """
-    Verify existence, cryptographic SHA-256 hash, and record counts for all 9 sources.
-    Returns a dictionary of validated source data objects.
-    Raises SourceIntegrityError if any check fails.
-    """
     base_path = Path(base_dir)
     loaded_sources: Dict[str, Any] = {}
 
@@ -155,7 +122,6 @@ def verify_source_integrity(base_dir: Union[str, Path] = ".") -> Dict[str, Any]:
             logger.error(msg)
             raise SourceIntegrityError(msg)
 
-    # Load and validate record counts
     for dataset_key, rel_path, _ in TOPOLOGICAL_IMPORT_ORDER:
         full_path = base_path / rel_path
         expected_n = EXPECTED_COUNTS[dataset_key]
@@ -182,10 +148,6 @@ def verify_source_integrity(base_dir: Union[str, Path] = ".") -> Dict[str, Any]:
 
 
 def verify_empty_precondition(cursor: Any, schema: str = DEFAULT_SCHEMA) -> None:
-    """
-    Assert that all nine destination tables in the target schema are completely empty.
-    Raises DatabasePreconditionError if any table contains existing rows.
-    """
     logger.info("Verifying empty-table precondition across '%s' schema tables", schema)
     non_empty_tables = []
 
@@ -209,10 +171,6 @@ def verify_empty_precondition(cursor: Any, schema: str = DEFAULT_SCHEMA) -> None
 
 
 def prepare_dataset_payload(dataset_key: str, data: Any) -> Tuple[List[str], List[Tuple[Any, ...]]]:
-    """
-    Prepare strongly-typed column lists and row tuples for parameterized insertion.
-    Strictly preserves precision, casing, and relational contracts.
-    """
     if dataset_key == "country_metadata":
         cols = ["iso3", "country", "reporter_code", "region", "economic_group", "sample_status", "notes"]
         rows = [
@@ -312,7 +270,6 @@ def prepare_dataset_payload(dataset_key: str, data: Any) -> Tuple[List[str], Lis
         return cols, rows
 
     elif dataset_key == "dtw_distance_matrix":
-        # First column is country_iso3, followed by 18 double-quoted uppercase ISO3 columns
         cols = ["country_iso3"] + [f'"{iso3}"' for iso3 in DTW_ISO3_COLUMNS]
         rows = []
         for _, row in data.iterrows():
@@ -382,16 +339,11 @@ def prepare_dataset_payload(dataset_key: str, data: Any) -> Tuple[List[str], Lis
 
 
 def insert_dataset(cursor: Any, schema: str, table_name: str, cols: List[str], rows: List[Tuple[Any, ...]]) -> int:
-    """
-    Perform parameterized insertion into the specified schema.table using execute_values or executemany.
-    Returns the count of inserted rows.
-    """
     col_str = ", ".join(cols)
     placeholders = ", ".join(["%s"] * len(cols))
     insert_sql = f"INSERT INTO {schema}.{table_name} ({col_str}) VALUES ({placeholders});"
 
     if execute_values is not None and hasattr(cursor, "mogrify") and len(rows) > 1:
-        # Use execute_values for efficient batch insertion
         query = f"INSERT INTO {schema}.{table_name} ({col_str}) VALUES %s;"
         execute_values(cursor, query, rows)
     else:
@@ -411,7 +363,6 @@ def run_import(
     password: Optional[str] = None,
     dry_run: bool = False,
 ) -> Dict[str, int]:
-    """Execute one-time atomic ingestion of all 9 datasets into innovation_ecosystem.research."""
     if schema != DEFAULT_SCHEMA:
         raise DatabasePreconditionError(
             f"Unauthorized target schema '{schema}'. Ingestion is strictly restricted to '{DEFAULT_SCHEMA}'."
@@ -463,7 +414,6 @@ def run_import(
         conn.autocommit = False
         cursor = conn.cursor()
         try:
-            # Set search path explicitly for transaction isolation
             cursor.execute(f"SET LOCAL search_path TO {schema}, public;")
 
             verify_empty_precondition(cursor, schema=schema)
@@ -509,7 +459,6 @@ def run_import(
 
 
 def main():
-    """Command-line entry point for controlled execution."""
     import argparse
 
     parser = argparse.ArgumentParser(description="Controlled PostgreSQL Data Importer for Innovation Ecosystem Analytics")

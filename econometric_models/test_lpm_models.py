@@ -20,25 +20,21 @@ clusters = df["country"].values
 core_vars = ["density", "rd", "inter", "log_gdp", "openness"]
 X_base = sm.add_constant(df[core_vars])
 
-# 1. LPM 1: Pooled Macro (comparable to Logit B2)
 print("Fitting LPM 1 (Pooled Macro)...")
 lpm1 = sm.OLS(y, X_base).fit(cov_type="cluster", cov_kwds={"groups": clusters})
 
-# 2. LPM 2: Product FE + Year FE (comparable to Logit B3)
 print("Fitting LPM 2 (Product + Year FE)...")
 prod_dummies = pd.get_dummies(df["product_code"], prefix="prod", drop_first=True, dtype=float)
 yr_dummies = pd.get_dummies(df["year"], prefix="yr", drop_first=True, dtype=float)
 X_lpm2 = pd.concat([X_base, prod_dummies, yr_dummies], axis=1)
 lpm2 = sm.OLS(y, X_lpm2).fit(cov_type="cluster", cov_kwds={"groups": clusters})
 
-# 3. LPM 3: Country FE + Product FE + Year FE (Three-Way FE)
 print("Fitting LPM 3 (Country + Product + Year FE)...")
 cntry_dummies = pd.get_dummies(df["country"], prefix="cntry", drop_first=True, dtype=float)
 X_lpm3 = pd.concat([df[core_vars], cntry_dummies, prod_dummies, yr_dummies], axis=1)
 X_lpm3 = sm.add_constant(X_lpm3)
 lpm3 = sm.OLS(y, X_lpm3).fit(cov_type="cluster", cov_kwds={"groups": clusters})
 
-# 4. LPM 4: Country FE + Year FE
 print("Fitting LPM 4 (Country + Year FE)...")
 X_lpm4 = pd.concat([df[core_vars], cntry_dummies, yr_dummies], axis=1)
 X_lpm4 = sm.add_constant(X_lpm4)

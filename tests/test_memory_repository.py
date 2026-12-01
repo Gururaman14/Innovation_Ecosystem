@@ -1,5 +1,3 @@
-"""Isolated unit tests for InMemoryDataRepository backend."""
-
 import copy
 import unittest
 import pandas as pd
@@ -11,10 +9,8 @@ from src.decision_analytics.counterfactual_simulator import CounterfactualPolicy
 
 
 class TestInMemoryDataRepository(unittest.TestCase):
-    """Test suite for the InMemoryDataRepository backend."""
 
     def setUp(self):
-        # Synthetic fixture DataFrames
         self.df_grav = pd.DataFrame({
             "country": ["USA", "DEU", "USA", "JPN"],
             "year": [2020, 2020, 2024, 2024],
@@ -195,7 +191,7 @@ class TestInMemoryDataRepository(unittest.TestCase):
             repo.get_frozen_thresholds()
 
     def test_non_dict_thresholds_raises_value_error(self):
-        repo = InMemoryDataRepository(frozen_thresholds=["not", "a", "dict"])  # type: ignore
+        repo = InMemoryDataRepository(frozen_thresholds=["not", "a", "dict"])
         with self.assertRaises(ValueError) as ctx:
             repo.get_frozen_thresholds()
         self.assertIn("must be a dict", str(ctx.exception))
@@ -271,13 +267,10 @@ class TestInMemoryDataRepository(unittest.TestCase):
         self.assertEqual(sim.repo, repo)
         self.assertEqual(len(sim.df_2024), 2)
 
-        # Simulator mutates df_grav internally during initialization;
-        # verify that repo's internal stored gravity panel was NOT corrupted!
         fresh_grav = repo.get_gravity_panel(year=2020)
         self.assertEqual(len(fresh_grav), 2)
         self.assertEqual(fresh_grav["rd_expenditure_lag2"].iloc[0], 2.5)
 
-    # 23. Dict constructor hydration
     def test_dict_constructor_hydration(self):
         data_map = {
             "gravity_panel": self.df_grav,

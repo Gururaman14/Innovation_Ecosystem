@@ -1,9 +1,3 @@
-"""
-Decision Analytics view for the Innovation Ecosystem Intelligence dashboard.
-Presents official holdout evaluation under frozen thresholds, methodological audit
-comparisons, and an interactive decision threshold simulation tool.
-"""
-
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -16,21 +10,6 @@ logger = get_logger("dashboard")
 
 
 def render_decision_analytics(df_preds, df_eval, df_audit, frozen_json):
-    """
-    Render the Decision Analytics view.
-
-    Parameters
-    ----------
-    df_preds : pd.DataFrame or None
-        Holdout prediction dataset containing ground-truth 'actual_entry'
-        and model prediction columns.
-    df_eval : pd.DataFrame or None
-        Official frozen-threshold holdout evaluation metrics.
-    df_audit : pd.DataFrame or None
-        Methodological audit comparing test-tuned vs frozen thresholds.
-    frozen_json : dict or None
-        Parsed threshold selection JSON artifact containing metadata and selected thresholds.
-    """
     page_header(
         "Model evaluation",
         "How should a rare entry event be identified?",

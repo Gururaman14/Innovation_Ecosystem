@@ -1,9 +1,3 @@
-"""
-Overview view for the Innovation Ecosystem Intelligence dashboard.
-Presents high-level research questions, estimation sample metrics,
-analytical layers, and core empirical takeaways.
-"""
-
 import streamlit as st
 
 from dashboard.components import page_header, section_header, stat_card
@@ -11,7 +5,6 @@ from dashboard.styles import LINE
 
 
 def render_overview():
-    """Render the Research Overview view."""
     page_header(
         "Research overview",
         "Understanding how economies build technological capability",

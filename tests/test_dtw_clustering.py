@@ -99,14 +99,12 @@ class TestDTWDecouplingAndSafeguards(unittest.TestCase):
             tmp_csv = Path(tmp_dir) / "secondary.csv"
             df_secondary.to_csv(tmp_csv, index=False)
 
-            # 1. df takes precedence over repository and filepath
             tensor, countries, _ = build_trajectory_tensor(
                 df=df_primary, repository=mock_repo, filepath=tmp_csv
             )
             self.assertEqual(countries, ["CTA", "CTB", "CTC", "CTD"])
             mock_repo.get_gravity_panel.assert_not_called()
 
-            # 2. repository takes precedence over filepath
             mock_repo.reset_mock()
             mock_repo.get_gravity_panel.return_value = df_primary
             tensor, countries, _ = build_trajectory_tensor(
@@ -119,7 +117,6 @@ class TestDTWDecouplingAndSafeguards(unittest.TestCase):
         df_synthetic = self._create_synthetic_panel()
         tensor, countries, _ = build_trajectory_tensor(df=df_synthetic)
 
-        # Record mtime of frozen distance matrix if it exists
         dist_path = TRAJECTORIES_DIR / "dtw_distance_matrix.csv"
         mtime_before = dist_path.stat().st_mtime if dist_path.exists() else None
 

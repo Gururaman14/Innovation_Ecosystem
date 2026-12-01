@@ -1,11 +1,6 @@
-from typing import Optional
 import streamlit as st
 
-from src.storage import (
-    create_repository, get_storage_backend_name,
-    is_data_repository_connection_error, is_data_repository_error,
-)
-from src.storage.interface import DataRepository
+from src.storage import create_repository, get_storage_backend_name, is_data_repository_connection_error, is_data_repository_error
 from src.utils.logger import get_logger
 from dashboard.styles import apply_custom_styles
 from dashboard.data_loader import load_cached_data
@@ -18,11 +13,7 @@ from dashboard.views.decision_analytics import render_decision_analytics
 logger = get_logger("dashboard")
 
 
-def resolve_dashboard_repository(backend: Optional[str] = None) -> Optional[DataRepository]:
-    """
-    Resolve and return the explicitly configured DataRepository backend once per run.
-    Stops execution safely on invalid backend configuration without falling back.
-    """
+def resolve_dashboard_repository(backend=None):
     try:
         backend_name = get_storage_backend_name(backend)
         repo = create_repository(backend=backend_name)
@@ -38,11 +29,7 @@ def resolve_dashboard_repository(backend: Optional[str] = None) -> Optional[Data
         return None
 
 
-def load_dashboard_datasets(repo: DataRepository):
-    """
-    Load cached dashboard datasets from the selected repository, failing explicitly
-    and safely without credentials if the PostgreSQL backend is unavailable.
-    """
+def load_dashboard_datasets(repo):
     try:
         return load_cached_data(_repository=repo)
     except Exception as exc:
@@ -66,8 +53,7 @@ def load_dashboard_datasets(repo: DataRepository):
         raise
 
 
-def dispatch_view(nav_choice: str, repo: DataRepository, df_dist, df_dtw, df_preds, df_eval, df_audit, frozen_json):
-    """Route active navigation choice to the corresponding view using the shared repository."""
+def dispatch_view(nav_choice, repo, df_dist, df_dtw, df_preds, df_eval, df_audit, frozen_json):
     if nav_choice == "Overview":
         render_overview()
     elif nav_choice == "Enterprise Siting":
@@ -81,7 +67,6 @@ def dispatch_view(nav_choice: str, repo: DataRepository, df_dist, df_dtw, df_pre
 
 
 def main():
-    """Run the Streamlit dashboard entrypoint."""
     st.set_page_config(
         page_title="Innovation Ecosystem Intelligence",
         page_icon=None,

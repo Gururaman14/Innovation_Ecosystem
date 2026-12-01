@@ -1,13 +1,3 @@
-"""
-Generate Publication-Quality Figures for Week 1 Threshold Optimization & Leakage Audit.
-
-Outputs:
-1. results/figures/figure_pr_f1_vs_threshold.png
-2. results/figures/figure_test_roc_pr_curves.png
-3. results/figures/figure_confusion_matrices_frozen.png
-4. results/figures/figure_fold_threshold_stability.png
-"""
-
 import json
 import os
 from pathlib import Path
@@ -49,7 +39,6 @@ def set_plot_style():
 
 
 def generate_figure_pr_f1_vs_threshold():
-    """Figure 1: Metric curves (Precision, Recall, F1, F2) vs Decision Threshold on Training OOF."""
     if not OOF_FILE.exists() or not FROZEN_FILE.exists():
         print(f"Skipping Figure 1: Missing {OOF_FILE} or {FROZEN_FILE}")
         return
@@ -97,14 +86,12 @@ def generate_figure_pr_f1_vs_threshold():
         ax.plot(thresholds, f1s, label='F1-Score (Balanced)', color='#ff7f0e', lw=2.5)
         ax.plot(thresholds, f2s, label='F2-Score (Recall-Weighted)', color='#9467bd', lw=2, linestyle='-.')
 
-        # Get frozen thresholds
         frozen_m = frozen_data['selected_thresholds'].get(m_key, {})
         tau_f1 = frozen_m.get('frozen_threshold_f1', 0.1)
         f1_val = frozen_m.get('training_oof_f1', 0.0)
         tau_f2 = frozen_m.get('frozen_threshold_f2', 0.05)
         f2_val = frozen_m.get('training_oof_f2', 0.0)
 
-        # Plot vertical markers
         ax.axvline(tau_f1, color='#d62728', linestyle='--', lw=1.8,
                    label=f'Frozen Max F1: tau={tau_f1:.4f} (F1={f1_val:.3f})')
         ax.axvline(tau_f2, color='#8c564b', linestyle=':', lw=1.8,
@@ -126,7 +113,6 @@ def generate_figure_pr_f1_vs_threshold():
 
 
 def generate_figure_test_roc_pr_curves():
-    """Figure 2: Untouched Chronological Test (2019-2024) ROC and Precision-Recall Curves."""
     if not TEST_FILE.exists() or not FROZEN_FILE.exists():
         print(f"Skipping Figure 2: Missing {TEST_FILE} or {FROZEN_FILE}")
         return
@@ -147,7 +133,6 @@ def generate_figure_test_roc_pr_curves():
 
     fig, axes = plt.subplots(1, 2, figsize=(16, 7), dpi=300)
 
-    # Panel A: ROC Curves
     ax_roc = axes[0]
     for m_key, prob_col, m_label, color, ls in models:
         y_prob = df_test[prob_col].values
@@ -156,7 +141,6 @@ def generate_figure_test_roc_pr_curves():
         ax_roc.plot(fpr, tpr, color=color, linestyle=ls, lw=2.2,
                     label=f'{m_label} (ROC-AUC = {roc_score:.4f})')
 
-        # Operating points at frozen thresholds
         frozen_m = frozen_data['selected_thresholds'].get(m_key, {})
         tau_f1 = frozen_m.get('frozen_threshold_f1', 0.1)
         pred_f1 = (y_prob >= tau_f1).astype(int)
@@ -176,7 +160,6 @@ def generate_figure_test_roc_pr_curves():
     ax_roc.set_ylim(-0.02, 1.02)
     ax_roc.legend(loc='lower right', framealpha=0.95)
 
-    # Panel B: Precision-Recall Curves
     ax_pr = axes[1]
     for m_key, prob_col, m_label, color, ls in models:
         y_prob = df_test[prob_col].values
@@ -185,7 +168,6 @@ def generate_figure_test_roc_pr_curves():
         ax_pr.plot(recall, precision, color=color, linestyle=ls, lw=2.2,
                    label=f'{m_label} (PR-AUC = {pr_score:.4f})')
 
-        # Operating point
         frozen_m = frozen_data['selected_thresholds'].get(m_key, {})
         tau_f1 = frozen_m.get('frozen_threshold_f1', 0.1)
         pred_f1 = (y_prob >= tau_f1).astype(int)
@@ -214,7 +196,6 @@ def generate_figure_test_roc_pr_curves():
 
 
 def generate_figure_confusion_matrices_frozen():
-    """Figure 3: Confusion Matrices for Models B2, B4, B6, B7 under Frozen F1 and F2 Thresholds."""
     if not TEST_FILE.exists() or not FROZEN_FILE.exists():
         print(f"Skipping Figure 3: Missing {TEST_FILE} or {FROZEN_FILE}")
         return
@@ -284,7 +265,6 @@ def generate_figure_confusion_matrices_frozen():
 
 
 def generate_figure_fold_threshold_stability():
-    """Figure 4: Threshold Stability Across Chronological Expanding Folds."""
     if not STABILITY_FILE.exists():
         print(f"Skipping Figure 4: Missing {STABILITY_FILE}")
         return
@@ -305,7 +285,6 @@ def generate_figure_fold_threshold_stability():
     colors = ['#1f77b4', '#2ca02c', '#d62728', '#9467bd']
     labels = ['B2 Macro', 'B4 Firth', 'B6 Elastic Net', 'B7 XGBoost']
 
-    # Panel A: Optimal Thresholds Across Folds
     ax_a = axes[0]
     for i, (m, col, lbl) in enumerate(zip(models, colors, labels)):
         sub = df_stab[df_stab['Model'] == m]
@@ -319,7 +298,6 @@ def generate_figure_fold_threshold_stability():
     ax_a.legend(loc='upper right')
     ax_a.grid(True, linestyle='--', alpha=0.4, axis='y')
 
-    # Panel B: Threshold Variance and Event Sparsity Justification
     ax_b = axes[1]
     summary_rows = []
     for m, col, lbl in zip(models, colors, labels):

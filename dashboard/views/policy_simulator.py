@@ -1,17 +1,9 @@
-"""
-R&D Policy Simulator view for the Innovation Ecosystem Intelligence dashboard.
-Provides counterfactual scenario analysis across smart specialisation, broad-based
-subsidies, and distal high-tech entry strategies under hypothetical R&D shocks.
-"""
-
-from typing import Optional
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 
 from src.storage import is_data_repository_error, is_layer_a_excluded_error
 from src.storage.filesystem import FileSystemDataRepository
-from src.storage.interface import DataRepository
 from src.decision_analytics.counterfactual_simulator import CounterfactualPolicySimulator
 from dashboard.components import page_header, section_header, show_table, style_figure
 from dashboard.styles import BLUE, GREEN
@@ -20,8 +12,7 @@ from src.utils.logger import get_logger
 logger = get_logger("dashboard")
 
 
-def render_policy_simulator(repository: Optional[DataRepository] = None):
-    """Render the R&D Policy Simulator Counterfactual Exploration view."""
+def render_policy_simulator(repository=None):
     page_header(
         "Scenario exploration",
         "What could different R&D strategies imply?",

@@ -1,7 +1,3 @@
-"""
-Automated unit tests for decision analytics, threshold optimization, and site selection advisor.
-"""
-
 import unittest
 import numpy as np
 from src.decision_analytics.threshold_optimizer import evaluate_threshold_grid
@@ -17,10 +13,8 @@ class TestDecisionAnalytics(unittest.TestCase):
         y_prob = np.random.uniform(0.01, 0.20, 500)
         grid = evaluate_threshold_grid(y_true, y_prob, thresholds=np.linspace(0.02, 0.15, 10))
         self.assertEqual(len(grid), 10)
-        # Recall must be non-increasing with threshold
         recalls = grid['recall'].values
         self.assertTrue(np.all(np.diff(recalls) <= 1e-6))
-        # Specificity must be non-decreasing with threshold
         specificities = grid['specificity'].values
         self.assertTrue(np.all(np.diff(specificities) >= -1e-6))
 
@@ -52,4 +46,3 @@ class TestDecisionAnalytics(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

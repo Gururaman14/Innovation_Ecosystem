@@ -1,5 +1,3 @@
-"""Isolated unit tests for PostgreSQLDataRepository (mocked connections, zero live DB)."""
-
 import json
 import os
 import unittest
@@ -11,7 +9,6 @@ from src.storage.postgresql import DataRepositoryConnectionError, PostgreSQLData
 
 
 class MockCursor:
-    """Mock DB-API 2.0 cursor for testing query execution and parameter binding."""
 
     def __init__(self, response_map=None, default_error=None):
         self.executed_queries = []
@@ -27,7 +24,6 @@ class MockCursor:
         if self.default_error:
             raise self.default_error
 
-        # Check for specific response based on query substring
         matched = False
         for pattern, (desc, rows) in self.response_map.items():
             if pattern.lower() in query.lower():
@@ -48,7 +44,6 @@ class MockCursor:
 
 
 class MockConnection:
-    """Mock DB-API 2.0 connection."""
 
     def __init__(self, cursor_instance=None):
         self.cursor_instance = cursor_instance or MockCursor()
@@ -62,10 +57,8 @@ class MockConnection:
 
 
 class TestPostgreSQLDataRepository(unittest.TestCase):
-    """Test suite for PostgreSQLDataRepository backend."""
 
     def setUp(self):
-        # Sample response maps for analytical tables
         self.sample_responses = {
             "sector_distribution": (
                 ["sector", "Total_Obs", "Entry_Events", "Entry_Rate_Pct", "Mean_Density"],

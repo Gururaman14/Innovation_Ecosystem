@@ -1,9 +1,3 @@
-"""
-Isolated, hermetic test suite for Phase 7.3E.2 dashboard backend selection,
-cache isolation, error propagation, repository injection, Layer A limitations,
-and credential safety. Uses mocks and synthetic fixtures only (zero live PostgreSQL).
-"""
-
 import json
 import logging
 import os
@@ -23,7 +17,6 @@ from dashboard.views.siting import render_enterprise_siting
 
 
 def _build_synthetic_pg_responses():
-    """Return minimal valid DB-API response tuples for mocked PostgreSQLDataRepository."""
     return {
         "sector_distribution": (
             ["sector", "Total_Obs", "Entry_Events", "Entry_Rate_Pct", "Mean_Density"],
@@ -124,7 +117,6 @@ class _MockConn:
 
 
 class TestBackendFactory(unittest.TestCase):
-    """Verify explicit storage backend selection and lazy PostgreSQL import."""
 
     def test_unset_env_defaults_to_filesystem(self):
         with patch.dict(os.environ, {}, clear=True):
@@ -190,7 +182,6 @@ class TestBackendFactory(unittest.TestCase):
 
 
 class TestCacheIsolation(unittest.TestCase):
-    """Verify Streamlit cache isolation across backends and credential exclusion."""
 
     def setUp(self):
         load_cached_data.clear()
@@ -235,7 +226,6 @@ class TestCacheIsolation(unittest.TestCase):
             with patch.dict(os.environ, {"INNOVATION_STORAGE_BACKEND": "postgresql"}, clear=True):
                 pg_res = load_cached_data()
 
-        # Filesystem has 7 sectors, 1713 predictions; mocked PostgreSQL has 1 row each
         self.assertGreater(len(fs_res[0]), 1)
         self.assertEqual(len(pg_res[0]), 1)
         self.assertEqual(pg_res[6]["artifact_metadata"]["validation_data_sha256"], "pg_sha")
@@ -264,7 +254,6 @@ class TestCacheIsolation(unittest.TestCase):
 
 
 class TestErrorPropagationAndCredentialSafety(unittest.TestCase):
-    """Verify DB errors propagate uncaching without filesystem fallback or password leaks."""
 
     def setUp(self):
         load_cached_data.clear()
@@ -290,7 +279,6 @@ class TestErrorPropagationAndCredentialSafety(unittest.TestCase):
             self.assertNotIn(secret, str(ctx.exception))
             self.assertIn("********", str(ctx.exception))
 
-            # Recover connection: failed call must NOT have been cached
             should_fail = False
             res = load_cached_data(_repository=pg_repo)
             self.assertIsNotNone(res[0])
@@ -366,7 +354,6 @@ class TestErrorPropagationAndCredentialSafety(unittest.TestCase):
 
 
 class TestRepositoryInjectionAndLayerALimitation(unittest.TestCase):
-    """Verify view injection and explicit Layer A exclusion messages under PostgreSQL."""
 
     def test_dispatch_view_passes_selected_repository_to_siting_and_simulator(self):
         pg_repo = PostgreSQLDataRepository(connect_fn=lambda: _MockConn(_build_synthetic_pg_responses()))
@@ -420,14 +407,12 @@ class TestRepositoryInjectionAndLayerALimitation(unittest.TestCase):
         pg_provisioned_repo = PostgreSQLDataRepository(has_gravity_panel=True)
         fs_repo = FileSystemDataRepository()
 
-        # 1. Exact PostgreSQL Layer A exclusion error -> True
         layer_a_err = FileNotFoundError(
             "Required dataset 'gravity_panel' (table 'research.layer_a_gravity_panel') "
             "is not provisioned in the initial PostgreSQL mirror."
         )
         self.assertTrue(is_layer_a_excluded_error(pg_repo, layer_a_err))
 
-        # 2. Missing unrelated PostgreSQL relations -> False even with has_gravity_panel=False
         missing_sector = FileNotFoundError(
             "Required table 'research.sector_distribution' does not exist in schema 'research'."
         )
@@ -437,10 +422,8 @@ class TestRepositoryInjectionAndLayerALimitation(unittest.TestCase):
         self.assertFalse(is_layer_a_excluded_error(pg_repo, missing_sector))
         self.assertFalse(is_layer_a_excluded_error(pg_repo, missing_dtw))
 
-        # 3. Generic FileNotFoundError -> False
         self.assertFalse(is_layer_a_excluded_error(pg_repo, FileNotFoundError("generic missing file")))
 
-        # 4. Provisioned PostgreSQL or Filesystem -> False
         self.assertFalse(is_layer_a_excluded_error(pg_provisioned_repo, layer_a_err))
         self.assertFalse(is_layer_a_excluded_error(fs_repo, layer_a_err))
 

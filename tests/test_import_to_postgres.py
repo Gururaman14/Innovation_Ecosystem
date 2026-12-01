@@ -1,5 +1,3 @@
-"""Isolated unit tests for the controlled PostgreSQL data importer."""
-
 import json
 import tempfile
 import unittest
@@ -15,7 +13,6 @@ from scripts.import_to_postgres import (
 
 
 class MockCursor:
-    """Mock DB-API 2.0 cursor for isolated unit testing."""
 
     def __init__(self, count_responses=None, default_error=None, connection=None):
         self.executed_queries = []
@@ -37,7 +34,6 @@ class MockCursor:
         if self.default_error:
             raise self.default_error
 
-        # Determine count for fetchone if this is a count query
         if "count(*)" in query.lower():
             table_name = None
             for _, _, tbl in TOPOLOGICAL_IMPORT_ORDER:
@@ -47,7 +43,6 @@ class MockCursor:
             if table_name:
                 self._table_query_count[table_name] = self._table_query_count.get(table_name, 0) + 1
                 query_idx = self._table_query_count[table_name]
-                # Response can be a single int or a list [pre_check_val, post_check_val]
                 val = self.count_responses.get(table_name, 0)
                 if isinstance(val, list):
                     idx = min(query_idx - 1, len(val) - 1)
@@ -72,7 +67,6 @@ class MockCursor:
 
 
 class MockConnection:
-    """Mock DB-API 2.0 connection tracking transactions and cursor lifecycles."""
 
     def __init__(self, cursor: MockCursor):
         self.cursor_obj = cursor

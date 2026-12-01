@@ -1,8 +1,3 @@
-"""
-Theme and custom CSS styling for the Innovation Ecosystem Intelligence dashboard.
-Provides color constants and DOM style injection.
-"""
-
 import streamlit as st
 
 BG = "#F6F5F1"
@@ -16,7 +11,6 @@ AMBER = "#B88A4A"
 
 
 def get_custom_css() -> str:
-    """Return the complete custom CSS styling template verbatim."""
     return f"""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
@@ -246,7 +240,6 @@ def get_custom_css() -> str:
         font-size: .76rem;
         line-height: 1.55;
     }}
-
 
 
     .stButton button,
@@ -493,7 +486,7 @@ def get_custom_css() -> str:
         opacity: 1 !important;
     }}
 
- 
+
   [data-testid="stIconMaterial"] {{
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
@@ -507,5 +500,4 @@ def get_custom_css() -> str:
 
 
 def apply_custom_styles() -> None:
-    """Inject custom CSS theme into the Streamlit document."""
     st.markdown(get_custom_css(), unsafe_allow_html=True)

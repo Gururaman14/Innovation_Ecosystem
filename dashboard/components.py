@@ -1,8 +1,3 @@
-"""
-Reusable presentation components for the Innovation Ecosystem Intelligence dashboard.
-Provides standardized typography, stat cards, research table formatting, and Plotly styling.
-"""
-
 import streamlit as st
 
 from dashboard.styles import BG

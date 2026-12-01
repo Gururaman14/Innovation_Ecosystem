@@ -1,17 +1,9 @@
-"""
-Enterprise Siting view for the Innovation Ecosystem Intelligence dashboard.
-Provides decision support for high-technology product expansion, risk profiling,
-and SHAP driver ranking analysis.
-"""
-
-from typing import Optional
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 
 from src.decision_analytics.siting_advisor import HighTechSitingAdvisor
 from src.storage import is_data_repository_error, is_layer_a_excluded_error
-from src.storage.interface import DataRepository
 from dashboard.components import page_header, section_header, style_figure
 from dashboard.styles import AMBER, BLUE, GREEN, INK, LINE, MUTED
 from src.utils.logger import get_logger
@@ -19,8 +11,7 @@ from src.utils.logger import get_logger
 logger = get_logger("dashboard")
 
 
-def render_enterprise_siting(repository: Optional[DataRepository] = None):
-    """Render the Enterprise Siting Decision Support view."""
+def render_enterprise_siting(repository=None):
     page_header(
         "Decision support",
         "Where might a high-technology opportunity exist?",

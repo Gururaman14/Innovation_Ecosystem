@@ -1,4 +1,3 @@
-
 import sys
 import time
 import argparse
@@ -58,7 +57,6 @@ def run_stage_decision_analytics():
     logger.info("Stage 3 started: Decision Analytics & Enterprise Risk Optimization (read-only evaluation)")
     t0 = time.perf_counter()
     try:
-        # Evaluates existing frozen research thresholds in read-only mode without recalibration or disk mutation
         summary = run_threshold_optimization(recalibrate=False)
         print("  [THRESHOLDS] Evaluated test set (N=1,713, 76 entry events)")
         for name, res in summary.items():
@@ -146,7 +144,6 @@ Execution Modes:
     )
     args = parser.parse_args(argv)
 
-    # Validate mutually exclusive / conflicting options
     if args.validate:
         if args.all:
             parser.error("Cannot combine --validate (read-only) with --all (output-generating full reproduction).")
@@ -156,14 +153,12 @@ Execution Modes:
     if args.all and args.stage is not None and args.stage != "all":
         parser.error(f"Cannot combine --all with an individual --stage {args.stage}. Select either --all or --stage <name>.")
 
-    # Safe default: if no execution mode is specified, display help and exit safely
     if not args.validate and not args.all and args.stage is None:
         parser.print_help()
         print("\n  [SAFE DEFAULT] No execution stage selected. Exiting safely with zero side effects.")
         print("  Use '--validate' for read-only validation, '--stage <name>' for a single stage, or '--all' for full reproduction.")
         return 0
 
-    # Composite read-only validation sequence
     if args.validate:
         start = time.perf_counter()
         logger.info("Composite validation sequence initiated (contracts -> decision-analytics -> tests)")
@@ -184,7 +179,6 @@ Execution Modes:
         logger.info("Composite validation completed successfully in %.2fs", total_time)
         return 0
 
-    # Standard pipeline execution (individual stage or full reproduction)
     stage = "all" if args.all else args.stage
     start = time.perf_counter()
 

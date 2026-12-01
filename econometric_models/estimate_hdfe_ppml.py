@@ -18,7 +18,6 @@ sub['openness'] = sub['trade_openness_lag2']
 sub['inter'] = sub['density'] * sub['rd']
 sub['cp_pair'] = sub['country'] + '_' + sub['product_code'].astype(str)
 
-# Complete separation drop
 pair_totals = sub.groupby('cp_pair')['export_value_usd'].sum()
 valid_pairs = set(pair_totals[pair_totals > 0].index)
 sub_clean = sub[sub['cp_pair'].isin(valid_pairs)].copy().reset_index(drop=True)
@@ -35,7 +34,6 @@ n_pairs = len(pair_uniques)
 n_years = len(year_uniques)
 n_vars = len(X_vars)
 
-# Design matrix
 row_ind_p = np.arange(n_obs)
 col_ind_p = pair_codes
 D_pair = sp.csr_matrix((np.ones(n_obs), (row_ind_p, col_ind_p)), shape=(n_obs, n_pairs))
@@ -47,7 +45,6 @@ D_year = sp.csr_matrix((np.ones(valid_y.sum()), (row_ind_y[valid_y], col_ind_y[v
 
 M = sp.hstack([sp.csr_matrix(X_mat), D_pair, D_year], format='csr')
 
-# Initial eta
 eta = np.log(np.maximum(y, 1.0))
 
 print("Starting IRLS loop for PPML with Country-Product FE + Year FE...")
@@ -59,24 +56,23 @@ for it in range(max_iter):
     t0 = time.time()
     eta = np.clip(eta, -20, 25)
     mu = np.exp(eta)
-    
-    # Deviance
+
     dev = 2.0 * np.sum(np.where(y > 0, y * np.log(y / mu) - (y - mu), mu))
     dev_diff = abs(deviance_prev - dev)
-    
+
     print(f"Iter {it+1:2d}: Deviance = {dev:.4e}, Dev change = {dev_diff:.4e}")
     if it > 0 and dev_diff < tol * dev:
         print("Converged!")
         break
     deviance_prev = dev
-    
+
     w = np.clip(mu, 1e-8, 1e12)
     z = eta + (y - mu) / w
-    
+
     W_sqrt = np.sqrt(w)
     M_w = sp.diags(W_sqrt) @ M
     z_w = z * W_sqrt
-    
+
     res = lsqr(M_w, z_w, atol=1e-8, btol=1e-8, iter_lim=1000, show=False)
     coefs = res[0]
     eta = M @ coefs
@@ -86,25 +82,20 @@ beta = coefs[:n_vars]
 for var, b in zip(X_vars, beta):
     print(f"  {var}: {b:.6f}")
 
-# Compute cluster-robust standard errors via FWL projection
 print("\nComputing Cluster-Robust Standard Errors via FWL...")
 W_sqrt = np.sqrt(w)
 D = sp.hstack([D_pair, D_year], format='csr')
 D_w = sp.diags(W_sqrt) @ D
 
-# Project each column of X onto D_w
 X_star = np.zeros_like(X_mat)
 for j in range(n_vars):
     xj_w = X_mat[:, j] * W_sqrt
     res_j = lsqr(D_w, xj_w, atol=1e-8, btol=1e-8, iter_lim=1000)
-    # Residual
     X_star[:, j] = (xj_w - D_w @ res_j[0]) / W_sqrt
 
-# Bread: (X*^T W X*)^(-1)
 H_star = (X_star.T * w) @ X_star
 H_inv = np.linalg.inv(H_star)
 
-# Meat: clustered by country
 u = y - mu
 G_clusters = np.unique(countries)
 G = len(G_clusters)
@@ -114,7 +105,6 @@ for g in G_clusters:
     score_g = (X_star[idx_g] * u[idx_g, None]).sum(axis=0)
     meat += np.outer(score_g, score_g)
 
-# Small sample adjustment: G/(G-1) * (N-1)/(N-K)
 adj = (G / (G - 1.0)) * ((n_obs - 1.0) / (n_obs - (n_vars + n_pairs + n_years - 1.0)))
 vcov = adj * (H_inv @ meat @ H_inv)
 se = np.sqrt(np.diag(vcov))
