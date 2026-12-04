@@ -4,7 +4,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.metrics import roc_curve, precision_recall_curve, auc
+from sklearn.metrics import roc_curve, precision_recall_curve, auc, average_precision_score
 
 plt.switch_backend('Agg')
 
@@ -118,6 +118,7 @@ def generate_figure_test_roc_pr_curves():
         return
 
     df_test = pd.read_csv(TEST_FILE)
+
     with open(FROZEN_FILE, 'r', encoding='utf-8') as f:
         frozen_data = json.load(f)
 
@@ -133,26 +134,58 @@ def generate_figure_test_roc_pr_curves():
 
     fig, axes = plt.subplots(1, 2, figsize=(16, 7), dpi=300)
 
+    # ============================================================
+    # A. ROC CURVES
+    # ============================================================
+
     ax_roc = axes[0]
+
     for m_key, prob_col, m_label, color, ls in models:
         y_prob = df_test[prob_col].values
+
         fpr, tpr, _ = roc_curve(y_test, y_prob)
         roc_score = auc(fpr, tpr)
-        ax_roc.plot(fpr, tpr, color=color, linestyle=ls, lw=2.2,
-                    label=f'{m_label} (ROC-AUC = {roc_score:.4f})')
 
+        ax_roc.plot(
+            fpr,
+            tpr,
+            color=color,
+            linestyle=ls,
+            lw=2.2,
+            label=f'{m_label} (ROC-AUC = {roc_score:.4f})'
+        )
+
+        # Frozen F1 threshold operating point
         frozen_m = frozen_data['selected_thresholds'].get(m_key, {})
         tau_f1 = frozen_m.get('frozen_threshold_f1', 0.1)
+
         pred_f1 = (y_prob >= tau_f1).astype(int)
+
         tp_f1 = np.sum((pred_f1 == 1) & (y_test == 1))
         fp_f1 = np.sum((pred_f1 == 1) & (y_test == 0))
         fn_f1 = np.sum((pred_f1 == 0) & (y_test == 1))
         tn_f1 = np.sum((pred_f1 == 0) & (y_test == 0))
-        tpr_pt = tp_f1 / (tp_f1 + fn_f1)
-        fpr_pt = fp_f1 / (fp_f1 + tn_f1)
-        ax_roc.scatter(fpr_pt, tpr_pt, color=color, s=80, zorder=5)
 
-    ax_roc.plot([0, 1], [0, 1], color='gray', linestyle='--', lw=1.5, label='Random Guess (AUC = 0.5000)')
+        tpr_pt = tp_f1 / (tp_f1 + fn_f1) if (tp_f1 + fn_f1) > 0 else 0
+        fpr_pt = fp_f1 / (fp_f1 + tn_f1) if (fp_f1 + tn_f1) > 0 else 0
+
+        ax_roc.scatter(
+            fpr_pt,
+            tpr_pt,
+            color=color,
+            s=80,
+            zorder=5
+        )
+
+    ax_roc.plot(
+        [0, 1],
+        [0, 1],
+        color='gray',
+        linestyle='--',
+        lw=1.5,
+        label='Random Guess (AUC = 0.5000)'
+    )
+
     ax_roc.set_title('A. Untouched Test Set ROC Discrimination (2019-2024)')
     ax_roc.set_xlabel('False Positive Rate (1 - Specificity)')
     ax_roc.set_ylabel('True Positive Rate (Recall / Sensitivity)')
@@ -160,26 +193,72 @@ def generate_figure_test_roc_pr_curves():
     ax_roc.set_ylim(-0.02, 1.02)
     ax_roc.legend(loc='lower right', framealpha=0.95)
 
+    # ============================================================
+    # B. PRECISION-RECALL CURVES
+    # ============================================================
+
     ax_pr = axes[1]
+
     for m_key, prob_col, m_label, color, ls in models:
         y_prob = df_test[prob_col].values
-        precision, recall, _ = precision_recall_curve(y_test, y_prob)
-        pr_score = auc(recall, precision)
-        ax_pr.plot(recall, precision, color=color, linestyle=ls, lw=2.2,
-                   label=f'{m_label} (PR-AUC = {pr_score:.4f})')
 
+        precision, recall, _ = precision_recall_curve(
+            y_test,
+            y_prob
+        )
+
+        # Average Precision — consistent with Table 7
+        ap_score = average_precision_score(
+            y_test,
+            y_prob
+        )
+
+        ax_pr.plot(
+            recall,
+            precision,
+            color=color,
+            linestyle=ls,
+            lw=2.2,
+            label=f'{m_label} (Average Precision = {ap_score:.4f})'
+        )
+
+        # Frozen F1 threshold operating point
         frozen_m = frozen_data['selected_thresholds'].get(m_key, {})
         tau_f1 = frozen_m.get('frozen_threshold_f1', 0.1)
+
         pred_f1 = (y_prob >= tau_f1).astype(int)
+
         tp_f1 = np.sum((pred_f1 == 1) & (y_test == 1))
         fp_f1 = np.sum((pred_f1 == 1) & (y_test == 0))
         fn_f1 = np.sum((pred_f1 == 0) & (y_test == 1))
-        rec_pt = tp_f1 / (tp_f1 + fn_f1)
-        prec_pt = tp_f1 / (tp_f1 + fp_f1) if (tp_f1 + fp_f1) > 0 else 0
-        ax_pr.scatter(rec_pt, prec_pt, color=color, s=90, marker='*', zorder=5)
 
-    ax_pr.axhline(test_prevalence, color='black', linestyle=':', lw=1.5,
-                  label=f'Baseline Event Prevalence ({test_prevalence*100:.2f}%)')
+        rec_pt = (
+            tp_f1 / (tp_f1 + fn_f1)
+            if (tp_f1 + fn_f1) > 0 else 0
+        )
+
+        prec_pt = (
+            tp_f1 / (tp_f1 + fp_f1)
+            if (tp_f1 + fp_f1) > 0 else 0
+        )
+
+        ax_pr.scatter(
+            rec_pt,
+            prec_pt,
+            color=color,
+            s=90,
+            marker='*',
+            zorder=5
+        )
+
+    ax_pr.axhline(
+        test_prevalence,
+        color='black',
+        linestyle=':',
+        lw=1.5,
+        label=f'Baseline Event Prevalence ({test_prevalence * 100:.2f}%)'
+    )
+
     ax_pr.set_title('B. Untouched Test Set Precision-Recall Curves (2019-2024)')
     ax_pr.set_xlabel('Recall (Sensitivity)')
     ax_pr.set_ylabel('Precision (Positive Predictive Value)')
@@ -187,14 +266,29 @@ def generate_figure_test_roc_pr_curves():
     ax_pr.set_ylim(-0.02, 0.45)
     ax_pr.legend(loc='upper right', framealpha=0.95)
 
-    plt.suptitle('Chronological Hold-Out Test Set Discrimination & Decision Operating Points\n(Testing Window: 2019-2024, N = 1,713, 76 Entry Events)', y=0.99)
+    # ============================================================
+    # SAVE FIGURE
+    # ============================================================
+
+    plt.suptitle(
+        'Chronological Hold-Out Test Set Discrimination & Decision Operating Points\n'
+        '(Testing Window: 2019-2024, N = 1,713, 76 Entry Events)',
+        y=0.99
+    )
+
     plt.tight_layout()
+
     out_path = FIGURES_DIR / 'figure_test_roc_pr_curves.png'
-    plt.savefig(out_path, bbox_inches='tight')
+
+    plt.savefig(
+        out_path,
+        bbox_inches='tight'
+    )
+
     plt.close()
+
     print(f"Saved: {out_path}")
-
-
+    
 def generate_figure_confusion_matrices_frozen():
     if not TEST_FILE.exists() or not FROZEN_FILE.exists():
         print(f"Skipping Figure 3: Missing {TEST_FILE} or {FROZEN_FILE}")

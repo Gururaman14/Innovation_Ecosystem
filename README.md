@@ -22,6 +22,117 @@ Does national R&D spending help countries enter brand-new high-technology produc
 
 ---
 
+## Data Sources and API References
+
+This research project uses publicly available international datasets collected from official statistical organisations and international databases. The raw datasets were retrieved through public APIs or downloaded from the respective data providers and subsequently processed, harmonised and integrated into the research pipeline.
+
+### 1. UN Comtrade – International Trade Statistics
+
+**Data provider:** United Nations Statistics Division (UNSD)
+
+**Data access:**  
+https://comtrade.un.org/
+
+**API documentation:**  
+https://comtradedeveloper.un.org/apis
+
+**API endpoint:**  
+https://comtradeapi.un.org/public/v1/preview
+
+**Terms and conditions:**  
+https://comtradeplus.un.org/LicenseAgreement
+
+**Research application:**
+
+- International merchandise export records.
+- Country-level and product-level export values.
+- HS product classification data.
+- Export specialisation and Revealed Comparative Advantage (RCA) calculations.
+- Product capability and export diversification analysis.
+
+**Implementation:** `data_collection/collect_data.py`, `data_collection/comtrade_audit.py`
+
+### 2. World Bank – World Development Indicators (WDI)
+
+**Data provider:** World Bank
+
+**API endpoint:**  
+https://api.worldbank.org/v2
+
+**Data access:**  
+https://data.worldbank.org/
+
+**Terms and conditions:**  
+https://www.worldbank.org/en/about/legal/terms-and-conditions
+
+**Research application:**
+
+- Research and Development (R&D) expenditure.
+- Researchers in R&D.
+- Patent applications by residents and non-residents.
+- High-technology exports.
+- Internet users and fixed broadband subscriptions.
+- Tertiary education enrolment.
+- Government education expenditure.
+- Foreign Direct Investment (FDI).
+- Manufacturing value added.
+- GDP, population and trade-related indicators.
+
+The indicators were retrieved using their corresponding World Bank indicator codes through the World Development Indicators API.
+
+**Implementation:** `data_collection/collect_data.py`, `data_collection/extract_wdi.py`, `data_collection/wdi_audit.py`
+
+### 3. OECD – Main Science and Technology Indicators (MSTI)
+
+**Data provider:** Organisation for Economic Co-operation and Development (OECD)
+
+**Data access:**  
+https://data-explorer.oecd.org/
+
+**SDMX API endpoint:**  
+https://sdmx.oecd.org/public/rest/data/OECD.STI.STP,DSD_MSTI@DF_MSTI,1.3/
+
+**Terms and conditions:**  
+https://www.oecd.org/en/about/legal.html
+
+**Research application:**
+
+- Science and technology indicators.
+- Research and Development statistics.
+- Supplementary cross-country innovation and research expenditure information.
+
+**Implementation:** `data_collection/extract_oecd.py`, `data_collection/alternative_sources.py`
+
+### 4. WIPO – Intellectual Property Statistics
+
+**Data provider:** World Intellectual Property Organization (WIPO)
+
+**Data access:**  
+https://www.wipo.int/en/web/ip-statistics
+
+**Data information:**  
+https://www.wipo.int/en/web/ip-statistics/about
+
+**Research application:**
+
+- Patent application statistics.
+- Resident and non-resident patent application information.
+- Supplementary indicators for national innovation activity.
+
+The WIPO patent workbooks were downloaded and processed locally. They were not retrieved through a WIPO API in the current implementation.
+
+**Implementation:** `data_collection/inspect_wipo.py`
+
+### Data Collection and Reproducibility
+
+The project uses Python-based extraction scripts with the `requests` library to access the relevant public APIs. Raw responses and downloaded datasets are stored locally before subsequent processing.
+
+The collection workflow includes country-level and year-level coverage checks, data availability audits, indicator validation, and local caching where applicable.
+
+The primary study sample covers 18 countries over the 2009–2024 period. Data availability varies by source and indicator; therefore, the final analytical datasets are subject to the coverage and harmonisation procedures documented in the research methodology.
+
+---
+
 ## Application Setup and Database Configuration
 
 ### 1. Prerequisites
@@ -42,7 +153,7 @@ cd Innovation_Ecosystem
 pip install -r requirements.txt
 '''
 
-### 3. PostgreSQL Configuration 
+### 3. PostgreSQL Configuration
 
 Filesystem storage is used by default. To use PostgreSQL, configure the following environment variables:
 
@@ -52,13 +163,11 @@ INNOVATION_DB_HOST=localhost
 INNOVATION_DB_PORT=5432
 INNOVATION_DB_NAME=innovation_ecosystem
 INNOVATION_DB_USER=postgres
-INNOVATION_DB_PASSWORD=Innovation@123
+INNOVATION_DB_PASSWORD=your_password
 INNOVATION_DB_SCHEMA=research
 '''
 
 PostgreSQL requires the datasets to be imported into the configured database. The Layer A gravity panel remains filesystem-based. Database credentials are not included in the repository.
-
----
 
 ### 4. Run the Dashboard
 
@@ -88,6 +197,7 @@ To execute the automated test suite:
 python -m unittest discover -s tests
 '''
 
+---
 
 ## Weekly Research Development and Code Structure
 
@@ -323,7 +433,7 @@ dashboard/
 └── app.py
 
 Project configuration and execution:
-│
+
 ├── config.py
 ├── requirements.txt
 ├── README.md
@@ -423,7 +533,7 @@ dashboard/
 └── app.py
 
 Project documentation and configuration:
-│
+
 ├── README.md
 ├── requirements.txt
 ├── Dockerfile
@@ -504,7 +614,7 @@ Project:
 4. Review TreeSHAP interpretations and their limitations.
 5. Review the DTW trajectory clustering results and interpretations.
 6. Verify the final analytical figures and tables intended for dissertation reporting.
-7. Confirm the project installation, configuration and reproducibility instructions.
+7. Confirm the project installation, PostgreSQL configuration and reproducibility instructions.
 8. Verify the dashboard startup and demonstration procedure.
 9. Confirm the automated test execution procedure.
 10. Review the completed research platform and its analytical limitations.
@@ -525,5 +635,3 @@ Project:
 - Academic presentation materials.
 - Portfolio-ready project documentation.
 - Software development closure and code freeze.
-
-

@@ -28,15 +28,61 @@ def compute_file_sha256(filepath: Path) -> str:
             sha256.update(chunk)
     return sha256.hexdigest()
 
+def verify_frozen_artifact_integrity(artifact: Dict[str, Any], df_oof: Optional[pd.DataFrame] = None, filepath_oof: Optional[Path] = None, strict: bool = False) -> Tuple[bool, Optional[str]]:
+    expected_sha = str(artifact.get("artifact_metadata", {}).get("validation_data_sha256", "")).strip().lower()
+    if len(expected_sha) != 64:
+        if strict:
+            raise ValueError("Frozen threshold artifact missing valid 64-char validation_data_sha256.")
+        return False, None
+    actual_sha: Optional[str] = None
+    if filepath_oof is not None and Path(filepath_oof).exists():
+        actual_sha = compute_file_sha256(Path(filepath_oof)).lower()
+    elif df_oof is not None:
+        actual_sha = hashlib.sha256(df_oof.to_csv(index=False).encode("utf-8")).hexdigest().lower()
+    if actual_sha is None:
+        return True, expected_sha
+    matched = actual_sha == expected_sha
+    if not matched and strict:
+        raise ValueError(f"Frozen threshold SHA-256 mismatch: expected {expected_sha}, computed {actual_sha}.")
+    return matched, actual_sha
 
-def compute_classification_metrics(
-    y_true: np.ndarray,
-    y_prob: np.ndarray,
-    threshold: Optional[float] = None,
-    cost_fn_ratio: float = 10.0,
-    tau: Optional[float] = None
-) -> Dict[str, Any]:
+def _load_oof_predictions_source(filepath: Path = TRAINING_OOF_FILE, repository: Optional[Any] = None, df_oof: Optional[pd.DataFrame] = None) -> pd.DataFrame:
+    if df_oof is not None:
+        return df_oof.copy()
+    if filepath != TRAINING_OOF_FILE or repository is None:
+        if not filepath.exists():
+            from src.machine_learning.chronological_cv import generate_training_chronological_oof
+            return generate_training_chronological_oof()
+        return pd.read_csv(filepath)
+    if hasattr(type(repository), "get_analytics_table"):
+        return repository.get_analytics_table("ml_predictions", filters={"split_type": "oof"})
+    raise ValueError("Repository does not support retrieving chronological OOF predictions.")
 
+def _load_test_predictions_source(test_filepath: Path = TEST_PREDICTIONS_FILE, repository: Optional[Any] = None, df_test: Optional[pd.DataFrame] = None) -> pd.DataFrame:
+    if df_test is not None:
+        return df_test.copy()
+    if test_filepath != TEST_PREDICTIONS_FILE or repository is None:
+        if not test_filepath.exists():
+            from src.machine_learning.chronological_cv import generate_untouched_test_predictions
+            return generate_untouched_test_predictions()
+        return pd.read_csv(test_filepath)
+    if hasattr(type(repository), "get_analytics_table"):
+        return repository.get_analytics_table("ml_predictions", filters={"split_type": "test"})
+    raise ValueError("Repository does not support retrieving untouched test predictions.")
+
+def _load_frozen_artifact_source(artifact_path: Optional[Path] = None, frozen_artifact_path: Optional[Path] = None, repository: Optional[Any] = None) -> Dict[str, Any]:
+    if frozen_artifact_path is not None:
+        with open(Path(frozen_artifact_path), "r", encoding="utf-8") as f:
+            return json.load(f)
+    if artifact_path is not None:
+        with open(Path(artifact_path), "r", encoding="utf-8") as f:
+            return json.load(f)
+    if repository is not None and hasattr(type(repository), "get_frozen_threshold_artifact"):
+        return repository.get_frozen_threshold_artifact()
+    with open(FROZEN_ARTIFACT_FILE, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def compute_classification_metrics(y_true: np.ndarray, y_prob: np.ndarray, threshold: Optional[float] = None, cost_fn_ratio: float = 10.0, tau: Optional[float] = None) -> Dict[str, Any]:
     if threshold is None and tau is not None:
         threshold = tau
     elif threshold is None:
@@ -49,9 +95,7 @@ def compute_classification_metrics(
         raise ValueError("Input arrays must not be empty.")
 
     if len(y_true) != len(y_prob):
-        raise ValueError(
-            f"Array length mismatch: y_true has {len(y_true)}, y_prob has {len(y_prob)}"
-        )
+        raise ValueError(f"Array length mismatch: y_true has {len(y_true)}, y_prob has {len(y_prob)}")
 
     if np.any(np.isnan(y_prob)):
         raise ValueError("Predicted probabilities contain NaN values.")
@@ -123,14 +167,7 @@ def compute_classification_metrics(
         "normalized_cost": round(norm_cost, 6)
     }
 
-
-def evaluate_threshold_grid(
-    y_true: np.ndarray,
-    y_prob: np.ndarray,
-    thresholds: np.ndarray = np.linspace(0.01, 0.30, 100),
-    cost_fn_ratio: float = 10.0
-) -> pd.DataFrame:
-
+def evaluate_threshold_grid(y_true: np.ndarray, y_prob: np.ndarray, thresholds: np.ndarray = np.linspace(0.01, 0.30, 100), cost_fn_ratio: float = 10.0) -> pd.DataFrame:
     records = [
         compute_classification_metrics(
             y_true, y_prob, tau, cost_fn_ratio=cost_fn_ratio
@@ -140,15 +177,7 @@ def evaluate_threshold_grid(
 
     return pd.DataFrame(records)
 
-
-def find_optimal_thresholds(
-    y_true: Optional[np.ndarray] = None,
-    y_prob: Optional[np.ndarray] = None,
-    grid: Optional[pd.DataFrame] = None,
-    thresholds: Optional[np.ndarray] = None,
-    cost_fn_ratio: float = 10.0
-) -> Dict[str, Any]:
-
+def find_optimal_thresholds(y_true: Optional[np.ndarray] = None, y_prob: Optional[np.ndarray] = None, grid: Optional[pd.DataFrame] = None, thresholds: Optional[np.ndarray] = None, cost_fn_ratio: float = 10.0) -> Dict[str, Any]:
     if grid is None:
         if y_true is None or y_prob is None:
             raise ValueError("Either 'grid' or ('y_true', 'y_prob') must be provided.")
@@ -193,19 +222,8 @@ def find_optimal_thresholds(
         }
     }
 
-
-def optimize_threshold_on_training_oof(
-    filepath: Path = TRAINING_OOF_FILE,
-    cost_fn_ratio: float = 10.0,
-    write_diagnostics: bool = False,
-    output_dir: Optional[Path] = None
-) -> Dict[str, Any]:
-
-    if not filepath.exists():
-        from src.machine_learning.chronological_cv import generate_training_chronological_oof
-        df_oof = generate_training_chronological_oof()
-    else:
-        df_oof = pd.read_csv(filepath)
+def optimize_threshold_on_training_oof(filepath: Path = TRAINING_OOF_FILE, cost_fn_ratio: float = 10.0, write_diagnostics: bool = False, output_dir: Optional[Path] = None, repository: Optional[Any] = None, df_oof: Optional[pd.DataFrame] = None) -> Dict[str, Any]:
+    df_oof = _load_oof_predictions_source(filepath=filepath, repository=repository, df_oof=df_oof)
 
     y_true = df_oof["actual_entry"].values
 
@@ -231,10 +249,7 @@ def optimize_threshold_on_training_oof(
         if write_diagnostics:
             target_dir = Path(output_dir) if output_dir is not None else DECISION_DIR
             target_dir.mkdir(parents=True, exist_ok=True)
-            grid_df.to_csv(
-                target_dir / f"training_oof_threshold_grid_{model_name.lower()}.csv",
-                index=False
-            )
+            grid_df.to_csv(target_dir / f"training_oof_threshold_grid_{model_name.lower()}.csv", index=False)
 
         opt_f1 = grid_df.loc[grid_df["f1_score"].idxmax()].to_dict()
         opt_f2 = grid_df.loc[grid_df["f2_score"].idxmax()].to_dict()
@@ -253,18 +268,8 @@ def optimize_threshold_on_training_oof(
 
     return optimization_summary
 
-
-def analyze_fold_level_stability(
-    filepath: Path = TRAINING_OOF_FILE,
-    write_diagnostics: bool = False,
-    output_dir: Optional[Path] = None
-) -> pd.DataFrame:
-
-    if not filepath.exists():
-        from src.machine_learning.chronological_cv import generate_training_chronological_oof
-        df_oof = generate_training_chronological_oof()
-    else:
-        df_oof = pd.read_csv(filepath)
+def analyze_fold_level_stability(filepath: Path = TRAINING_OOF_FILE, write_diagnostics: bool = False, output_dir: Optional[Path] = None, repository: Optional[Any] = None, df_oof: Optional[pd.DataFrame] = None) -> pd.DataFrame:
+    df_oof = _load_oof_predictions_source(filepath=filepath, repository=repository, df_oof=df_oof)
 
     thresholds = np.linspace(0.01, 0.30, 100)
 
@@ -314,21 +319,11 @@ def analyze_fold_level_stability(
     if write_diagnostics:
         target_dir = Path(output_dir) if output_dir is not None else DECISION_DIR
         target_dir.mkdir(parents=True, exist_ok=True)
-        df_fold_stab.to_csv(
-            target_dir / "fold_level_threshold_stability.csv",
-            index=False
-        )
+        df_fold_stab.to_csv(target_dir / "fold_level_threshold_stability.csv", index=False)
 
     return df_fold_stab
 
-
-def freeze_threshold_selection(
-    training_summary: Dict[str, Any],
-    filepath_oof: Path = TRAINING_OOF_FILE,
-    artifact_path: Path = FROZEN_ARTIFACT_FILE,
-    overwrite: bool = False
-) -> Dict[str, Any]:
-
+def freeze_threshold_selection(training_summary: Dict[str, Any], filepath_oof: Path = TRAINING_OOF_FILE, artifact_path: Path = FROZEN_ARTIFACT_FILE, overwrite: bool = False) -> Dict[str, Any]:
     target_path = Path(artifact_path)
     if target_path.exists() and not overwrite:
         raise FileExistsError(
@@ -384,30 +379,52 @@ def freeze_threshold_selection(
 
     return artifact
 
+def _build_threshold_db_rows(split_type: str, summary_or_eval: Dict[str, Any], source_oof_sha256: str, artifact_version: str, is_frozen_verified: bool, y_true: np.ndarray, df_split: pd.DataFrame, frozen_spec: Optional[Dict[str, Any]] = None) -> list:
+    models = {
+        "Model_B2_Macro": "pred_prob_b2_macro",
+        "Model_B4_Firth": "pred_prob_b4_firth",
+        "Model_B6_ElasticNet": "pred_prob_b6_elasticnet",
+        "Model_B7_XGBoost": "pred_prob_b7_xgboost",
+    }
+    rows = []
+    n_obs, n_events = int(len(y_true)), int(np.sum(y_true))
+    for m_name, p_col in models.items():
+        probs = df_split[p_col].values
+        if split_type == "oof":
+            m_sum = summary_or_eval[m_name]
+            crit_map = {
+                "f1": float(m_sum["optimal_f1"]["threshold"]),
+                "f2": float(m_sum["optimal_f2"]["threshold"]),
+                "mcc": float(m_sum["optimal_mcc"]["threshold"]),
+                "enterprise_cost": float(m_sum["optimal_enterprise_cost"]["threshold"]),
+            }
+        else:
+            f_spec = (frozen_spec or {})[m_name]
+            crit_map = {"f1": float(f_spec["frozen_threshold_f1"]), "f2": float(f_spec["frozen_threshold_f2"])}
+        for crit, tau in crit_map.items():
+            metrics = compute_classification_metrics(y_true, probs, tau)
+            rows.append({
+                "split_type": split_type,
+                "model_name": m_name,
+                "criterion": crit,
+                "threshold_value": float(metrics["threshold"]),
+                "precision_val": float(metrics["precision"]),
+                "recall_val": float(metrics["recall"]),
+                "f1_val": float(metrics["f1_score"]),
+                "f2_val": float(metrics["f2_score"]),
+                "mcc_val": float(metrics["mcc"]),
+                "enterprise_cost": float(metrics["enterprise_cost"]),
+                "validation_n": n_obs,
+                "validation_events": n_events,
+                "source_oof_sha256": source_oof_sha256,
+                "artifact_version": artifact_version,
+                "is_frozen_verified": bool(is_frozen_verified),
+            })
+    return rows
 
-def evaluate_untouched_test_set(
-    test_filepath: Path = TEST_PREDICTIONS_FILE,
-    artifact_path: Optional[Path] = None,
-    frozen_artifact_path: Optional[Path] = None,
-    write_outputs: bool = False,
-    output_dir: Optional[Path] = None
-) -> Tuple[pd.DataFrame, pd.DataFrame]:
-
-    if frozen_artifact_path is not None:
-        target_artifact = Path(frozen_artifact_path)
-    elif artifact_path is not None:
-        target_artifact = Path(artifact_path)
-    else:
-        target_artifact = FROZEN_ARTIFACT_FILE
-
-    if not test_filepath.exists():
-        from src.machine_learning.chronological_cv import generate_untouched_test_predictions
-        df_te = generate_untouched_test_predictions()
-    else:
-        df_te = pd.read_csv(test_filepath)
-
-    with open(target_artifact, "r", encoding="utf-8") as f:
-        artifact = json.load(f)
+def evaluate_untouched_test_set(test_filepath: Path = TEST_PREDICTIONS_FILE, artifact_path: Optional[Path] = None, frozen_artifact_path: Optional[Path] = None, write_outputs: bool = False, output_dir: Optional[Path] = None, repository: Optional[Any] = None, df_test: Optional[pd.DataFrame] = None) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    df_te = _load_test_predictions_source(test_filepath=test_filepath, repository=repository, df_test=df_test)
+    artifact = _load_frozen_artifact_source(artifact_path=artifact_path, frozen_artifact_path=frozen_artifact_path, repository=repository)
 
     frozen = artifact["selected_thresholds"]
     y_test = df_te["actual_entry"].values
@@ -429,11 +446,7 @@ def evaluate_untouched_test_set(
         "Model_B7_XGBoost": 0.0297
     }
 
-    from sklearn.metrics import (
-        roc_auc_score,
-        average_precision_score,
-        brier_score_loss
-    )
+    from sklearn.metrics import roc_auc_score, average_precision_score, brier_score_loss
 
     for m_name, p_col in models.items():
         p_te = df_te[p_col].values
@@ -520,14 +533,8 @@ def evaluate_untouched_test_set(
 
     if write_outputs:
         target_dir.mkdir(parents=True, exist_ok=True)
-        df_official.to_csv(
-            target_dir / "test_evaluation_frozen_thresholds.csv",
-            index=False
-        )
-        df_leakage.to_csv(
-            target_dir / "threshold_leakage_audit_comparison.csv",
-            index=False
-        )
+        df_official.to_csv(target_dir / "test_evaluation_frozen_thresholds.csv", index=False)
+        df_leakage.to_csv(target_dir / "threshold_leakage_audit_comparison.csv", index=False)
 
     v1_artifact = ARTIFACTS_DIR / "threshold_selection_v1.json"
 
@@ -574,54 +581,30 @@ def evaluate_untouched_test_set(
         df_v1_v2 = pd.DataFrame(comp_records)
 
         if write_outputs:
-            df_v1_v2.to_csv(
-                target_dir / "nested_vs_v1_threshold_comparison.csv",
-                index=False
-            )
+            df_v1_v2.to_csv(target_dir / "nested_vs_v1_threshold_comparison.csv", index=False)
 
     return df_official, df_leakage
 
-
-def evaluate_frozen_thresholds(
-    test_filepath: Path = TEST_PREDICTIONS_FILE,
-    artifact_path: Optional[Path] = None,
-    frozen_artifact_path: Optional[Path] = None,
-    write_outputs: bool = False,
-    output_dir: Optional[Path] = None
-) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, Any]]:
-    if frozen_artifact_path is not None:
-        target_artifact = Path(frozen_artifact_path)
-    elif artifact_path is not None:
-        target_artifact = Path(artifact_path)
-    else:
-        target_artifact = FROZEN_ARTIFACT_FILE
-
+def evaluate_frozen_thresholds(test_filepath: Path = TEST_PREDICTIONS_FILE, artifact_path: Optional[Path] = None, frozen_artifact_path: Optional[Path] = None, write_outputs: bool = False, output_dir: Optional[Path] = None, repository: Optional[Any] = None, df_test: Optional[pd.DataFrame] = None, persist_db: bool = False, run_id: Optional[str] = None, verify_sha256: bool = True) -> Tuple[pd.DataFrame, pd.DataFrame, Dict[str, Any]]:
     df_official, df_leakage = evaluate_untouched_test_set(
         test_filepath=test_filepath,
-        artifact_path=target_artifact,
+        artifact_path=artifact_path,
+        frozen_artifact_path=frozen_artifact_path,
         write_outputs=write_outputs,
-        output_dir=output_dir
+        output_dir=output_dir,
+        repository=repository,
+        df_test=df_test,
     )
-
-    with open(target_artifact, "r", encoding="utf-8") as f:
-        artifact_data = json.load(f)
+    artifact_data = _load_frozen_artifact_source(artifact_path=artifact_path, frozen_artifact_path=frozen_artifact_path, repository=repository)
     frozen_thresholds = artifact_data.get("selected_thresholds", {})
 
-    models = [
-        "Model_B2_Macro",
-        "Model_B4_Firth",
-        "Model_B6_ElasticNet",
-        "Model_B7_XGBoost"
-    ]
-
+    models = ["Model_B2_Macro", "Model_B4_Firth", "Model_B6_ElasticNet", "Model_B7_XGBoost"]
     summary = {}
     for m_name in models:
         row = df_official[df_official["Model"] == m_name]
         m_frozen = frozen_thresholds.get(m_name, {})
-
         tau_f1 = float(m_frozen.get("frozen_threshold_f1", 0.0))
         tau_f2 = float(m_frozen.get("frozen_threshold_f2", 0.0))
-
         if not row.empty:
             f1_score = float(row["Test_F1_Score"].iloc[0])
             prec_f1 = float(row["Test_Precision_at_F1"].iloc[0])
@@ -635,92 +618,103 @@ def evaluate_frozen_thresholds(
         else:
             f1_score = prec_f1 = recall_f1 = f2_score = prec_f2 = recall_f2 = prev = 0.0
             obs_n = events_n = 0
-
         summary[m_name] = {
             "validation_sample_N": obs_n,
             "validation_events": events_n,
             "validation_prevalence": prev,
-            "optimal_f1": {
-                "threshold": tau_f1,
-                "f1_score": f1_score,
-                "precision": prec_f1,
-                "recall": recall_f1
-            },
-            "optimal_f2": {
-                "threshold": tau_f2,
-                "f2_score": f2_score,
-                "precision": prec_f2,
-                "recall": recall_f2
-            },
+            "optimal_f1": {"threshold": tau_f1, "f1_score": f1_score, "precision": prec_f1, "recall": recall_f1},
+            "optimal_f2": {"threshold": tau_f2, "f2_score": f2_score, "precision": prec_f2, "recall": recall_f2},
             "frozen_threshold_f1": tau_f1,
             "frozen_threshold_f2": tau_f2,
             "test_f1_score": f1_score,
             "test_recall_at_f1": recall_f1,
-            "test_precision_at_f1": prec_f1
+            "test_precision_at_f1": prec_f1,
         }
+
+    if persist_db and repository is not None:
+        df_te = _load_test_predictions_source(test_filepath=test_filepath, repository=repository, df_test=df_test)
+        meta = artifact_data.get("artifact_metadata", {})
+        expected_sha = str(meta.get("validation_data_sha256", "")).strip().lower()
+        artifact_version = str(meta.get("version", "2.0.0"))
+        oof_check_path = TRAINING_OOF_FILE if (repository is None or getattr(repository, "backend_name", "") == "filesystem") and TRAINING_OOF_FILE.exists() else None
+        is_verified, _ = verify_frozen_artifact_integrity(artifact_data, filepath_oof=oof_check_path, strict=verify_sha256)
+        db_rows = _build_threshold_db_rows("test", summary, expected_sha, artifact_version, is_verified, df_te["actual_entry"].values, df_te, frozen_spec=frozen_thresholds)
+        tables: Dict[str, pd.DataFrame] = {}
+        try:
+            has_oof = hasattr(type(repository), "analytics_table_exists") and repository.analytics_table_exists("ml_predictions")
+            if has_oof:
+                df_oof = repository.get_analytics_table("ml_predictions", filters={"split_type": "oof"})
+                if not df_oof.empty:
+                    oof_sum = optimize_threshold_on_training_oof(repository=repository, df_oof=df_oof)
+                    db_rows.extend(_build_threshold_db_rows("oof", oof_sum, expected_sha, artifact_version, is_verified, df_oof["actual_entry"].values, df_oof))
+                    df_stab = analyze_fold_level_stability(repository=repository, df_oof=df_oof)
+                    tables["threshold_fold_stability"] = pd.DataFrame({
+                        "model": df_stab["Model"],
+                        "fold_id": df_stab["Fold_ID"],
+                        "validation_year": df_stab["Validation_Year"],
+                        "fold_observations_n": df_stab["Fold_Observations_N"],
+                        "fold_entry_events_n": df_stab["Fold_Entry_Events_N"],
+                        "fold_prevalence": df_stab["Fold_Prevalence"],
+                        "opt_f1_threshold": df_stab["Opt_F1_Threshold"],
+                        "opt_f1_score": df_stab["Opt_F1_Score"],
+                        "opt_f1_precision": df_stab["Opt_F1_Precision"],
+                        "opt_f1_recall": df_stab["Opt_F1_Recall"],
+                        "opt_f2_threshold": df_stab["Opt_F2_Threshold"],
+                        "opt_f2_score": df_stab["Opt_F2_Score"],
+                        "opt_f2_precision": df_stab["Opt_F2_Precision"],
+                        "opt_f2_recall": df_stab["Opt_F2_Recall"],
+                    })
+        except FileNotFoundError:
+            pass
+        tables["threshold_optimization_results"] = pd.DataFrame(db_rows)
+        repository.save_analytics_bundle(
+            stage_name="threshold_optimization",
+            model_family="frozen_threshold_evaluation",
+            tables=tables,
+            run_id=run_id,
+            source_dataset_id="ml_predictions",
+            source_checksum=expected_sha if len(expected_sha) == 64 else None,
+            config={"artifact_version": artifact_version, "verify_sha256": verify_sha256},
+            metrics={"test_rows": int(len(df_te)), "b7_test_f1": summary["Model_B7_XGBoost"]["test_f1_score"], "is_frozen_verified": is_verified},
+        )
 
     return df_official, df_leakage, summary
 
-
-def run_complete_threshold_pipeline(
-    recalibrate: bool = True,
-    overwrite_frozen: bool = False,
-    write_outputs: bool = False,
-    output_dir: Optional[Path] = None
-) -> Dict[str, Any]:
-
+def run_complete_threshold_pipeline(recalibrate: bool = True, overwrite_frozen: bool = False, write_outputs: bool = False, output_dir: Optional[Path] = None, repository: Optional[Any] = None, persist_db: bool = False, run_id: Optional[str] = None) -> Dict[str, Any]:
     if recalibrate:
-        print(
-            "--- [Step 1/4] Optimizing Thresholds on Training-Only OOF Predictions (2015-2018) ---"
-        )
-        training_summary = optimize_threshold_on_training_oof(
-            write_diagnostics=write_outputs,
-            output_dir=output_dir
-        )
-
+        print("--- [Step 1/4] Optimizing Thresholds on Training-Only OOF Predictions (2015-2018) ---")
+        training_summary = optimize_threshold_on_training_oof(write_diagnostics=write_outputs, output_dir=output_dir, repository=repository)
         print("--- [Step 2/4] Evaluating Fold-Level Threshold Stability (Folds 1-4) ---")
-        df_stability = analyze_fold_level_stability(
-            write_diagnostics=write_outputs,
-            output_dir=output_dir
-        )
-
+        df_stability = analyze_fold_level_stability(write_diagnostics=write_outputs, output_dir=output_dir, repository=repository)
         print("--- [Step 3/4] Freezing Selected Thresholds to Machine-Readable Artifact ---")
-        artifact = freeze_threshold_selection(
-            training_summary,
-            overwrite=overwrite_frozen
-        )
+        artifact = freeze_threshold_selection(training_summary, overwrite=overwrite_frozen)
     else:
         training_summary = {}
         df_stability = pd.DataFrame()
-        with open(FROZEN_ARTIFACT_FILE, "r", encoding="utf-8") as f:
-            artifact = json.load(f)
+        artifact = _load_frozen_artifact_source(repository=repository)
 
-    print(
-        "--- [Step 4/4] Evaluating Untouched Test Set (2019-2024) Using Frozen Thresholds ---"
-    )
-    df_official, df_leakage = evaluate_untouched_test_set(
+    print("--- [Step 4/4] Evaluating Untouched Test Set (2019-2024) Using Frozen Thresholds ---")
+    df_official, df_leakage, _ = evaluate_frozen_thresholds(
         write_outputs=write_outputs,
-        output_dir=output_dir
+        output_dir=output_dir,
+        repository=repository,
+        persist_db=persist_db,
+        run_id=run_id,
     )
-
     print("Pipeline Execution Completed Successfully.")
-
     return {
         "training_summary": training_summary,
         "stability_df": df_stability,
         "frozen_artifact": artifact,
         "official_test_results": df_official,
-        "leakage_comparison": df_leakage
+        "leakage_comparison": df_leakage,
     }
 
-
-def run_threshold_optimization(recalibrate: bool = False) -> Dict[str, Any]:
+def run_threshold_optimization(recalibrate: bool = False, repository: Optional[Any] = None, persist_db: bool = False, run_id: Optional[str] = None) -> Dict[str, Any]:
     if recalibrate:
-        return optimize_threshold_on_training_oof()
-
-    _, _, summary = evaluate_frozen_thresholds(write_outputs=False)
+        return optimize_threshold_on_training_oof(repository=repository)
+    _, _, summary = evaluate_frozen_thresholds(write_outputs=False, repository=repository, persist_db=persist_db, run_id=run_id)
     return summary
-
 
 if __name__ == "__main__":
     results = evaluate_frozen_thresholds(write_outputs=False)

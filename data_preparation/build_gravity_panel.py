@@ -57,38 +57,52 @@ def align_lagged_features(layer_a_df, density_df, wdi_df, lag=2):
     merged['log_export_value'] = np.log1p(merged['export_value_usd'].clip(lower=0))
     return merged
 
-def build_gravity_panel(output_path=None):
-    layer_a_file = LAYER_A_DIR / 'layer_a_capability_panel.csv'
-    if not layer_a_file.exists():
-        print(f'Missing required input file: {layer_a_file}')
-        print('Please run scripts/prepare_data.py to generate Layer A capability panel.')
-        return (None, None)
-    df_a = pd.read_csv(layer_a_file, dtype={'product_code': str})
+def build_gravity_panel(output_path=None, repository=None, write_output=True, run_id=None, strict_full_grid=True):
+    if repository is not None:
+        df_a = repository.get_layer_a_capability_panel()
+    else:
+        layer_a_file = LAYER_A_DIR / 'layer_a_capability_panel.csv'
+        if not layer_a_file.exists():
+            print(f'Missing required input file: {layer_a_file}')
+            print('Please run scripts/prepare_data.py to generate Layer A capability panel.')
+            return (None, None)
+        df_a = pd.read_csv(layer_a_file, dtype={'product_code': str})
     df_a['product_code'] = df_a['product_code'].astype(str).str.zfill(4)
-    expected_rows = 18 * 16 * 324
+    expected_rows = 18 * 16 * 324 if strict_full_grid else len(df_a)
     if len(df_a) != expected_rows:
         raise ValueError(f'Expected {expected_rows} rows in Layer A, found {len(df_a)}')
     df_dens = calculate_loco_density_all_products(df_a)
-    if not WDI_PATH.exists():
-        print(f'Missing required input file: {WDI_PATH}')
-        print('Please run scripts/collect_data.py to download/cache WDI indicators.')
-        return (None, None)
-    df_wdi = pd.read_csv(WDI_PATH)
+    if repository is not None:
+        df_wdi = repository.get_raw_wdi_wide()
+    else:
+        if not WDI_PATH.exists():
+            print(f'Missing required input file: {WDI_PATH}')
+            print('Please run scripts/collect_data.py to download/cache WDI indicators.')
+            return (None, None)
+        df_wdi = pd.read_csv(WDI_PATH)
     gravity_df = align_lagged_features(df_a, df_dens, df_wdi, lag=2)
     sort_cols = ['country', 'product_code', 'year']
     gravity_df = gravity_df.sort_values(sort_cols).reset_index(drop=True)
     assert len(gravity_df) == expected_rows
     assert gravity_df.duplicated(subset=['country', 'year', 'product_code']).sum() == 0
     boundary_mask = gravity_df['year'].isin([2009, 2010])
-    assert gravity_df.loc[boundary_mask, 'lagged_density'].isna().all()
-    if output_path is None:
-        output_path = LAYER_A_DIR / 'layer_a_gravity_panel.csv'
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    gravity_df.to_csv(output_path, index=False)
+    if boundary_mask.any():
+        assert gravity_df.loc[boundary_mask, 'lagged_density'].isna().all()
+    if write_output:
+        if repository is not None:
+            repository.save_layer_a_gravity_panel(gravity_df, run_id=run_id)
+        if output_path is not None:
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            gravity_df.to_csv(output_path, index=False)
+        elif repository is None:
+            default_out = LAYER_A_DIR / 'layer_a_gravity_panel.csv'
+            default_out.parent.mkdir(parents=True, exist_ok=True)
+            gravity_df.to_csv(default_out, index=False)
     summary = {'status': 'COMPLETED', 'rows': len(gravity_df), 'expected_rows': expected_rows, 'countries': int(gravity_df['country'].nunique()), 'years': int(gravity_df['year'].nunique()), 'products': int(gravity_df['product_code'].nunique()), 'positive_trade_rows': int((gravity_df['export_value_usd'] > 0).sum()), 'zero_trade_rows': int((gravity_df['export_value_usd'] == 0).sum()), 'lag_boundary_rows_2009_2010': int(boundary_mask.sum()), 'estimation_sample_2011_2024': int((~boundary_mask).sum()), 'rd_missing_estimation_window': int(gravity_df.loc[~boundary_mask, 'rd_expenditure_lag2'].isna().sum())}
-    LOGS_DIR.mkdir(parents=True, exist_ok=True)
-    with open(LOGS_DIR / 'build_gravity_panel_summary.json', 'w', encoding='utf-8') as f:
-        json.dump(summary, f, indent=2)
+    if write_output and repository is None:
+        LOGS_DIR.mkdir(parents=True, exist_ok=True)
+        with open(LOGS_DIR / 'build_gravity_panel_summary.json', 'w', encoding='utf-8') as f:
+            json.dump(summary, f, indent=2)
     return (gravity_df, summary)
 if __name__ == '__main__':
     build_gravity_panel()

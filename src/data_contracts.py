@@ -1,4 +1,3 @@
-
 import numpy as np
 import pandas as pd
 from config import LAYER_A_PANEL, LAYER_B_PANEL
@@ -7,12 +6,17 @@ from config import LAYER_A_PANEL, LAYER_B_PANEL
 class DataContractViolation(Exception):
     pass
 
+def _load_layer_a_for_contracts(filepath=LAYER_A_PANEL, repository=None):
+    if filepath != LAYER_A_PANEL or repository is None:
+        if not filepath.exists():
+            raise FileNotFoundError(f"Layer A panel not found: {filepath}")
+        return pd.read_csv(filepath, dtype={'product_code': str})
+    if hasattr(type(repository), "get_layer_a_gravity_panel"):
+        return repository.get_layer_a_gravity_panel()
+    return repository.get_gravity_panel()
 
-def validate_layer_a_contracts(filepath=LAYER_A_PANEL):
-    if not filepath.exists():
-        raise FileNotFoundError(f"Layer A panel not found: {filepath}")
-
-    df = pd.read_csv(filepath)
+def validate_layer_a_contracts(filepath=LAYER_A_PANEL, repository=None):
+    df = _load_layer_a_for_contracts(filepath=filepath, repository=repository)
 
     required_cols = ['country', 'product_code', 'year', 'export_value_usd', 'lagged_density', 'rd_expenditure_lag2', 'gdp_current_usd_lag2', 'trade_openness_lag2']
     missing_cols = [col for col in required_cols if col not in df.columns]
@@ -56,12 +60,17 @@ def validate_layer_a_contracts(filepath=LAYER_A_PANEL):
         "effective_estimation_sample_dyad_fe": total_rows - 1166
     }
 
+def _load_layer_b_for_contracts(filepath=LAYER_B_PANEL, repository=None):
+    if filepath != LAYER_B_PANEL or repository is None:
+        if not filepath.exists():
+            raise FileNotFoundError(f"Layer B panel not found: {filepath}")
+        return pd.read_csv(filepath, dtype={'product_code': str})
+    if hasattr(type(repository), "get_layer_b_at_risk_complete"):
+        return repository.get_layer_b_at_risk_complete()
+    return repository.get_layer_b_target_panel()
 
-def validate_layer_b_contracts(filepath=LAYER_B_PANEL):
-    if not filepath.exists():
-        raise FileNotFoundError(f"Layer B panel not found: {filepath}")
-
-    df = pd.read_csv(filepath)
+def validate_layer_b_contracts(filepath=LAYER_B_PANEL, repository=None):
+    df = _load_layer_b_for_contracts(filepath=filepath, repository=repository)
 
     required_cols = ['country', 'product_code', 'year', 'product_entry', 'lagged_density', 'rd_expenditure_lag2', 'gdp_current_usd_lag2', 'trade_openness_lag2']
     missing_cols = [col for col in required_cols if col not in df.columns]
@@ -104,6 +113,5 @@ def validate_layer_b_contracts(filepath=LAYER_B_PANEL):
         "std_rd": float(df['rd_expenditure_lag2'].std())
     }
 
-
-def run_full_data_audit():
-    return validate_layer_a_contracts(), validate_layer_b_contracts()
+def run_full_data_audit(repository=None):
+    return (validate_layer_a_contracts(repository=repository), validate_layer_b_contracts(repository=repository))

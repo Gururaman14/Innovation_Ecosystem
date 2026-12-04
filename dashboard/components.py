@@ -30,6 +30,21 @@ def stat_card(label, value, note=""):
 
 
 def style_figure(fig, height=390):
+    raw_title = getattr(getattr(fig.layout, "title", None), "text", None)
+    has_title = isinstance(raw_title, str) and bool(raw_title.strip()) and raw_title.strip().lower() != "undefined"
+    title_cfg = (
+        dict(
+            font=dict(
+                family="DM Sans, sans-serif",
+                size=18,
+                color="#26332D",
+            ),
+            x=0.02,
+            xanchor="left",
+        )
+        if has_title
+        else dict(text="")
+    )
     fig.update_layout(
         template="plotly_white",
         paper_bgcolor=BG,
@@ -39,16 +54,8 @@ def style_figure(fig, height=390):
             color="#303936",
             size=13,
         ),
-        title=dict(
-            font=dict(
-                family="DM Sans, sans-serif",
-                size=18,
-                color="#26332D",
-            ),
-            x=0.02,
-            xanchor="left",
-        ),
-        margin=dict(l=65, r=35, t=65, b=55),
+        title=title_cfg,
+        margin=dict(l=65, r=35, t=65 if has_title else 28, b=55),
         height=height,
         legend=dict(
             bgcolor="rgba(255,255,255,0)",

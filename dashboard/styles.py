@@ -34,7 +34,7 @@ def get_custom_css() -> str:
     }}
 
     [data-testid="stHeader"] {{
-        background: rgba(246,245,241,0.95);
+        background: transparent !important;
     }}
 
     [data-testid="stSidebar"] {{
@@ -336,22 +336,41 @@ def get_custom_css() -> str:
         color: #26332D !important;
     }}
 
-    [data-testid="stExpander"] {{
+    [data-testid="stExpander"],
+    [data-testid="stExpander"] details,
+    [data-testid="stExpander"] details[open] {{
         background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
         border: 1px solid #D8DCD5 !important;
         border-radius: 8px !important;
+        color: #1E2A24 !important;
     }}
 
     [data-testid="stExpander"] summary,
-    [data-testid="stExpander"] summary *,
-    [data-testid="stExpander"] svg {{
-        color: #303936 !important;
-        fill: #303936 !important;
+    [data-testid="stExpander"] details[open] > summary,
+    [data-testid="stExpander"] summary:hover,
+    [data-testid="stExpander"] summary:focus,
+    [data-testid="stExpander"] summary:focus-visible,
+    [data-testid="stExpander"] summary:active {{
+        background: #F4F6F3 !important;
+        background-color: #F4F6F3 !important;
+        color: #1E2A24 !important;
+        border-radius: 8px !important;
         opacity: 1 !important;
     }}
 
-    [data-testid="stExpander"] summary:hover {{
-        color: #26332D !important;
+    [data-testid="stExpander"] summary *,
+    [data-testid="stExpander"] summary p,
+    [data-testid="stExpander"] summary span,
+    [data-testid="stExpander"] details[open] > summary *,
+    [data-testid="stExpander"] details[open] > summary p,
+    [data-testid="stExpander"] details[open] > summary span,
+    [data-testid="stExpander"] summary [data-testid="stMarkdownContainer"] p,
+    [data-testid="stExpander"] summary svg {{
+        color: #1E2A24 !important;
+        fill: #1E2A24 !important;
+        -webkit-text-fill-color: #1E2A24 !important;
+        opacity: 1 !important;
     }}
 
     [data-testid="stCaptionContainer"] *,
@@ -373,41 +392,51 @@ def get_custom_css() -> str:
     .research-table-wrap {{
         width: 100%;
         overflow-x: auto;
-        background: #FFFFFF;
-        border: 1px solid #E2E3DC;
+        background: #FFFFFF !important;
+        border: 1px solid #E2E3DC !important;
         border-radius: 9px;
         margin: .35rem 0 1rem 0;
+        color-scheme: light;
     }}
 
     table.research-table {{
         width: 100%;
         border-collapse: collapse;
-        background: #FFFFFF;
-        color: #303936;
-        font-family: 'DM Sans', sans-serif;
+        background: #FFFFFF !important;
+        color: #252B2A !important;
+        font-family: 'DM Sans', sans-serif !important;
         font-size: .84rem;
     }}
 
-    table.research-table thead th {{
-        background: #EAEFE9;
-        color: #26332D !important;
-        font-weight: 700;
-        text-align: left;
-        padding: 12px 13px;
-        border-bottom: 1px solid #D8DED6;
+    table.research-table thead,
+    table.research-table thead tr,
+    table.research-table thead th,
+    table.research-table th {{
+        background: #EAEFE9 !important;
+        background-color: #EAEFE9 !important;
+        color: #1E2A24 !important;
+        -webkit-text-fill-color: #1E2A24 !important;
+        font-family: 'DM Sans', sans-serif !important;
+        font-weight: 700 !important;
+        text-align: left !important;
+        padding: 12px 13px !important;
+        border-bottom: 1.5px solid #C8D2C6 !important;
         white-space: nowrap;
+        opacity: 1 !important;
     }}
 
     table.research-table tbody td {{
-        background: #FFFFFF;
-        color: #303936 !important;
+        background: #FFFFFF !important;
+        color: #252B2A !important;
+        -webkit-text-fill-color: #252B2A !important;
         padding: 11px 13px;
         border-bottom: 1px solid #ECEDE8;
         white-space: nowrap;
+        opacity: 1 !important;
     }}
 
     table.research-table tbody tr:nth-child(even) td {{
-        background: #F8F9F6;
+        background: #F8F9F6 !important;
     }}
 
     table.research-table tbody tr:last-child td {{
@@ -415,7 +444,20 @@ def get_custom_css() -> str:
     }}
 
     table.research-table tbody tr:hover td {{
-        background: #EFF3EE;
+        background: #EFF3EE !important;
+    }}
+
+    @media (prefers-color-scheme: dark) {{
+        [data-testid="stExpander"] details > summary,
+        [data-testid="stExpander"] details[open] > summary {{
+            background: #F4F6F3 !important;
+            color: #1E2A24 !important;
+        }}
+        table.research-table thead th,
+        table.research-table th {{
+            background: #EAEFE9 !important;
+            color: #1E2A24 !important;
+        }}
     }}
 
     .stAlert *,

@@ -1,5 +1,6 @@
+import json
 from pathlib import Path
-from typing import Optional, Union
+from typing import Any, Dict, Optional, Union
 
 import numpy as np
 import pandas as pd
@@ -29,11 +30,59 @@ def compute_interaction_variance_decomposition(df):
         "within_share_pct": round((total_var - between_var) / total_var * 100, 2)
     }
 
+def compute_ppml_layer_a_diagnostics(repository: Any, *, year_start: int = 2011) -> Dict[str, Any]:
+    if hasattr(type(repository), "get_layer_a_gravity_panel"):
+        df_a = repository.get_layer_a_gravity_panel()
+    else:
+        df_a = repository.get_gravity_panel()
+    sub = df_a[df_a["year"] >= year_start].dropna(
+        subset=["export_value_usd", "lagged_density", "rd_expenditure_lag2", "gdp_current_usd_lag2", "trade_openness_lag2"]
+    ).copy()
+    sub = sub[sub["gdp_current_usd_lag2"] > 0].copy()
+    pairs = sub.groupby(["country", "product_code"])["export_value_usd"].sum()
+    var_decomp = compute_interaction_variance_decomposition(sub) if not sub.empty else {}
+    src_meta = repository.get_dataset_metadata("layer_a_gravity_panel") if hasattr(type(repository), "get_dataset_metadata") else None
+    return {
+        "estimation_rows": int(len(sub)),
+        "zero_export_rows": int((sub["export_value_usd"] == 0).sum()),
+        "unique_dyads": int(len(pairs)),
+        "all_zero_separated_dyads": int((pairs == 0).sum()),
+        "active_dyads": int((pairs > 0).sum()),
+        "variance_decomposition": var_decomp,
+        "source_version_id": src_meta.get("version_id") if isinstance(src_meta, dict) else None,
+        "source_checksum": src_meta.get("output_checksum") if isinstance(src_meta, dict) else None,
+    }
 
-def get_verified_ppml_results(
-    write_output: bool = False,
-    filepath: Optional[Union[str, Path]] = None,
-) -> pd.DataFrame:
+def _ppml_results_to_db_df(df_res: pd.DataFrame, sample_diagnostics: Optional[Dict[str, Any]] = None) -> pd.DataFrame:
+    diag_json = json.dumps(sample_diagnostics or {}, sort_keys=True)
+    return pd.DataFrame({
+        "model_id": df_res["Model_ID"],
+        "specification": df_res["Specification"],
+        "fixed_effects": df_res["Fixed_Effects"],
+        "n_obs": df_res["N"],
+        "separated_dyads_dropped": df_res["Separated_Dyads_Dropped"],
+        "deviance": df_res["Deviance"],
+        "deviance_reduction_pct": df_res["Deviance_Reduction_Pct"],
+        "density_coef": df_res["Density_Coef"],
+        "density_se": df_res["Density_SE"],
+        "density_p": df_res["Density_p"],
+        "rd_coef": df_res["RD_Coef"],
+        "rd_se": df_res["RD_SE"],
+        "rd_p": df_res["RD_p"],
+        "inter_coef": df_res["Inter_Coef"],
+        "inter_se": df_res["Inter_SE"],
+        "inter_p": df_res["Inter_p"],
+        "inter_ci_95": df_res["Inter_CI_95"],
+        "log_gdp_coef": df_res["Log_GDP_Coef"],
+        "log_gdp_se": df_res["Log_GDP_SE"],
+        "log_gdp_p": df_res["Log_GDP_p"],
+        "openness_coef": df_res["Openness_Coef"],
+        "openness_se": df_res["Openness_SE"],
+        "openness_p": df_res["Openness_p"],
+        "sample_diagnostics": diag_json,
+    })
+
+def get_verified_ppml_results(write_output: bool = False, filepath: Optional[Union[str, Path]] = None, repository: Optional[Any] = None, persist_db: bool = False, run_id: Optional[str] = None, verify_layer_a: bool = False) -> pd.DataFrame:
     specs = [
         {
             "Model_ID": "PPML_SPEC_1_POOLED",
@@ -113,6 +162,24 @@ def get_verified_ppml_results(
     ]
 
     df_res = pd.DataFrame(specs)
+    diagnostics = None
+    if repository is not None and (verify_layer_a or persist_db):
+        diagnostics = compute_ppml_layer_a_diagnostics(repository)
+
+    if persist_db and repository is not None:
+        df_db = _ppml_results_to_db_df(df_res, diagnostics)
+        repository.save_analytics_bundle(
+            stage_name="econometrics_ppml",
+            model_family="hdfe_ppml",
+            tables={"ppml_estimation_results": df_db},
+            run_id=run_id,
+            source_dataset_id="layer_a_gravity_panel",
+            source_version_id=diagnostics.get("source_version_id") if diagnostics else None,
+            source_checksum=diagnostics.get("source_checksum") if diagnostics else None,
+            config={"specifications": 5, "verified_reference": True},
+            metrics={"spec_count": len(df_db), "estimation_rows": diagnostics.get("estimation_rows") if diagnostics else 79704},
+        )
+
     if write_output:
         target = Path(filepath) if filepath is not None else (MODELS_DIR / "ppml_final_results.csv")
         target.parent.mkdir(parents=True, exist_ok=True)

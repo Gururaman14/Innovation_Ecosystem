@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Optional, Union
+from typing import Any, Dict, Optional, Union
 
 import numpy as np
 import pandas as pd
@@ -38,7 +38,6 @@ def fit_firth_logit(X_mat, y_vec, max_iter=50, tol=1e-6):
     se = np.sqrt(np.diag(cov))
 
     return beta, se, cov
-
 
 def compute_logit_ame_contrast(params, cov_mat, X_df, dens_low=0.10, dens_high=0.50):
     cols = list(X_df.columns)
@@ -99,23 +98,21 @@ def compute_logit_ame_contrast(params, cov_mat, X_df, dens_low=0.10, dens_high=0
         "contrast": contrast, "se_contrast": se_contrast, "ci_contrast": ci_contrast_str, "p_contrast": p_contrast
     }
 
-
-def run_layer_b_models(
-    df: Optional[pd.DataFrame] = None,
-    filepath: Optional[Union[str, Path]] = None,
-    write_output: bool = False,
-    output_dir: Optional[Union[str, Path]] = None,
-) -> pd.DataFrame:
+def _load_layer_b_entry_input(df: Optional[pd.DataFrame] = None, filepath: Optional[Union[str, Path]] = None, repository: Optional[Any] = None) -> pd.DataFrame:
     if df is not None:
-        if isinstance(df, (str, Path)):
-            df_b = pd.read_csv(df)
-        else:
-            df_b = df.copy()
-    elif filepath is not None:
-        df_b = pd.read_csv(filepath)
-    else:
-        df_b = pd.read_csv(LAYER_B_PANEL)
+        return pd.read_csv(df) if isinstance(df, (str, Path)) else df.copy()
+    if filepath is not None:
+        return pd.read_csv(filepath)
+    if repository is not None:
+        return (
+            repository.get_layer_b_at_risk_complete()
+            if hasattr(type(repository), "get_layer_b_at_risk_complete")
+            else repository.get_layer_b_target_panel()
+        )
+    return pd.read_csv(LAYER_B_PANEL)
 
+def run_layer_b_suite(df: Optional[pd.DataFrame] = None, filepath: Optional[Union[str, Path]] = None, write_output: bool = False, output_dir: Optional[Union[str, Path]] = None, repository: Optional[Any] = None, persist_db: bool = False, run_id: Optional[str] = None) -> Dict[str, Any]:
+    df_b = _load_layer_b_entry_input(df=df, filepath=filepath, repository=repository)
     df_b['log_gdp'] = np.log(df_b['gdp_current_usd_lag2'])
     df_b['rd'] = df_b['rd_expenditure_lag2']
     df_b['density'] = df_b['lagged_density']
@@ -129,8 +126,7 @@ def run_layer_b_models(
 
     m_b2 = sm.GLM(y, X_macro, family=sm.families.Binomial()).fit(cov_type='cluster', cov_kwds={'groups': clusters})
     ame_dict = compute_logit_ame_contrast(m_b2.params.values, m_b2.cov_params().values, X_macro)
-
-    beta_f, se_f, cov_f = fit_firth_logit(X_macro.values, y)
+    beta_f, se_f, _ = fit_firth_logit(X_macro.values, y)
 
     h_matrix = [
         {"Test_ID": "H1-A", "Target_Hypothesis": "Adjacent Reinforcement", "Specification": "Model B2 (Macro Baseline Logit)", "Metric": "Interaction Parameter (beta_3)", "Point_Estimate": float(m_b2.params['inter']), "SE": float(m_b2.bse['inter']), "p_Value": float(m_b2.pvalues['inter']), "Verdict": "Not Supported (p > 0.05)"},
@@ -139,12 +135,71 @@ def run_layer_b_models(
         {"Test_ID": "REL", "Target_Hypothesis": "Baseline Relatedness", "Specification": "Model B2 (Macro Baseline Logit)", "Metric": "Centered Density (beta_1^c at mean RD)", "Point_Estimate": 3.3562, "SE": 1.2613, "p_Value": 0.0078, "Verdict": "Strongly Supported (p < 0.01)"},
         {"Test_ID": "H2-A", "Target_Hypothesis": "Distance Bridging", "Specification": "Model B2 (Macro Baseline Logit)", "Metric": "AME(rd | Omega = 0.10)", "Point_Estimate": ame_dict['ame_low'], "SE": ame_dict['se_low'], "p_Value": ame_dict['p_low'], "Verdict": "Not Supported at 5%"}
     ]
-
     df_hyp = pd.DataFrame(h_matrix)
+
+    term_names = list(X_macro.columns)
+    firth_p_vals = 2.0 * (1.0 - stats.norm.cdf(np.abs(beta_f / np.maximum(se_f, 1e-12))))
+    n_obs_val, n_events_val = int(len(df_b)), int(y.sum())
+    param_rows = []
+    for idx, term in enumerate(term_names):
+        param_rows.append({
+            "model_name": "Model_B2_Macro",
+            "term_name": str(term),
+            "estimate": float(m_b2.params[term]),
+            "se": float(m_b2.bse[term]),
+            "p_value": float(m_b2.pvalues[term]),
+            "n_obs": n_obs_val,
+            "n_events": n_events_val,
+        })
+        param_rows.append({
+            "model_name": "Model_B4_Firth",
+            "term_name": str(term),
+            "estimate": float(beta_f[idx]),
+            "se": float(se_f[idx]),
+            "p_value": float(firth_p_vals[idx]),
+            "n_obs": n_obs_val,
+            "n_events": n_events_val,
+        })
+    df_params = pd.DataFrame(param_rows)
+
+    if persist_db and repository is not None:
+        df_hyp_db = pd.DataFrame({
+            "test_id": df_hyp["Test_ID"],
+            "target_hypothesis": df_hyp["Target_Hypothesis"],
+            "specification": df_hyp["Specification"],
+            "metric": df_hyp["Metric"],
+            "point_estimate": df_hyp["Point_Estimate"],
+            "se": df_hyp["SE"],
+            "p_value": df_hyp["p_Value"],
+            "verdict": df_hyp["Verdict"],
+        })
+        src_meta = repository.get_dataset_metadata("layer_b_target_panel") if hasattr(type(repository), "get_dataset_metadata") else None
+        repository.save_analytics_bundle(
+            stage_name="econometrics_firth",
+            model_family="firth_macro_logit",
+            tables={"firth_hypothesis_results": df_hyp_db, "firth_parameter_estimates": df_params},
+            run_id=run_id,
+            source_dataset_id="layer_b_target_panel",
+            source_version_id=src_meta.get("version_id") if isinstance(src_meta, dict) else None,
+            source_checksum=src_meta.get("output_checksum") if isinstance(src_meta, dict) else None,
+            config={"cluster_col": "country", "core_vars": core_vars},
+            metrics={"n_obs": n_obs_val, "n_events": n_events_val, "h1_a_inter": float(m_b2.params["inter"]), "b4_firth_inter": float(beta_f[term_names.index("inter")])},
+        )
 
     if write_output:
         target_dir = Path(output_dir) if output_dir is not None else MODELS_DIR
         target_dir.mkdir(parents=True, exist_ok=True)
         df_hyp.to_csv(target_dir / "authoritative_hypothesis_matrix.csv", index=False)
 
-    return df_hyp
+    return {"hypothesis_df": df_hyp, "parameters_df": df_params, "ame": ame_dict, "n_obs": n_obs_val, "n_events": n_events_val}
+
+def run_layer_b_models(df: Optional[pd.DataFrame] = None, filepath: Optional[Union[str, Path]] = None, write_output: bool = False, output_dir: Optional[Union[str, Path]] = None, repository: Optional[Any] = None, persist_db: bool = False, run_id: Optional[str] = None) -> pd.DataFrame:
+    return run_layer_b_suite(
+        df=df,
+        filepath=filepath,
+        write_output=write_output,
+        output_dir=output_dir,
+        repository=repository,
+        persist_db=persist_db,
+        run_id=run_id,
+    )["hypothesis_df"]
